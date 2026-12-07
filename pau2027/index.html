@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polska Adventure Ultra 2027 na żywo – TrasaLive</title>
+<meta name="description" content="Śledź Polska Adventure Ultra 2027 na żywo: 4000 km dookoła Polski biegiem, rowerem i kajakiem. Postęp zawodników, kilometry i miejsce na trasie.">
+<meta property="og:title" content="Polska Adventure Ultra 2027 na żywo">
+<meta property="og:description" content="4000 km dookoła Polski — postęp zawodników na żywo w TrasaLive.">
+<meta name="theme-color" content="#0f1a14">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="pau2027.css">
+</head>
+<body>
+<header class="gora">
+  <a class="logo" href="../"><span class="kropka" aria-hidden="true"></span>TrasaLive</a>
+  <span class="na-zywo" id="status">Łączenie…</span>
+</header>
+
+<main>
+  <section class="naglowek">
+    <p class="etykieta">Wyprawa na żywo</p>
+    <h1>Polska Adventure Ultra 2027</h1>
+    <p class="opis">4000 km dookoła Polski — biegiem, rowerem i kajakiem. Start i meta w Lublinie.</p>
+  </section>
+
+  <div class="uklad">
+    <section class="karta mapa-karta" aria-label="Mapa trasy">
+      <svg id="mapa" viewBox="-10 -10 316 300" role="img" aria-label="Schematyczna trasa dookoła Polski z pozycjami zawodników">
+        <path id="kontur" class="kontur" d=""/>
+        <path id="trasa" class="trasa" d=""/>
+        <g id="punkty"></g>
+        <g class="lublin">
+          <circle cx="246.3" cy="172" r="5"/>
+          <text x="238" y="186">LUBLIN</text>
+        </g>
+      </svg>
+      <p class="przypis">Trasa schematyczna. Położenie zawodnika jest wyliczane z przebytych kilometrów, nie z GPS.</p>
+    </section>
+
+    <section class="karta" aria-labelledby="tytul-lista">
+      <h2 id="tytul-lista">Zawodnicy</h2>
+      <div id="podsumowanie" class="podsumowanie"></div>
+      <ol id="lista" class="lista"></ol>
+      <div id="pusto" class="pusto" hidden>
+        <p id="pusto-tekst"></p>
+        <button type="button" id="przyklad">Zobacz przykład</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="karta partnerzy" aria-labelledby="tytul-partnerzy">
+    <h2 id="tytul-partnerzy">Partnerzy wyprawy</h2>
+    <div id="loga" class="loga"></div>
+    <a class="dolacz" href="https://polskaadventureultra.pl/#contact" rel="noopener">Miejsce dla Twojej marki →</a>
+  </section>
+</main>
+
+<footer>
+  <a href="https://polskaadventureultra.pl/" rel="noopener">polskaadventureultra.pl</a> ·
+  <a href="https://play.google.com/store/apps/details?id=pl.polskaadventureultra.app" rel="noopener">Aplikacja PAU</a> ·
+  © 2026 TrasaLive
+</footer>
+<script src="pau2027.js"></script>
+</body>
+</html>

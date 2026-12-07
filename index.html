@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrasaLive – trasa na żywo (wkrótce)</title>
+<meta name="description" content="TrasaLive – mapa trasy, śledzenie z telefonu i miejsce dla partnerów dla wypraw i małych wydarzeń outdoorowych. Wkrótce.">
+<meta property="og:title" content="TrasaLive – trasa na żywo">
+<meta property="og:description" content="Wyprawy i małe wydarzenia outdoorowe na żywo. Wkrótce.">
+<meta name="theme-color" content="#0f1a14">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="mapa" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <pattern id="siatka" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0H0V60" fill="none" stroke="#1d2e24" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#siatka)"/>
+  <g fill="none" stroke="#1f3a2a" stroke-width="1.5">
+    <path d="M-50 620 C150 560 260 660 420 600 S700 480 860 540 1100 640 1260 560"/>
+    <path d="M-50 680 C160 620 280 720 440 660 S720 540 880 600 1110 700 1260 620"/>
+    <path d="M-50 180 C120 240 300 120 470 190 S760 300 930 220 1130 120 1260 190"/>
+    <path d="M-50 120 C130 180 310 60 480 130 S770 240 940 160 1140 60 1260 130"/>
+  </g>
+  <path id="trasa" class="trasa" d="M120 560 C220 470 300 520 380 430 S520 300 600 360 760 470 840 380 960 220 1080 250"/>
+  <circle class="punkt" r="9">
+    <animateMotion dur="14s" repeatCount="indefinite" rotate="auto"><mpath href="#trasa"/></animateMotion>
+  </circle>
+</svg>
+
+<main>
+  <p class="logo"><span class="kropka" aria-hidden="true"></span>TrasaLive</p>
+  <h1>Trasa na żywo.<br>Dla wypraw i małych wydarzeń outdoorowych.</h1>
+  <p class="opis">Mapa trasy, śledzenie z telefonu, relacje z drogi i miejsce dla partnerów — w jednym miejscu. Bez nadajników.</p>
+  <p class="wkrotce">Pracujemy nad tym — wkrótce</p>
+  <div class="pierwsza">
+    <p class="etykieta">Pierwsza wyprawa na żywo</p>
+    <p><strong>Polska Adventure Ultra 2027</strong> — 4000 km w drodze, którą będzie można śledzić właśnie tutaj.</p>
+    <a href="https://polskaadventureultra.pl/" rel="noopener">Poznaj PAU →</a>
+  </div>
+</main>
+
+<footer>© 2026 TrasaLive</footer>
+</body>
+</html>

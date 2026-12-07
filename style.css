@@ -2,13 +2,13 @@
 html,body{height:100%}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0f1a14;color:#e8efe9;display:flex;flex-direction:column;min-height:100vh;overflow-x:hidden}
 .mapa{position:fixed;inset:0;width:100%;height:100%;z-index:0}
-.trasa{fill:none;stroke:#ff6a3d;stroke-width:4;stroke-linecap:round;stroke-dasharray:10 12;opacity:.85}
+.trasa{fill:none;stroke:#ff6a3d;stroke-width:4;stroke-linecap:round;stroke-dasharray:10 12;opacity:.45}
 .punkt{fill:#ff6a3d;filter:drop-shadow(0 0 10px #ff6a3d)}
-main{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:center;max-width:760px;padding:48px 28px;margin:0 auto;width:100%}
+main{text-shadow:0 1px 12px #0f1a14,0 0 2px #0f1a14;position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:center;max-width:760px;padding:48px 28px;margin:0 auto;width:100%}
 .logo{font-weight:800;font-size:1.5rem;letter-spacing:.02em;display:flex;align-items:center;gap:.55rem;margin-bottom:2.2rem}
 .kropka{width:14px;height:14px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 0 rgba(255,59,48,.7);animation:puls 1.8s infinite}
 @keyframes puls{0%{box-shadow:0 0 0 0 rgba(255,59,48,.7)}70%{box-shadow:0 0 0 14px rgba(255,59,48,0)}100%{box-shadow:0 0 0 0 rgba(255,59,48,0)}}
-h1{font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.12;font-weight:800;margin-bottom:1.2rem}
+h1{overflow-wrap:break-word;font-size:clamp(1.55rem,6.5vw,3.1rem);line-height:1.12;font-weight:800;margin-bottom:1.2rem}
 .opis{font-size:1.15rem;line-height:1.55;color:#b9c9bd;max-width:600px;margin-bottom:1.6rem}
 .wkrotce{display:inline-block;align-self:flex-start;border:1px solid #ff6a3d;color:#ff8c66;border-radius:999px;padding:.45rem 1rem;font-weight:600;font-size:.95rem;margin-bottom:2.4rem}
 .pierwsza{background:rgba(20,36,27,.85);border:1px solid #23402f;border-radius:14px;padding:1.2rem 1.4rem;max-width:560px;backdrop-filter:blur(4px)}

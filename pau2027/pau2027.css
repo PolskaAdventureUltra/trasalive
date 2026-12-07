@@ -36,7 +36,8 @@ h2{font-size:1.1rem;margin-bottom:.9rem}
 .uwaga button{margin-left:.4rem;background:none;border:0;color:#ffd23d;text-decoration:underline;cursor:pointer;font:inherit}
 .lista{list-style:none;display:flex;flex-direction:column;gap:12px}
 .lista li{display:flex;gap:12px;align-items:flex-start}
-.miejsce{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#0f1a14;font-size:.85rem}
+.miejsce{flex:none;width:22px;padding-top:6px;text-align:right;color:#7fa58c;font-weight:700;font-size:.85rem}
+.numer{flex:none;min-width:34px;height:30px;padding:0 6px;border-radius:6px;display:grid;place-items:center;font-weight:900;color:#0f1a14;font-size:.95rem;font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
 .dane{flex:1;min-width:0}
 .wiersz{display:flex;justify-content:space-between;gap:10px}
 .wiersz strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

@@ -34,9 +34,9 @@ const PARTNERZY = [
 
 // Dane przykładowe – wyraźnie oznaczone, tylko po kliknięciu „Zobacz przykład”.
 const PRZYKLAD = [
-  { nick: "Przykład: Ania", start: "2027-09-01", km_bieg: 612.4, km_rower: 1480.2, km_kajak: 96.0, minut_temu: 18 },
-  { nick: "Przykład: Tomek", start: "2027-09-01", km_bieg: 540.0, km_rower: 1210.7, km_kajak: 0, minut_temu: 95 },
-  { nick: "Przykład: Kasia", start: "2027-09-03", km_bieg: 288.3, km_rower: 702.5, km_kajak: 41.2, minut_temu: 60 * 7 },
+  { bib: 12, start: "2027-09-01", km_bieg: 612.4, km_rower: 1480.2, km_kajak: 96.0, minut_temu: 18 },
+  { bib: 7, start: "2027-09-01", km_bieg: 540.0, km_rower: 1210.7, km_kajak: 0, minut_temu: 95 },
+  { bib: 23, start: "2027-09-03", km_bieg: 288.3, km_rower: 702.5, km_kajak: 41.2, minut_temu: 60 * 7 },
 ];
 
 const $ = (id) => document.getElementById(id);
@@ -79,6 +79,13 @@ function rysujPartnerow() {
   ).join("");
 }
 
+// Publicznie pokazujemy tylko numer startowy (baza zwraca "Nr X" zamiast nicku).
+function numer(p, i) {
+  if (p.bib != null) return String(p.bib);
+  const m = /^Nr (\d+)$/.exec(String(p.nick || ""));
+  return m ? m[1] : String(i + 1);
+}
+
 function sumaKm(p) {
   return (Number(p.km_bieg) || 0) + (Number(p.km_rower) || 0) + (Number(p.km_kajak) || 0);
 }
@@ -99,9 +106,10 @@ function rysuj(uczestnicy, przyklad) {
     const czesci = [["Bieg", p.km_bieg], ["Rower", p.km_rower], ["Kajak", p.km_kajak]]
       .filter(([, v]) => Number(v) > 0).map(([n, v]) => `${n} ${fmtKm(Number(v))}`).join(" · ");
     return `<li>
-      <span class="miejsce" style="background:${kolor}">${i + 1}</span>
+      <span class="miejsce">${i + 1}.</span>
+      <span class="numer" style="background:${kolor}" title="Numer startowy">${esc(numer(p, i))}</span>
       <div class="dane">
-        <div class="wiersz"><strong>${esc(p.nick)}</strong><span class="km">${fmtKm(km)} km</span></div>
+        <div class="wiersz"><strong>Zawodnik nr ${esc(numer(p, i))}</strong><span class="km">${fmtKm(km)} km</span></div>
         <div class="pasek"><span style="width:${pct.toFixed(1)}%;background:${kolor}"></span></div>
         <div class="szczegoly">${pct.toFixed(1).replace(".", ",")}%${czesci ? " · " + czesci : ""}${dzien ? ` · dzień ${dzien}` : ""}${kiedy ? ` · ${kiedy}` : ""}</div>
       </div>
@@ -113,9 +121,9 @@ function rysuj(uczestnicy, przyklad) {
     const frac = Math.min(1, sumaKm(p) / CHALLENGE_KM);
     const pt = trasa.getPointAtLength(frac * dl);
     const kolor = KOLORY[i % KOLORY.length];
-    return `<g class="zawodnik"><title>${esc(p.nick)} – ${fmtKm(sumaKm(p))} km</title>
+    return `<g class="zawodnik"><title>Nr ${esc(numer(p, i))} – ${fmtKm(sumaKm(p))} km</title>
       <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="5.5" fill="${kolor}"/>
-      <text x="${(pt.x + 8).toFixed(1)}" y="${(pt.y - 6).toFixed(1)}">${i + 1}</text></g>`;
+      <text x="${(pt.x + 8).toFixed(1)}" y="${(pt.y - 6).toFixed(1)}">${esc(numer(p, i))}</text></g>`;
   }).join("");
 
   const razem = posortowani.reduce((s, p) => s + sumaKm(p), 0);

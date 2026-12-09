@@ -1,6 +1,7 @@
 "use strict";
 // Numery alarmowe – działają bez internetu (zapisane w aplikacji).
-// g = ogólny, p = policja, a = pogotowie, f = straż pożarna, x = dodatkowe. Przed wydaniem: weryfikacja z oficjalnymi źródłami.
+// g = ogólny, p = policja, a = pogotowie, f = straż pożarna, x = dodatkowe ({tourist} {mobile} {also} {fixed} {varies} → tłumaczenia xTourist…).
+// Zweryfikowano 2026-12-09 z oficjalnymi poradami dla podróżnych (gov.uk FCDO, travel.state.gov, travel.gc.ca, smartraveller.gov.au, mfat.govt.nz, westerncape.gov.za); ES/ID/MA/AR poprawione.
 const EMERGENCY = [
   { c: "PL", n: { pl: "Polska", en: "Poland", zh: "波兰", de: "Polen", fr: "Pologne", it: "Polonia" }, g: "112", p: "997", a: "999", f: "998", x: "GOPR/TOPR 985 · 601 100 300" },
   { c: "DE", n: { pl: "Niemcy", en: "Germany", zh: "德国", de: "Deutschland", fr: "Allemagne", it: "Germania" }, g: "112", p: "110", a: "112", f: "112" },
@@ -10,34 +11,34 @@ const EMERGENCY = [
   { c: "CH", n: { pl: "Szwajcaria", en: "Switzerland", zh: "瑞士", de: "Schweiz", fr: "Suisse", it: "Svizzera" }, g: "112", p: "117", a: "144", f: "118", x: "Rega 1414" },
   { c: "IT", n: { pl: "Włochy", en: "Italy", zh: "意大利", de: "Italien", fr: "Italie", it: "Italia" }, g: "112", p: "112", a: "118", f: "115" },
   { c: "FR", n: { pl: "Francja", en: "France", zh: "法国", de: "Frankreich", fr: "France", it: "Francia" }, g: "112", p: "17", a: "15", f: "18" },
-  { c: "ES", n: { pl: "Hiszpania", en: "Spain", zh: "西班牙", de: "Spanien", fr: "Espagne", it: "Spagna" }, g: "112", p: "091", a: "061", f: "080" },
+  { c: "ES", n: { pl: "Hiszpania", en: "Spain", zh: "西班牙", de: "Spanien", fr: "Espagne", it: "Spagna" }, g: "112", p: "112", a: "112", f: "112", x: "Policía Nacional 091 · Guardia Civil 062" },
   { c: "PT", n: { pl: "Portugalia", en: "Portugal", zh: "葡萄牙", de: "Portugal", fr: "Portugal", it: "Portogallo" }, g: "112", p: "112", a: "112", f: "112" },
-  { c: "GR", n: { pl: "Grecja", en: "Greece", zh: "希腊", de: "Griechenland", fr: "Grèce", it: "Grecia" }, g: "112", p: "100", a: "166", f: "199" },
+  { c: "GR", n: { pl: "Grecja", en: "Greece", zh: "希腊", de: "Griechenland", fr: "Grèce", it: "Grecia" }, g: "112", p: "100", a: "166", f: "199", x: "{tourist} 171" },
   { c: "HR", n: { pl: "Chorwacja", en: "Croatia", zh: "克罗地亚", de: "Kroatien", fr: "Croatie", it: "Croazia" }, g: "112", p: "192", a: "194", f: "193" },
   { c: "NO", n: { pl: "Norwegia", en: "Norway", zh: "挪威", de: "Norwegen", fr: "Norvège", it: "Norvegia" }, g: "112", p: "112", a: "113", f: "110" },
   { c: "IS", n: { pl: "Islandia", en: "Iceland", zh: "冰岛", de: "Island", fr: "Islande", it: "Islanda" }, g: "112", p: "112", a: "112", f: "112" },
-  { c: "GB", n: { pl: "Wielka Brytania", en: "United Kingdom", zh: "英国", de: "Vereinigtes Königreich", fr: "Royaume-Uni", it: "Regno Unito" }, g: "999", p: "999", a: "999", f: "999", x: "112 również działa" },
+  { c: "GB", n: { pl: "Wielka Brytania", en: "United Kingdom", zh: "英国", de: "Vereinigtes Königreich", fr: "Royaume-Uni", it: "Regno Unito" }, g: "999", p: "999", a: "999", f: "999", x: "{also} 112" },
   { c: "UA", n: { pl: "Ukraina", en: "Ukraine", zh: "乌克兰", de: "Ukraine", fr: "Ukraine", it: "Ucraina" }, g: "112", p: "102", a: "103", f: "101" },
   { c: "TR", n: { pl: "Turcja", en: "Türkiye", zh: "土耳其", de: "Türkei", fr: "Turquie", it: "Turchia" }, g: "112", p: "112", a: "112", f: "112" },
   { c: "IL", n: { pl: "Izrael", en: "Israel", zh: "以色列", de: "Israel", fr: "Israël", it: "Israele" }, g: "100", p: "100", a: "101", f: "102" },
-  { c: "EG", n: { pl: "Egipt", en: "Egypt", zh: "埃及", de: "Ägypten", fr: "Égypte", it: "Egitto" }, g: "122", p: "122", a: "123", f: "180", x: "Policja turystyczna 126" },
-  { c: "MA", n: { pl: "Maroko", en: "Morocco", zh: "摩洛哥", de: "Marokko", fr: "Maroc", it: "Marocco" }, g: "19", p: "19", a: "15", f: "15" },
+  { c: "EG", n: { pl: "Egipt", en: "Egypt", zh: "埃及", de: "Ägypten", fr: "Égypte", it: "Egitto" }, g: "122", p: "122", a: "123", f: "180", x: "{tourist} 126" },
+  { c: "MA", n: { pl: "Maroko", en: "Morocco", zh: "摩洛哥", de: "Marokko", fr: "Maroc", it: "Marocco" }, g: "190", p: "190", a: "150", f: "150", x: "Gendarmerie 177 · {fixed}: 19 / 15" },
   { c: "AE", n: { pl: "ZEA", en: "UAE", zh: "阿联酋", de: "VAE", fr: "Émirats arabes unis", it: "Emirati Arabi Uniti" }, g: "999", p: "999", a: "998", f: "997" },
-  { c: "TH", n: { pl: "Tajlandia", en: "Thailand", zh: "泰国", de: "Thailand", fr: "Thaïlande", it: "Thailandia" }, g: "191", p: "191", a: "1669", f: "199", x: "Policja turystyczna 1155" },
-  { c: "VN", n: { pl: "Wietnam", en: "Vietnam", zh: "越南", de: "Vietnam", fr: "Viêt Nam", it: "Vietnam" }, g: "113", p: "113", a: "115", f: "114" },
+  { c: "TH", n: { pl: "Tajlandia", en: "Thailand", zh: "泰国", de: "Thailand", fr: "Thaïlande", it: "Thailandia" }, g: "191", p: "191", a: "1669", f: "199", x: "{tourist} 1155" },
+  { c: "VN", n: { pl: "Wietnam", en: "Vietnam", zh: "越南", de: "Vietnam", fr: "Viêt Nam", it: "Vietnam" }, g: "113", p: "113", a: "115", f: "114", x: "SAR 112" },
   { c: "CN", n: { pl: "Chiny", en: "China", zh: "中国", de: "China", fr: "Chine", it: "Cina" }, g: "110", p: "110", a: "120", f: "119" },
   { c: "JP", n: { pl: "Japonia", en: "Japan", zh: "日本", de: "Japan", fr: "Japon", it: "Giappone" }, g: "110", p: "110", a: "119", f: "119" },
   { c: "KR", n: { pl: "Korea Płd.", en: "South Korea", zh: "韩国", de: "Südkorea", fr: "Corée du Sud", it: "Corea del Sud" }, g: "112", p: "112", a: "119", f: "119" },
   { c: "IN", n: { pl: "Indie", en: "India", zh: "印度", de: "Indien", fr: "Inde", it: "India" }, g: "112", p: "112", a: "108", f: "101" },
-  { c: "ID", n: { pl: "Indonezja", en: "Indonesia", zh: "印度尼西亚", de: "Indonesien", fr: "Indonésie", it: "Indonesia" }, g: "112", p: "110", a: "118", f: "113" },
-  { c: "AU", n: { pl: "Australia", en: "Australia", zh: "澳大利亚", de: "Australien", fr: "Australie", it: "Australia" }, g: "000", p: "000", a: "000", f: "000", x: "112 z telefonu komórkowego" },
+  { c: "ID", n: { pl: "Indonezja", en: "Indonesia", zh: "印度尼西亚", de: "Indonesien", fr: "Indonésie", it: "Indonesia" }, g: "112", p: "110", a: "119", f: "113", x: "SAR 115" },
+  { c: "AU", n: { pl: "Australia", en: "Australia", zh: "澳大利亚", de: "Australien", fr: "Australie", it: "Australia" }, g: "000", p: "000", a: "000", f: "000", x: "112 – {mobile}" },
   { c: "NZ", n: { pl: "Nowa Zelandia", en: "New Zealand", zh: "新西兰", de: "Neuseeland", fr: "Nouvelle-Zélande", it: "Nuova Zelanda" }, g: "111", p: "111", a: "111", f: "111" },
   { c: "US", n: { pl: "USA", en: "USA", zh: "美国", de: "USA", fr: "États-Unis", it: "Stati Uniti" }, g: "911", p: "911", a: "911", f: "911" },
   { c: "CA", n: { pl: "Kanada", en: "Canada", zh: "加拿大", de: "Kanada", fr: "Canada", it: "Canada" }, g: "911", p: "911", a: "911", f: "911" },
   { c: "MX", n: { pl: "Meksyk", en: "Mexico", zh: "墨西哥", de: "Mexiko", fr: "Mexique", it: "Messico" }, g: "911", p: "911", a: "911", f: "911" },
   { c: "BR", n: { pl: "Brazylia", en: "Brazil", zh: "巴西", de: "Brasilien", fr: "Brésil", it: "Brasile" }, g: "190", p: "190", a: "192", f: "193" },
-  { c: "AR", n: { pl: "Argentyna", en: "Argentina", zh: "阿根廷", de: "Argentinien", fr: "Argentine", it: "Argentina" }, g: "911", p: "911", a: "107", f: "100" },
-  { c: "ZA", n: { pl: "RPA", en: "South Africa", zh: "南非", de: "Südafrika", fr: "Afrique du Sud", it: "Sudafrica" }, g: "112", p: "10111", a: "10177", f: "10177" },
+  { c: "AR", n: { pl: "Argentyna", en: "Argentina", zh: "阿根廷", de: "Argentinien", fr: "Argentine", it: "Argentina" }, g: "911", p: "101", a: "107", f: "100", x: "911 – {varies}" },
+  { c: "ZA", n: { pl: "RPA", en: "South Africa", zh: "南非", de: "Südafrika", fr: "Afrique du Sud", it: "Sudafrica" }, g: "112", p: "10111", a: "10177", f: "10177", x: "112 – {mobile}" },
 ];
 
 const T = {
@@ -87,6 +88,7 @@ const T = {
     listen: "Posłuchaj wymowy",
     noVoice: "Twoje urządzenie nie ma głosu dla tego języka. Możesz dodać go w ustawieniach (Zamiana tekstu na mowę) albo użyć Tłumacza.",
     tapHint: "Dotknij 🔊, aby usłyszeć wymowę.",
+    xTourist: "Policja turystyczna", xMobile: "z telefonu komórkowego", xAlso: "działa też", xFixed: "ze stacjonarnego", xVaries: "zależnie od regionu",
   },
   en: {
     demo: "Free browser version – nothing is saved after you close the tab. Phone app with saved trips – coming soon.",
@@ -134,6 +136,7 @@ const T = {
     listen: "Listen to pronunciation",
     noVoice: "Your device has no voice for this language. You can add one in settings (Text-to-speech) or use the Translator.",
     tapHint: "Tap 🔊 to hear the pronunciation.",
+    xTourist: "Tourist police", xMobile: "from a mobile phone", xAlso: "also works:", xFixed: "from a landline", xVaries: "depends on the region",
   },
   zh: {
     demo: "免费浏览器版 – 关闭页面后不保存任何数据。可保存旅程的手机应用即将推出。",
@@ -181,6 +184,7 @@ const T = {
     listen: "收听发音",
     noVoice: "您的设备没有该语言的语音。可在设置（文字转语音）中添加，或使用翻译。",
     tapHint: "点击 🔊 收听发音。",
+    xTourist: "旅游警察", xMobile: "手机拨打", xAlso: "也可拨打", xFixed: "座机拨打", xVaries: "因地区而异",
   },
   de: {
     demo: "Kostenlose Browser-Version – nach dem Schließen des Tabs wird nichts gespeichert. Handy-App mit gespeicherten Reisen – bald verfügbar.",
@@ -294,6 +298,7 @@ const T = {
     listen: "Aussprache anhören",
     noVoice: "Dein Gerät hat keine Stimme für diese Sprache. Du kannst sie in den Einstellungen (Text-zu-Sprache) hinzufügen oder den Übersetzer nutzen.",
     tapHint: "Tippe auf 🔊, um die Aussprache zu hören.",
+    xTourist: "Touristenpolizei", xMobile: "vom Handy", xAlso: "auch:", xFixed: "vom Festnetz", xVaries: "je nach Region",
   },
   fr: {
     demo: "Version navigateur gratuite – rien n’est enregistré après la fermeture de l’onglet. Application mobile avec voyages enregistrés – bientôt disponible.",
@@ -407,6 +412,7 @@ const T = {
     listen: "Écouter la prononciation",
     noVoice: "Votre appareil n’a pas de voix pour cette langue. Vous pouvez en ajouter une dans les réglages (synthèse vocale) ou utiliser le traducteur.",
     tapHint: "Touchez 🔊 pour entendre la prononciation.",
+    xTourist: "Police touristique", xMobile: "depuis un mobile", xAlso: "aussi :", xFixed: "depuis un fixe", xVaries: "selon la région",
   },
   it: {
     demo: "Versione gratuita nel browser – nulla viene salvato dopo la chiusura della scheda. App per telefono con viaggi salvati – in arrivo.",
@@ -520,6 +526,7 @@ const T = {
     listen: "Ascolta la pronuncia",
     noVoice: "Il tuo dispositivo non ha una voce per questa lingua. Puoi aggiungerla nelle impostazioni (sintesi vocale) o usare il traduttore.",
     tapHint: "Tocca 🔊 per ascoltare la pronuncia.",
+    xTourist: "Polizia turistica", xMobile: "da cellulare", xAlso: "funziona anche", xFixed: "da fisso", xVaries: "a seconda della regione",
   },
 };
 

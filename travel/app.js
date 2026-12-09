@@ -277,3 +277,11 @@ addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt 
 $("installBtn").addEventListener("click", async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice.catch(() => {}); installEvt = null; $("installBtn").hidden = true; });
 if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) $("installCard").hidden = true;
 addEventListener("appinstalled", () => { $("installCard").hidden = true; });
+
+// ---------- zakończ i wyczyść (aplikacja nie może sama się zamknąć – próbujemy, a potem wracamy do czystego startu) ----------
+$("endTrip").addEventListener("click", () => {
+  if (!confirm(t("endQ"))) return;
+  if (state.watch !== null) { navigator.geolocation.clearWatch(state.watch); state.watch = null; }
+  try { window.close(); } catch { /* telefon nie pozwala */ }
+  setTimeout(() => location.replace(location.pathname), 250);
+});

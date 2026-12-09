@@ -301,3 +301,8 @@ body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 #installBtn { width: 100%; margin: 4px 0 6px; }
 /* pełny ekran na iPhonie – miejsce pod paskiem statusu */
 @media (display-mode: standalone) { .top { padding-top: calc(10px + env(safe-area-inset-top)); } }
+
+/* --- zakończ i wyczyść --- */
+.end-btn { width: 100%; margin-top: 18px; border: 2px solid rgba(200,16,46,.55) !important; color: #c8102e !important; font-weight: 700; }
+[data-theme="dark"] .end-btn { color: #ff8a80 !important; }
+.end-hint { text-align: center; margin-top: 6px; }

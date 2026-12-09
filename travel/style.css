@@ -208,3 +208,12 @@ body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 .tabs button.on::before { display: none; }
 .pin3d { background: none; border: 0; }
 .pin3d .ico-tile { width: 30px; height: 30px; }
+
+/* --- weryfikacja numerów, dokumenty i szczepienia --- */
+.check { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: rgba(255,170,0,.12); border: 1px solid rgba(255,170,0,.35); font-size: 13.5px; line-height: 1.45; color: var(--ink); }
+.check b { color: #e08a00; } .check a { color: var(--brand); font-weight: 600; }
+.doclist { margin: 6px 0 0; padding-left: 20px; line-height: 1.5; } .doclist li { margin: 4px 0; }
+.doclinks { display: grid; gap: 8px; margin-top: 12px; } .doclinks .btn { text-align: center; text-decoration: none; display: block; }
+.docs { border-left: 4px solid #1a8fb0; }
+
+[hidden] { display: none !important; }

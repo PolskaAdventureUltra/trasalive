@@ -4,7 +4,7 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 let lang = (navigator.language || "pl").slice(0, 2);
 if (!T[lang]) lang = "en";
-const t = (k) => T[lang][k] || T.pl[k] || k;
+const t = (k) => (k in T[lang] ? T[lang][k] : T.en[k] ?? T.pl[k] ?? k);
 
 const state = { trip: null, track: [], entries: [], places: [], pending: [], watch: null, pos: null, share: "friends" };
 const DEFAULT = [52.0, 19.4];
@@ -12,6 +12,7 @@ const DEFAULT = [52.0, 19.4];
 // ---------- język ----------
 function applyLang() {
   document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+  $("odys").hidden = lang !== "pl";
   $("lang").value = lang;
   document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = t(el.dataset.t); });
   document.querySelectorAll("[data-ph]").forEach((el) => { el.placeholder = t(el.dataset.ph); });
@@ -153,14 +154,15 @@ $("addPlace").addEventListener("click", () => {
 });
 
 // ---------- BEZPIECZEŃSTWO ----------
+const cn = (c) => c.n[lang] || c.n.en;
 function fillCountries() {
   const sel = $("country"), cur = sel.value || guessCountry();
-  sel.innerHTML = EMERGENCY.slice().sort((a, b) => a.n[lang].localeCompare(b.n[lang], lang)).map((c) => `<option value="${c.c}">${esc(c.n[lang])}</option>`).join("");
+  sel.innerHTML = EMERGENCY.slice().sort((a, b) => cn(a).localeCompare(cn(b), lang)).map((c) => `<option value="${c.c}">${esc(cn(c))}</option>`).join("");
   sel.value = cur; showNumbers();
 }
 function guessCountry() {
   const reg = (navigator.language.split("-")[1] || "").toUpperCase();
-  return EMERGENCY.some((c) => c.c === reg) ? reg : (lang === "zh" ? "CN" : "PL");
+  return EMERGENCY.some((c) => c.c === reg) ? reg : ({ zh: "CN", de: "DE", fr: "FR", it: "IT" }[lang] || "PL");
 }
 function showNumbers() {
   const c = EMERGENCY.find((x) => x.c === $("country").value) || EMERGENCY[0];
@@ -182,12 +184,23 @@ $("shareLoc").addEventListener("click", async () => {
 // ---------- PRZYDATNE ----------
 function updateTools() {
   // linki zewnętrzne w języku wybranym przez użytkownika (nie wg przeglądarki)
-  const hl = { pl: "pl", en: "en", zh: "zh-CN" }[lang] || "en";
+  const hl = { zh: "zh-CN" }[lang] || lang;
   const p = state.pos, at = p ? `/@${p[0].toFixed(4)},${p[1].toFixed(4)},14z` : "";
   document.querySelectorAll(".tool[data-q]").forEach((a) => { a.href = `https://www.google.com/maps/search/${encodeURIComponent(a.dataset.q)}${at}?hl=${hl}`; });
   $("transitLink").href = `https://www.google.com/maps/dir/?api=1&travelmode=transit&hl=${hl}` + (p ? `&origin=${p[0]},${p[1]}` : "");
   $("translateLink").href = `https://translate.google.com/?hl=${hl}&sl=auto&tl=${hl}&op=translate`;
-  $("esimLink").href = { pl: "https://www.airalo.com/pl", zh: "https://www.airalo.com/zh-CN" }[lang] || "https://www.airalo.com/";
+  $("esimLink").href = "https://www.airalo.com/" + ({ zh: "zh-CN", en: "" }[lang] ?? lang);
+  // oficjalne źródła: numery, dokumenty, szczepienia – wg języka
+  const EU = (l) => `https://europa.eu/youreurope/citizens/travel/entry-exit/index_${l}.htm`;
+  const SRC = {
+    pl: ["https://odyseusz.gov.pl/", "https://odyseusz.gov.pl/", EU("pl"), "https://www.gov.pl/web/gis/zdrowie-w-podrozy"],
+    en: ["https://digital-strategy.ec.europa.eu/en/policies/112", EU("en"), "", "https://wwwnc.cdc.gov/travel/destinations/list"],
+    zh: ["https://digital-strategy.ec.europa.eu/en/policies/112", "https://cs.mfa.gov.cn/", "", "https://wwwnc.cdc.gov/travel/destinations/list"],
+    de: ["https://www.auswaertiges-amt.de/de/reiseundsicherheit", "https://www.auswaertiges-amt.de/de/reiseundsicherheit", EU("de"), "https://www.auswaertiges-amt.de/de/reiseundsicherheit/reise-gesundheit"],
+    fr: ["https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/", "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/", EU("fr"), "https://www.pasteur.fr/fr/votre-sante/voyages-et-sante/recommandations-sanitaires-par-pays"],
+    it: ["https://www.viaggiaresicuri.it/", "https://www.viaggiaresicuri.it/", EU("it"), "https://www.viaggiaresicuri.it/"],
+  }[lang] || [];
+  ["numsLink", "docLink", "docLink2", "healthLink"].forEach((id, i) => { const el = $(id); el.href = SRC[i] || "#"; el.hidden = !SRC[i]; });
 }
 
 // ---------- zakup (demo) ----------

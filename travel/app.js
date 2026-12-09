@@ -271,7 +271,7 @@ const startTab = document.querySelector(`#tabs button[data-tab="${location.hash.
 if (startTab) startTab.click();
 
 // ---------- aplikacja na telefon (PWA): ikonka, pełny ekran, offline – bez zapisywania danych użytkownika ----------
-if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {}));
 let installEvt = null;
 addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; $("installBtn").hidden = false; });
 $("installBtn").addEventListener("click", async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice.catch(() => {}); installEvt = null; $("installBtn").hidden = true; });

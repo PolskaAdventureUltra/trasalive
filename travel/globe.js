@@ -1,6 +1,6 @@
 "use strict";
 // Globus 3D: prawdziwa Ziemia jak z kosmosu (WebGL2: zdjęcia satelitarne NASA, światła miast nocą,
-// chmury, odblask słońca na oceanach, atmosfera) + loty z Warszawy na wierzchu (canvas 2D).
+// chmury, atmosfera) + loty z Warszawy na wierzchu (canvas 2D).
 // Bez WebGL2 albo zanim wczytają się zdjęcia – zapasowy globus z kropek (land.js).
 (() => {
   const top = document.getElementById("globe");
@@ -79,10 +79,6 @@ void main(){
     vec3 surf = pow(day, vec3(1.08)) * mix(1.0, 0.82, m.b);
     surf *= 1.0 - cloudSh * 0.35;
     vec3 dayCol = surf * (0.12 + 1.05 * lamb);
-    // odblask słońca na wodzie
-    vec3 refl = reflect(-SUN, n);
-    float spec = pow(max(refl.z, 0.0), 38.0) * m.b * (1.0 - cloud);
-    dayCol += vec3(1.0, 0.92, 0.78) * spec * 0.55;
     // chmury
     dayCol = mix(dayCol, vec3(1.0) * (0.10 + 0.95 * lamb), cloud * 0.92);
     // noc: światła miast

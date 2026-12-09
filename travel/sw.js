@@ -1,8 +1,8 @@
 "use strict";
 // PAU Travel – tryb offline. Przechowujemy WYŁĄCZNIE pliki aplikacji (nie dane użytkownika).
 // Strategia: najpierw sieć (zawsze świeża wersja), a bez internetu – kopia z pamięci.
-const CACHE = "pau-travel-v2";
-const FILES = ["./", "index.html", "style.css", "theme-init.js", "data.js", "icons.js", "app.js", "land.js", "globe.js",
+const CACHE = "pau-travel-v3";
+const FILES = ["./", "index.html", "style.css", "theme-init.js", "data.js", "icons.js", "app.js", "land.js", "globe.js", "img/earth-day.jpg", "img/earth-mix.jpg",
   "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-180.png", "icons/icon-32.png",
   "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });

@@ -23,21 +23,7 @@
   <!-- PODRÓŻ -->
   <section class="tab" id="tab-trip">
     <div class="hero" id="tripStart">
-      <svg class="globe" viewBox="0 0 200 200" aria-hidden="true">
-        <defs><radialGradient id="g" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#5fd3e0"/><stop offset=".55" stop-color="#1a8fb0"/><stop offset="1" stop-color="#0b3d5c"/></radialGradient></defs>
-        <circle cx="100" cy="100" r="78" fill="url(#g)"/>
-        <g fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1">
-          <ellipse cx="100" cy="100" rx="78" ry="26"/><ellipse cx="100" cy="100" rx="78" ry="54"/><line x1="22" y1="100" x2="178" y2="100"/>
-          <ellipse cx="100" cy="100" rx="26" ry="78"/><ellipse cx="100" cy="100" rx="54" ry="78"/><line x1="100" y1="22" x2="100" y2="178"/>
-        </g>
-        <g fill="#8ee6a8" opacity=".85">
-          <path d="M62 62c10-8 26-6 30 4s-6 14-4 22-10 14-18 8-14-10-12-18 0-12 4-16z"/>
-          <path d="M112 58c14-4 30 2 34 14s-6 18-16 18-10 10-20 6-6-14-8-22 2-14 10-16z"/>
-          <path d="M104 118c10-2 18 6 16 16s-10 20-18 18-6-14-6-22 2-10 8-12z"/>
-        </g>
-        <path class="flight" d="M18 150 C 50 30, 150 20, 186 70" fill="none" stroke="#ffb38a" stroke-width="2.2" stroke-dasharray="5 6"/>
-        <text x="178" y="66" font-size="16">✈</text>
-      </svg>
+      <canvas id="globe" class="globe3d" aria-label="Globus 3D – przeciągnij, aby obrócić"></canvas>
       <h1 data-t="heroTitle"></h1>
       <p class="hero-sub" data-t="heroSub"></p>
       <ul class="chips"><li>🗺 <span data-t="chip1"></span></li><li>📖 <span data-t="chip2"></span></li><li>🆘 <span data-t="chip3"></span></li></ul>
@@ -145,5 +131,7 @@
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script src="land.js"></script>
+<script src="globe.js"></script>
 </body>
 </html>

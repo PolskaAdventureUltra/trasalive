@@ -16,7 +16,7 @@ function applyLang() {
   document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = t(el.dataset.t); });
   document.querySelectorAll("[data-ph]").forEach((el) => { el.placeholder = t(el.dataset.ph); });
   if (state.watch !== null) $("recBtn").textContent = t("stop");
-  fillCountries(); renderEntries(); renderStats(); renderStory();
+  fillCountries(); renderEntries(); renderStats(); renderStory(); updateTools();
 }
 $("lang").addEventListener("change", (e) => { lang = e.target.value; applyLang(); });
 
@@ -181,9 +181,13 @@ $("shareLoc").addEventListener("click", async () => {
 
 // ---------- PRZYDATNE ----------
 function updateTools() {
+  // linki zewnętrzne w języku wybranym przez użytkownika (nie wg przeglądarki)
+  const hl = { pl: "pl", en: "en", zh: "zh-CN" }[lang] || "en";
   const p = state.pos, at = p ? `/@${p[0].toFixed(4)},${p[1].toFixed(4)},14z` : "";
-  document.querySelectorAll(".tool[data-q]").forEach((a) => { a.href = `https://www.google.com/maps/search/${encodeURIComponent(a.dataset.q)}${at}`; });
-  $("transitLink").href = "https://www.google.com/maps/dir/?api=1&travelmode=transit" + (p ? `&origin=${p[0]},${p[1]}` : "");
+  document.querySelectorAll(".tool[data-q]").forEach((a) => { a.href = `https://www.google.com/maps/search/${encodeURIComponent(a.dataset.q)}${at}?hl=${hl}`; });
+  $("transitLink").href = `https://www.google.com/maps/dir/?api=1&travelmode=transit&hl=${hl}` + (p ? `&origin=${p[0]},${p[1]}` : "");
+  $("translateLink").href = `https://translate.google.com/?hl=${hl}&sl=auto&tl=${hl}&op=translate`;
+  $("esimLink").href = { pl: "https://www.airalo.com/pl", zh: "https://www.airalo.com/zh-CN" }[lang] || "https://www.airalo.com/";
 }
 
 // ---------- zakup (demo) ----------

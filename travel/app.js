@@ -55,11 +55,13 @@ function dist(a, b) {
 }
 const km = () => state.track.reduce((s, p, i) => (i ? s + dist(state.track[i - 1], p) : 0), 0);
 
+$("quick").addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) document.querySelector(`#tabs button[data-tab="${b.dataset.go}"]`).click(); });
+
 // ---------- PODRÓŻ ----------
 let tripMap, trackLine;
 $("startTrip").addEventListener("click", async () => {
   state.trip = { name: $("tripName").value.trim() || t("myTrip"), start: Date.now() };
-  $("tripStart").hidden = true; $("tripBody").hidden = false; $("tripTitle").textContent = state.trip.name;
+  $("tripStart").hidden = true; $("quick").hidden = true; $("tripBody").hidden = false; $("tripTitle").textContent = state.trip.name;
   tripMap = makeMap("tripMap");
   trackLine = L.polyline([], { color: "#e0592a", weight: 5 }).addTo(tripMap);
   try { const p = await getPos(); tripMap.setView(p, 14); } catch { /* zostaje widok domyślny */ }

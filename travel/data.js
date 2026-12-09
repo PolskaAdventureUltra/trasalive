@@ -44,7 +44,7 @@ const T = {
   pl: {
     demo: "Darmowa wersja w przeglądarce – nic nie jest zapisywane po zamknięciu karty. Aplikacja na telefon z zapisem podróży – wkrótce.",
     tTrip: "Podróż", tStory: "Relacja", tPlaces: "Miejsca", tSafe: "Bezpieczeństwo", tTools: "Przydatne",
-    startTrip: "Rozpocznij podróż", myTrip: "Moja podróż", tripName: "Nazwa podróży", tripPh: "np. Gruzja 2027",
+    q1: "SOS i numery", q1s: "112 i numery alarmowe 35+ krajów", q2: "Miejsca", q2s: "Polecane przez podróżników", q3: "Przydatne", q3s: "Noclegi, dojazd, tłumacz, eSIM", heroTitle: "Odkrywaj świat.", heroSub: "Zapisuj podróże, dziel się relacją z bliskimi i bądź bezpieczny – w każdym kraju.", chip1: "Dziennik z mapą", chip2: "Relacja sama się tworzy", chip3: "SOS w 35+ krajach", startTrip: "Rozpocznij podróż", myTrip: "Moja podróż", tripName: "Nazwa podróży", tripPh: "np. Gruzja 2027",
     rec: "Nagrywaj trasę", stop: "Zatrzymaj nagrywanie", addEntry: "Dodaj wpis",
     notePh: "Co się dzieje? Gdzie jesteś?", photo: "Zdjęcia", save: "Dodaj do podróży",
     noEntries: "Brak wpisów. Dodaj pierwszy – zdjęcie, notatkę albo samo miejsce.",
@@ -65,7 +65,7 @@ const T = {
   en: {
     demo: "Free browser version – nothing is saved after you close the tab. Phone app with saved trips – coming soon.",
     tTrip: "Trip", tStory: "Story", tPlaces: "Places", tSafe: "Safety", tTools: "Useful",
-    startTrip: "Start a trip", myTrip: "My trip", tripName: "Trip name", tripPh: "e.g. Georgia 2027",
+    q1: "SOS & numbers", q1s: "Emergency numbers in 35+ countries", q2: "Places", q2s: "Recommended by travellers", q3: "Useful", q3s: "Stays, transport, translator, eSIM", heroTitle: "Explore the world.", heroSub: "Keep a travel journal, share your story with loved ones and stay safe – in any country.", chip1: "Journal with a map", chip2: "Story builds itself", chip3: "SOS in 35+ countries", startTrip: "Start a trip", myTrip: "My trip", tripName: "Trip name", tripPh: "e.g. Georgia 2027",
     rec: "Record route", stop: "Stop recording", addEntry: "Add entry",
     notePh: "What's happening? Where are you?", photo: "Photos", save: "Add to trip",
     noEntries: "No entries yet. Add the first one – a photo, a note or just a place.",
@@ -86,7 +86,7 @@ const T = {
   zh: {
     demo: "免费浏览器版 – 关闭页面后不保存任何数据。可保存旅程的手机应用即将推出。",
     tTrip: "旅程", tStory: "游记", tPlaces: "地点", tSafe: "安全", tTools: "实用",
-    startTrip: "开始旅程", myTrip: "我的旅程", tripName: "旅程名称", tripPh: "例如：格鲁吉亚 2027",
+    q1: "紧急求助", q1s: "35+ 国家紧急电话", q2: "地点", q2s: "旅行者推荐", q3: "实用", q3s: "住宿、交通、翻译、eSIM", heroTitle: "探索世界。", heroSub: "记录旅程，与亲友分享游记，在任何国家都更安心。", chip1: "带地图的旅行日记", chip2: "游记自动生成", chip3: "35+ 国家紧急求助", startTrip: "开始旅程", myTrip: "我的旅程", tripName: "旅程名称", tripPh: "例如：格鲁吉亚 2027",
     rec: "记录路线", stop: "停止记录", addEntry: "添加记录",
     notePh: "发生了什么？您在哪里？", photo: "照片", save: "加入旅程",
     noEntries: "还没有记录。添加第一条 – 照片、笔记或地点。",

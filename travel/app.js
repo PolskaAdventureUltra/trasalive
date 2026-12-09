@@ -8,7 +8,6 @@ const t = (k) => (k in T[lang] ? T[lang][k] : T.en[k] ?? T.pl[k] ?? k);
 
 const state = { trip: null, track: [], entries: [], places: [], pending: [], watch: null, pos: null, share: "friends" };
 const DEFAULT = [52.0, 19.4];
-const FEEDBACK_MAIL = "kontakt@zyskwfirmie.pl"; // opinie z aplikacji
 
 // ---------- język ----------
 function applyLang() {
@@ -19,7 +18,6 @@ function applyLang() {
   document.querySelectorAll("[data-ph]").forEach((el) => { el.placeholder = t(el.dataset.ph); });
   if (state.watch !== null) $("recBtn").textContent = t("stop");
   fillCountries(); renderEntries(); renderStats(); renderStory(); updateTools();
-  fbLink();
 }
 $("lang").addEventListener("change", (e) => { lang = e.target.value; applyLang(); });
 
@@ -314,9 +312,36 @@ $("endTrip").addEventListener("click", () => {
   msg("startMsg", t("endDone"));
 });
 
-// ---------- opinie: zwykły e-mail (bez serwera i formularza) ----------
-function fbLink() {
-  const subj = `${t("fbSubj")} [${lang.toUpperCase()}]`;
-  $("fbMail").href = `mailto:${FEEDBACK_MAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(t("fbBody"))}`;
-}
-fbLink();
+// ---------- opinie: formularz → e-mail przez Web3Forms (osoba pisząca nie widzi adresu odbiorcy) ----------
+// Klucz Web3Forms jest z założenia publiczny: pozwala tylko wysłać wiadomość na adres przypisany do klucza.
+const FB_URL = "https://api.web3forms.com/submit";
+const FB_KEY = "WEB3FORMS_KEY"; // ← klucz od Artura (web3forms.com, adres kontakt@zyskwfirmie.pl)
+$("fbForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const text = $("fbText").value.trim();
+  if ($("fbWeb").value) return; // pułapka na boty
+  if (text.length < 3) { $("fbMsg").textContent = t("fbShort"); return; }
+  $("fbSend").disabled = true;
+  try {
+    const about = $("fbAbout").value.trim();
+    const res = await fetch(FB_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        access_key: FB_KEY,
+        subject: `PAU Travel – opinia [${lang.toUpperCase()}]`,
+        from_name: "PAU Travel",
+        "Język": lang.toUpperCase(),
+        "Skąd / dokąd": about || "–",
+        "Opinia": text,
+        botcheck: "",
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.success) throw new Error(res.status);
+    $("fbForm").reset();
+    $("fbMsg").textContent = t("fbThanks");
+  } catch (_) {
+    $("fbMsg").textContent = t("fbErr");
+  } finally { $("fbSend").disabled = false; }
+});

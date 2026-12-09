@@ -118,6 +118,7 @@ const T = {
     instNote: "To wersja do wypróbowania: nic nie jest zapisywane – po zamknięciu aplikacji Twoje wpisy znikają. Zapisywanie podróży będzie w pełnej wersji.",
     endBtn: "✕ Zakończ i wyczyść", endQ: "Wszystko z tej podróży (wpisy, zdjęcia, trasa) zostanie usunięte. Kontynuować?", endHint: "Wersja darmowa niczego nie zapisuje.", endDone: "✓ Wszystko usunięte. Aby wyjść na ekran telefonu, naciśnij Wstecz lub zamknij aplikację gestem.",
     rights: "Wszelkie prawa zastrzeżone.",
+    famT: "Daj znać bliskim", famStart: "📣 Wyruszam", famHere: "📍 Gdzie jestem", famArr: "✅ Jestem na miejscu", famHint: "Wiadomość z linkiem do mapy wyślesz SMS-em lub komunikatorem (WhatsApp, Messenger…) z telefonu. Nic nie trafia na nasz serwer.", msgStart: "Wyruszam w podróż „{n}”. Tu jestem teraz:", msgHere: "Podróż „{n}” – tu jestem teraz:", msgArr: "Jestem bezpiecznie na miejscu – podróż „{n}”. Jestem tutaj:", msgNoLoc: "(nie udało się ustalić położenia)",
   },
   en: {
     demo: "Free version – nothing is saved: everything disappears when you close the app. Full app with saved trips – coming soon.",
@@ -195,6 +196,7 @@ const T = {
     instNote: "This is a try-out version: nothing is saved – your entries disappear when you close the app. Saving trips will come in the full version.",
     endBtn: "✕ End and clear", endQ: "Everything from this trip (entries, photos, route) will be deleted. Continue?", endHint: "The free version saves nothing.", endDone: "✓ Everything deleted. To return to your home screen, press Back or close the app with a gesture.",
     rights: "All rights reserved.",
+    famT: "Let your loved ones know", famStart: "📣 Setting off", famHere: "📍 Where I am", famArr: "✅ Arrived safely", famHint: "Send a message with a map link by SMS or a messenger (WhatsApp, Messenger…) from your phone. Nothing goes to our server.", msgStart: "I’m setting off on my trip “{n}”. I’m here now:", msgHere: "Trip “{n}” – I’m here now:", msgArr: "I’ve arrived safely – trip “{n}”. I’m here:", msgNoLoc: "(location unavailable)",
   },
   zh: {
     demo: "免费版 – 不保存任何数据：关闭应用后内容即消失。可保存旅程的完整版应用即将推出。",
@@ -272,6 +274,7 @@ const T = {
     instNote: "这是试用版：不保存任何内容 – 关闭应用后记录即消失。保存旅程功能将在完整版中提供。",
     endBtn: "✕ 结束并清除", endQ: "本次旅程的全部内容（记录、照片、路线）将被删除。继续吗？", endHint: "免费版不保存任何内容。", endDone: "✓ 已全部删除。按返回键或用手势关闭应用即可回到手机主屏幕。",
     rights: "版权所有。",
+    famT: "告诉家人", famStart: "📣 出发了", famHere: "📍 我在哪里", famArr: "✅ 已平安到达", famHint: "通过手机短信或聊天应用（WhatsApp、微信等）发送带地图链接的消息。任何内容都不会发送到我们的服务器。", msgStart: "我出发了，旅程“{n}”。我现在在这里：", msgHere: "旅程“{n}”– 我现在在这里：", msgArr: "我已平安到达 – 旅程“{n}”。我在这里：", msgNoLoc: "（无法获取位置）",
   },
   de: {
     demo: "Kostenlose Version – nichts wird gespeichert: Beim Schließen der App verschwindet alles. Vollversion mit gespeicherten Reisen – bald verfügbar.",
@@ -415,6 +418,7 @@ const T = {
     instNote: "Dies ist eine Testversion: Nichts wird gespeichert – deine Einträge verschwinden beim Schließen der App. Das Speichern von Reisen kommt mit der Vollversion.",
     endBtn: "✕ Beenden und löschen", endQ: "Alles von dieser Reise (Einträge, Fotos, Route) wird gelöscht. Fortfahren?", endHint: "Die kostenlose Version speichert nichts.", endDone: "✓ Alles gelöscht. Zum Startbildschirm: Zurück drücken oder App per Geste schließen.",
     rights: "Alle Rechte vorbehalten.",
+    famT: "Angehörigen Bescheid geben", famStart: "📣 Ich breche auf", famHere: "📍 Wo ich bin", famArr: "✅ Gut angekommen", famHint: "Nachricht mit Kartenlink per SMS oder Messenger (WhatsApp, Messenger …) vom Handy senden. Nichts gelangt auf unseren Server.", msgStart: "Ich breche zu meiner Reise „{n}“ auf. Hier bin ich gerade:", msgHere: "Reise „{n}“ – hier bin ich gerade:", msgArr: "Ich bin gut angekommen – Reise „{n}“. Ich bin hier:", msgNoLoc: "(Standort nicht verfügbar)",
   },
   fr: {
     demo: "Version gratuite – rien n’est enregistré : tout disparaît à la fermeture de l’application. Application complète avec voyages enregistrés – bientôt.",
@@ -558,6 +562,7 @@ const T = {
     instNote: "Version d’essai : rien n’est enregistré – vos entrées disparaissent à la fermeture de l’application. L’enregistrement des voyages viendra avec la version complète.",
     endBtn: "✕ Terminer et effacer", endQ: "Tout ce voyage (entrées, photos, itinéraire) sera supprimé. Continuer ?", endHint: "La version gratuite n’enregistre rien.", endDone: "✓ Tout est supprimé. Pour revenir à l’écran d’accueil, appuyez sur Retour ou fermez l’application par un geste.",
     rights: "Tous droits réservés.",
+    famT: "Prévenir vos proches", famStart: "📣 Je pars", famHere: "📍 Où je suis", famArr: "✅ Bien arrivé·e", famHint: "Envoyez un message avec un lien de carte par SMS ou messagerie (WhatsApp, Messenger…) depuis votre téléphone. Rien n’est envoyé sur notre serveur.", msgStart: "Je pars pour mon voyage « {n} ». Je suis ici en ce moment :", msgHere: "Voyage « {n} » – je suis ici en ce moment :", msgArr: "Je suis bien arrivé·e – voyage « {n} ». Je suis ici :", msgNoLoc: "(position indisponible)",
   },
   it: {
     demo: "Versione gratuita – non viene salvato nulla: chiudendo l’app tutto scompare. App completa con viaggi salvati – in arrivo.",
@@ -701,6 +706,7 @@ const T = {
     instNote: "Versione di prova: non viene salvato nulla – le tue note scompaiono alla chiusura dell’app. Il salvataggio dei viaggi arriverà con la versione completa.",
     endBtn: "✕ Termina e cancella", endQ: "Tutto di questo viaggio (note, foto, percorso) verrà eliminato. Continuare?", endHint: "La versione gratuita non salva nulla.", endDone: "✓ Tutto eliminato. Per tornare alla schermata home premi Indietro o chiudi l’app con un gesto.",
     rights: "Tutti i diritti riservati.",
+    famT: "Avvisa i tuoi cari", famStart: "📣 Parto", famHere: "📍 Dove sono", famArr: "✅ Arrivato/a sano e salvo", famHint: "Invia un messaggio con il link alla mappa via SMS o app di messaggistica (WhatsApp, Messenger…) dal telefono. Nulla arriva al nostro server.", msgStart: "Parto per il viaggio «{n}». Ora sono qui:", msgHere: "Viaggio «{n}» – ora sono qui:", msgArr: "Sono arrivato/a sano e salvo – viaggio «{n}». Sono qui:", msgNoLoc: "(posizione non disponibile)",
   },
 };
 

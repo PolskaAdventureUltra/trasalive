@@ -210,18 +210,32 @@ $("phr").addEventListener("click", (e) => {
   b.classList.add("on"); u.onend = u.onerror = () => b.classList.remove("on");
   speechSynthesis.speak(u);
 });
+// linki do mapy dla położenia
+function mapLinks(p) {
+  const la = p[0].toFixed(5), lo = p[1].toFixed(5);
+  return { google: `https://www.google.com/maps?q=${la},${lo}`, osm: `https://www.openstreetmap.org/?mlat=${la}&mlon=${lo}#map=16/${la}/${lo}` };
+}
+// wysyłka wiadomości przez telefon (SMS / komunikator) – nic nie idzie na nasz serwer
+async function sendText(text, msgId, num) {
+  if (num) { location.href = `sms:${num}?body=${encodeURIComponent(text)}`; msg(msgId, "✓"); return; }
+  if (navigator.share) { try { await navigator.share({ text }); msg(msgId, "✓"); return; } catch (e) { if (e && e.name === "AbortError") { msg(msgId, ""); return; } } }
+  try { await navigator.clipboard.writeText(text); msg(msgId, t("copied")); } catch { msg(msgId, text); }
+}
 $("shareLoc").addEventListener("click", async () => {
   msg("safeMsg", t("locWait"));
   let p; try { p = await getPos(); } catch { return msg("safeMsg", t("locErr"), true); }
-  const ll = `${p[0].toFixed(5)},${p[1].toFixed(5)}`;
-  const google = `https://www.google.com/maps?q=${ll}`;
-  const osm = `https://www.openstreetmap.org/?mlat=${p[0].toFixed(5)}&mlon=${p[1].toFixed(5)}#map=16/${p[0].toFixed(5)}/${p[1].toFixed(5)}`;
-  const text = `${t("here")}: ${google}
-(OpenStreetMap: ${osm})`, num = $("contact").value.replace(/[^\d+]/g, "");
-  if (num) { location.href = `sms:${num}?body=${encodeURIComponent(text)}`; msg("safeMsg", "✓"); return; }
-  if (navigator.share) { try { await navigator.share({ text }); msg("safeMsg", "✓"); return; } catch { /* anulowano */ } }
-  try { await navigator.clipboard.writeText(text); msg("safeMsg", t("copied")); } catch { msg("safeMsg", text); }
+  const m = mapLinks(p);
+  sendText(`${t("here")}: ${m.google}\n(OpenStreetMap: ${m.osm})`, "safeMsg", $("contact").value.replace(/[^\d+]/g, ""));
 });
+// ---------- DAJ ZNAĆ BLISKIM (wyruszam / gdzie jestem / jestem na miejscu) ----------
+document.querySelectorAll("[data-fam]").forEach((b) => b.addEventListener("click", async () => {
+  const kind = b.dataset.fam, key = { start: "msgStart", here: "msgHere", arr: "msgArr" }[kind];
+  const name = state.trip ? state.trip.name : t("myTrip");
+  msg("famMsg", t("locWait"));
+  let where;
+  try { const m = mapLinks(await getPos()); where = m.google; } catch { where = t("msgNoLoc"); }
+  sendText(`${t(key).replace("{n}", name)} ${where}`, "famMsg", $("contact").value.replace(/[^\d+]/g, ""));
+}));
 
 // ---------- PRZYDATNE ----------
 function updateTools() {

@@ -79,7 +79,8 @@ footer a{color:#93ab9a}
 .apka-opcja{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:1rem}
 .apka-typ{color:#cfe0d4}
 
-/* logo PAU w nagłówku – białe okrągłe tło (napis logo jest granatowy) */
-.naglowek{display:flex;align-items:center;gap:20px}
-.logo-pau{flex:none;width:120px;height:120px;border-radius:50%;background:#fff;padding:8px;box-sizing:border-box;box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 0 3px rgba(255,106,61,.35)}
-@media (max-width:520px){.naglowek{flex-direction:column;align-items:flex-start;gap:14px}.logo-pau{width:96px;height:96px}}
+/* logo PAU – po prawej obok tytułu, mniejsze */
+.tytul-logo{display:flex;align-items:center;justify-content:flex-start;gap:16px}
+.tytul-logo h1{margin:0}
+.logo-pau{flex:none;width:84px;height:84px;border-radius:50%;background:#fff;padding:5px;box-sizing:border-box;box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 0 2px rgba(255,106,61,.35)}
+@media (max-width:520px){.logo-pau{width:64px;height:64px;padding:4px}}

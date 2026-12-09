@@ -8,7 +8,7 @@ const t = (k) => (k in T[lang] ? T[lang][k] : T.en[k] ?? T.pl[k] ?? k);
 
 const state = { trip: null, track: [], entries: [], places: [], pending: [], watch: null, pos: null, share: "friends" };
 const DEFAULT = [52.0, 19.4];
-const FEEDBACK_MAIL = "kontakt@trasalive.pl"; // opinie z aplikacji
+const FEEDBACK_MAIL = "kontakt@zyskwfirmie.pl"; // opinie z aplikacji
 
 // ---------- język ----------
 function applyLang() {
@@ -320,7 +320,3 @@ function fbLink() {
   $("fbMail").href = `mailto:${FEEDBACK_MAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(t("fbBody"))}`;
 }
 fbLink();
-$("fbCopy").addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText(FEEDBACK_MAIL); $("fbMsg").textContent = t("fbCopied"); }
-  catch (_) { prompt("E-mail:", FEEDBACK_MAIL); }
-});

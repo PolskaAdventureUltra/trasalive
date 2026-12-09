@@ -15,7 +15,8 @@
 <body>
 <header class="top">
   <a class="brand" href="../"><span class="logo">✈</span><b>PAU Travel</b><span class="badge">TrasaLive</span></a>
-  <select id="lang" aria-label="Język / Language / 语言"><option value="pl">PL</option><option value="en">EN</option><option value="zh">中文</option></select>
+  <div class="top-actions"><button type="button" id="themeBtn" class="theme-btn" aria-label="Motyw jasny / ciemny">🌙</button>
+  <select id="lang" aria-label="Język / Language / 语言"><option value="pl">PL</option><option value="en">EN</option><option value="zh">中文</option></select></div>
 </header>
 <p class="demo-bar" data-t="demo"></p>
 
@@ -56,6 +57,7 @@
 
   <!-- RELACJA -->
   <section class="tab" id="tab-story" hidden>
+    <div class="banner b-story"><span class="ico3d" aria-hidden="true">📖</span><div><h2 data-t="tStory"></h2><p data-t="bStory"></p></div></div>
     <p class="empty" id="storyEmpty" data-t="storyEmpty"></p>
     <div id="story" hidden>
       <div class="story-cover"><h2 id="storyTitle"></h2><p id="storyStats"></p></div>
@@ -71,7 +73,7 @@
 
   <!-- MIEJSCA -->
   <section class="tab" id="tab-places" hidden>
-    <h2 data-t="places"></h2>
+    <div class="banner b-places"><span class="ico3d" aria-hidden="true">📍</span><div><h2 data-t="places"></h2><p data-t="bPlaces"></p></div></div>
     <div class="map tall" id="placesMap"></div>
     <div class="card">
       <h3 data-t="addPlace"></h3>
@@ -82,6 +84,7 @@
 
   <!-- BEZPIECZEŃSTWO -->
   <section class="tab" id="tab-safe" hidden>
+    <div class="banner b-safe"><span class="ico3d" aria-hidden="true">🚨</span><div><h2 data-t="tSafe"></h2><p data-t="bSafe"></p></div></div>
     <div class="row2"><label for="country" data-t="country"></label><select id="country"></select></div>
     <a class="sos" id="sosBtn" href="tel:112"><span data-t="sos"></span> <b id="sosNum">112</b></a>
     <div class="card">
@@ -101,7 +104,7 @@
 
   <!-- PRZYDATNE -->
   <section class="tab" id="tab-tools" hidden>
-    <h2 data-t="tools"></h2>
+    <div class="banner b-tools"><span class="ico3d" aria-hidden="true">🧳</span><div><h2 data-t="tools"></h2><p data-t="bTools"></p></div></div>
     <div class="tools">
       <a class="tool" data-q="hotel" target="_blank" rel="noopener"><span>🛏</span><b data-t="sleep"></b></a>
       <a class="tool" data-q="restaurant" target="_blank" rel="noopener"><span>🍽</span><b data-t="eat"></b></a>

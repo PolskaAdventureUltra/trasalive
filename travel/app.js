@@ -192,6 +192,15 @@ $("buyClose").addEventListener("click", () => $("buyDlg").close());
 
 function msg(id, text, err) { const m = $(id); m.textContent = text; m.classList.toggle("err", !!err); }
 
+// ---------- motyw jasny / ciemny (bez zapisywania – zgodnie z ustawieniem telefonu, przełącznik na tę wizytę) ----------
+function setTheme(dark) {
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  $("themeBtn").textContent = dark ? "☀️" : "🌙";
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#070f22" : "#0b3d5c";
+}
+setTheme(matchMedia("(prefers-color-scheme: dark)").matches);
+$("themeBtn").addEventListener("click", () => setTheme(document.documentElement.dataset.theme !== "dark"));
+
 applyLang();
 updateTools();
 // #trip, #story, #places, #safe, #tools – otwiera zakładkę z adresu

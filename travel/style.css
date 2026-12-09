@@ -121,3 +121,76 @@ body { background: #f3f5fb; }
 .tabs { background: rgba(255,255,255,.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 .tabs button.on { color: #ff4f7b; }
 .story-cover { background: radial-gradient(70% 80% at 20% 0%, rgba(255,122,69,.6), transparent 60%), linear-gradient(135deg, #0b1a3a, #2a3f8f); }
+
+/* ================= MOTYWY + nowoczesne 3D we wszystkich zakładkach ================= */
+:root, [data-theme="light"] { --bg: #f3f5fb; --surface: #ffffff; --surface2: #f6f8ff; --ink: #14203a; --muted: #5d6a85; --line: rgba(20,33,58,.08); --brand: #13306b; --shadow: 0 10px 28px rgba(11,26,58,.08); --input: #fff; --inputLine: #d3dbea; }
+[data-theme="dark"] { --bg: #070f22; --surface: rgba(255,255,255,.055); --surface2: rgba(255,255,255,.03); --ink: #e7eefb; --muted: #94a5c6; --line: rgba(255,255,255,.09); --brand: #9fd4ff; --shadow: 0 12px 30px rgba(0,0,0,.35); --input: rgba(255,255,255,.06); --inputLine: rgba(255,255,255,.14); color-scheme: dark; }
+html, body { background: var(--bg); color: var(--ink); transition: background .3s, color .3s; }
+[data-theme="dark"] body { background: radial-gradient(60% 40% at 80% 0%, rgba(124,92,255,.16), transparent 60%), radial-gradient(50% 40% at 0% 30%, rgba(255,122,69,.10), transparent 60%), var(--bg); background-attachment: fixed; }
+.top-actions { display: flex; gap: 8px; align-items: center; }
+.theme-btn { width: 38px; height: 34px; border-radius: 10px; border: 0; background: rgba(255,255,255,.14); cursor: pointer; font-size: 17px; }
+.card, .entries li, .day .item, .tool, .quick button, dialog { background: var(--surface); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow); }
+[data-theme="dark"] .card, [data-theme="dark"] .entries li, [data-theme="dark"] .day .item, [data-theme="dark"] .tool, [data-theme="dark"] .quick button { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+[data-theme="dark"] .quick button { background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); }
+[data-theme="dark"] dialog { background: #0e1a36; }
+.card { border-radius: 20px; }
+input, textarea, select { background: var(--input); color: var(--ink); border: 1px solid var(--inputLine); border-radius: 12px; transition: border-color .2s, box-shadow .2s; }
+input:focus, textarea:focus, select:focus { outline: none; border-color: #ff7a45; box-shadow: 0 0 0 4px rgba(255,122,69,.18); }
+.hero-form input { background: #fff; color: #14203a; border-color: #d3dbea; }
+label, .hint, .empty, .stats, .entries .when, .nums dt, .quick i { color: var(--muted); }
+.hero-form label { color: #14203a; }
+h2, h3, .quick b, .trip-head h2, .day h3, .nums dd a { color: var(--brand); }
+.btn { background: var(--surface); color: var(--brand); border: 1px solid var(--inputLine); border-radius: 14px; transition: transform .15s, box-shadow .2s; }
+.btn:active { transform: translateY(1px) scale(.99); }
+.btn.primary { color: #fff; }
+.file { border-color: var(--inputLine); color: var(--muted); border-radius: 14px; }
+.seg button { background: var(--surface); color: var(--ink); border-color: var(--inputLine); }
+.seg button.on { background: linear-gradient(90deg, #ff7a45, #ff4f7b); border-color: transparent; color: #fff; }
+.demo-bar { background: #0b1a36; color: #a9bddc; }
+
+/* nagłówki zakładek z ikoną 3D */
+.banner { position: relative; overflow: hidden; display: flex; gap: 14px; align-items: center; margin: -14px -14px 14px; padding: 22px 18px; color: #fff; perspective: 600px; }
+.banner h2 { color: #fff; margin: 0 0 2px; font-size: 22px; } .banner p { margin: 0; color: rgba(255,255,255,.85); font-size: 14.5px; }
+.b-story { background: radial-gradient(70% 90% at 0% 0%, rgba(255,122,69,.7), transparent 60%), linear-gradient(135deg, #1b2a6b, #5b3bb5); }
+.b-places { background: radial-gradient(70% 90% at 100% 0%, rgba(95,211,224,.6), transparent 60%), linear-gradient(135deg, #0b3d5c, #1a8f7a); }
+.b-safe { background: radial-gradient(70% 90% at 0% 0%, rgba(255,95,109,.6), transparent 60%), linear-gradient(135deg, #5a0f2e, #b3261e); }
+.b-tools { background: radial-gradient(70% 90% at 100% 0%, rgba(255,200,90,.55), transparent 60%), linear-gradient(135deg, #3b2a6b, #c25a2e); }
+.ico3d { flex: none; display: grid; place-items: center; width: 62px; height: 62px; border-radius: 18px; font-size: 32px;
+  background: linear-gradient(145deg, rgba(255,255,255,.35), rgba(255,255,255,.08)); border: 1px solid rgba(255,255,255,.35);
+  box-shadow: 0 14px 28px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.5); transform: rotateX(14deg) rotateY(-16deg); animation: bob 5s ease-in-out infinite; }
+@keyframes bob { 50% { transform: rotateX(4deg) rotateY(10deg) translateY(-4px); } }
+
+/* mapy jak „okna” */
+.map { border-radius: 20px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+[data-theme="dark"] .leaflet-tile { filter: invert(1) hue-rotate(180deg) brightness(.92) contrast(.88) saturate(.8); }
+[data-theme="dark"] .leaflet-container { background: #0b1530; }
+[data-theme="dark"] .leaflet-control-attribution { background: rgba(7,15,34,.7); color: #94a5c6; }
+[data-theme="dark"] .leaflet-bar a { background: #13213f; color: #e7eefb; border-color: rgba(255,255,255,.1); }
+
+/* SOS – przycisk 3D */
+.sos { position: relative; background: radial-gradient(120% 140% at 30% 0%, #ff6b5f, #c4161c 55%, #7d0b12); border-radius: 24px; box-shadow: 0 6px 0 #6b0a10, 0 18px 36px rgba(196,22,28,.45), inset 0 1px 0 rgba(255,255,255,.35); transform: translateY(0); transition: transform .1s, box-shadow .1s; }
+.sos:active { transform: translateY(5px); box-shadow: 0 1px 0 #6b0a10, 0 8px 18px rgba(196,22,28,.4), inset 0 1px 0 rgba(255,255,255,.35); }
+.sos::after { content: ""; position: absolute; inset: -6px; border-radius: 30px; border: 2px solid rgba(255,80,80,.5); animation: ring 2.2s ease-out infinite; }
+@keyframes ring { from { opacity: .9; transform: scale(.96); } to { opacity: 0; transform: scale(1.06); } }
+
+/* Przydatne – kafle 3D */
+.tools { perspective: 900px; }
+.tool { border-radius: 20px; transform-style: preserve-3d; transition: transform .25s, box-shadow .25s; }
+.tool:hover, .tool:focus-visible { transform: rotateX(8deg) rotateY(-8deg) translateY(-4px); }
+.tool span { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; font-size: 24px; background: linear-gradient(135deg, #e8f1ff, #ffe9df); transform: translateZ(24px); box-shadow: 0 8px 16px rgba(11,26,58,.12); }
+[data-theme="dark"] .tool span, [data-theme="dark"] .quick span { background: linear-gradient(135deg, rgba(143,227,255,.22), rgba(255,122,69,.22)); }
+.tool b { color: var(--ink); }
+.buy { border: 1px solid rgba(255,122,69,.5); background: linear-gradient(160deg, rgba(255,122,69,.12), rgba(124,92,255,.10)), var(--surface); }
+.odys { border-left: 4px solid #c8102e; }
+
+/* relacja i wpisy */
+.story-cover { border-radius: 22px; box-shadow: var(--shadow); padding: 26px 20px; }
+.pics img { border-radius: 14px; box-shadow: 0 6px 14px rgba(0,0,0,.15); transition: transform .2s; } .pics img:hover { transform: scale(1.03) rotate(-.5deg); }
+.entries li, .day .item { border-radius: 18px; }
+
+/* pływający pasek zakładek */
+.tabs { left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 12px 30px rgba(11,26,58,.18); padding-bottom: 0; }
+[data-theme="dark"] .tabs { background: rgba(14,26,54,.78); }
+.tabs button { position: relative; }
+.tabs button.on::before { content: ""; position: absolute; top: 5px; width: 40px; height: 32px; border-radius: 12px; background: linear-gradient(135deg, rgba(255,122,69,.18), rgba(255,79,123,.18)); z-index: -1; }
+body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }

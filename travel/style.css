@@ -321,3 +321,7 @@ body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 .globe-top { cursor: grab; touch-action: pan-y; }
 .globe-top:active { cursor: grabbing; }
 .globe-wrap.real .globe-earth { filter: drop-shadow(0 0 28px rgba(80,150,255,.25)); }
+/* opinie */
+.feedback { border: 1px solid rgba(26,166,183,.45); }
+.fb-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.fb-actions .btn { text-decoration: none; text-align: center; }

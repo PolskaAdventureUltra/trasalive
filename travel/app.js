@@ -8,6 +8,7 @@ const t = (k) => (k in T[lang] ? T[lang][k] : T.en[k] ?? T.pl[k] ?? k);
 
 const state = { trip: null, track: [], entries: [], places: [], pending: [], watch: null, pos: null, share: "friends" };
 const DEFAULT = [52.0, 19.4];
+const FEEDBACK_MAIL = "kontakt@trasalive.pl"; // opinie z aplikacji
 
 // ---------- język ----------
 function applyLang() {
@@ -18,6 +19,7 @@ function applyLang() {
   document.querySelectorAll("[data-ph]").forEach((el) => { el.placeholder = t(el.dataset.ph); });
   if (state.watch !== null) $("recBtn").textContent = t("stop");
   fillCountries(); renderEntries(); renderStats(); renderStory(); updateTools();
+  fbLink();
 }
 $("lang").addEventListener("change", (e) => { lang = e.target.value; applyLang(); });
 
@@ -281,9 +283,10 @@ $("themeBtn").addEventListener("click", () => setTheme(document.documentElement.
 ICONS.apply();
 applyLang();
 updateTools();
-// #trip, #story, #places, #safe, #tools – otwiera zakładkę z adresu
-const startTab = document.querySelector(`#tabs button[data-tab="${location.hash.slice(1)}"]`);
+// #trip, #story, #places, #safe, #tools – otwiera zakładkę z adresu; #opinia – karta opinii (link do reklam)
+const startTab = document.querySelector(`#tabs button[data-tab="${location.hash === "#opinia" ? "tools" : location.hash.slice(1)}"]`);
 if (startTab) startTab.click();
+if (location.hash === "#opinia") setTimeout(() => $("opinia").scrollIntoView({ block: "center" }), 300);
 
 // ---------- aplikacja na telefon (PWA): ikonka, pełny ekran, offline – bez zapisywania danych użytkownika ----------
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {}));
@@ -309,4 +312,15 @@ $("endTrip").addEventListener("click", () => {
   window.scrollTo({ top: 0 });
   // bez window.close(): na Androidzie zostawia puste okno. Wstecz na pierwszym ekranie zamyka zainstalowaną apkę.
   msg("startMsg", t("endDone"));
+});
+
+// ---------- opinie: zwykły e-mail (bez serwera i formularza) ----------
+function fbLink() {
+  const subj = `${t("fbSubj")} [${lang.toUpperCase()}]`;
+  $("fbMail").href = `mailto:${FEEDBACK_MAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(t("fbBody"))}`;
+}
+fbLink();
+$("fbCopy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(FEEDBACK_MAIL); $("fbMsg").textContent = t("fbCopied"); }
+  catch (_) { prompt("E-mail:", FEEDBACK_MAIL); }
 });

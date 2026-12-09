@@ -61,6 +61,7 @@ $("quick").addEventListener("click", (e) => { const b = e.target.closest("[data-
 // ---------- PODRÓŻ ----------
 let tripMap, trackLine;
 $("startTrip").addEventListener("click", async () => {
+  $("startMsg").textContent = "";
   state.trip = { name: $("tripName").value.trim() || t("myTrip"), start: Date.now() };
   $("tripStart").hidden = true; $("quick").hidden = true; $("tripBody").hidden = false; $("tripTitle").textContent = state.trip.name;
   tripMap = makeMap("tripMap");
@@ -278,7 +279,7 @@ $("installBtn").addEventListener("click", async () => { if (!installEvt) return;
 if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) $("installCard").hidden = true;
 addEventListener("appinstalled", () => { $("installCard").hidden = true; });
 
-// ---------- zakończ i wyczyść (wersja darmowa): czyści podróż na miejscu – bez zamykania i przeładowania ----------
+// ---------- zamknij i wyczyść (wersja darmowa): czyści wszystko na miejscu, potem zamyka aplikację ----------
 $("endTrip").addEventListener("click", () => {
   if (!confirm(t("endQ"))) return;
   if (state.watch !== null) { navigator.geolocation.clearWatch(state.watch); state.watch = null; }
@@ -291,5 +292,8 @@ $("endTrip").addEventListener("click", () => {
   const b = $("recBtn"); b.textContent = t("rec"); b.classList.remove("rec");
   $("tripBody").hidden = true; $("tripStart").hidden = false; $("quick").hidden = false;
   renderStory();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({ top: 0 });
+  // zamknięcie aplikacji (działa w apce uruchomionej z ikonki na Androidzie); jeśli telefon nie pozwoli – komunikat
+  try { window.close(); } catch { /* brak zgody */ }
+  setTimeout(() => { if (!window.closed) msg("startMsg", t("endDone")); }, 400);
 });

@@ -306,3 +306,5 @@ body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 .end-btn { width: 100%; margin-top: 18px; border: 2px solid rgba(200,16,46,.55) !important; color: #c8102e !important; font-weight: 700; }
 [data-theme="dark"] .end-btn { color: #ff8a80 !important; }
 .end-hint { text-align: center; margin-top: 6px; }
+.end-done:empty{display:none}
+.end-done{display:inline-block;padding:.5rem .8rem;border-radius:10px;background:rgba(46,160,90,.18);border:1px solid rgba(46,160,90,.5)}

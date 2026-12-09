@@ -4,7 +4,7 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 let lang = (navigator.language || "pl").slice(0, 2);
 if (!T[lang]) lang = "en";
-const t = (k) => T[lang][k] || T.pl[k] || k;
+const t = (k) => (k in T[lang] ? T[lang][k] : T.en[k] ?? T.pl[k] ?? k);
 
 const state = { trip: null, track: [], entries: [], places: [], pending: [], watch: null, pos: null, share: "friends" };
 const DEFAULT = [52.0, 19.4];
@@ -12,11 +12,12 @@ const DEFAULT = [52.0, 19.4];
 // ---------- język ----------
 function applyLang() {
   document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+  $("odys").hidden = lang !== "pl";
   $("lang").value = lang;
   document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = t(el.dataset.t); });
   document.querySelectorAll("[data-ph]").forEach((el) => { el.placeholder = t(el.dataset.ph); });
   if (state.watch !== null) $("recBtn").textContent = t("stop");
-  fillCountries(); renderEntries(); renderStats(); renderStory();
+  fillCountries(); renderEntries(); renderStats(); renderStory(); updateTools();
 }
 $("lang").addEventListener("change", (e) => { lang = e.target.value; applyLang(); });
 
@@ -39,7 +40,7 @@ function makeMap(id, center, zoom) {
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(m);
   maps[id] = m; return m;
 }
-const pin = (emoji) => L.divIcon({ className: "pin", html: emoji, iconSize: [24, 24], iconAnchor: [12, 22] });
+const pin = (name) => L.divIcon({ className: "pin3d", html: ICONS.tile(name), iconSize: [30, 30], iconAnchor: [15, 28] });
 
 // ---------- położenie ----------
 function getPos() {
@@ -55,11 +56,13 @@ function dist(a, b) {
 }
 const km = () => state.track.reduce((s, p, i) => (i ? s + dist(state.track[i - 1], p) : 0), 0);
 
+$("quick").addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) document.querySelector(`#tabs button[data-tab="${b.dataset.go}"]`).click(); });
+
 // ---------- PODRÓŻ ----------
 let tripMap, trackLine;
 $("startTrip").addEventListener("click", async () => {
   state.trip = { name: $("tripName").value.trim() || t("myTrip"), start: Date.now() };
-  $("tripStart").hidden = true; $("tripBody").hidden = false; $("tripTitle").textContent = state.trip.name;
+  $("tripStart").hidden = true; $("quick").hidden = true; $("tripBody").hidden = false; $("tripTitle").textContent = state.trip.name;
   tripMap = makeMap("tripMap");
   trackLine = L.polyline([], { color: "#e0592a", weight: 5 }).addTo(tripMap);
   try { const p = await getPos(); tripMap.setView(p, 14); } catch { /* zostaje widok domyślny */ }
@@ -89,7 +92,7 @@ $("addEntry").addEventListener("click", async () => {
   const e = { note, pics: state.pending.slice(), pos, at: Date.now() };
   state.entries.push(e); state.pending = [];
   $("note").value = ""; $("thumbs").innerHTML = ""; msg("tripMsg", "✓");
-  L.marker(pos, { icon: pin(e.pics.length ? "📷" : "📝") }).addTo(tripMap);
+  L.marker(pos, { icon: pin(e.pics.length ? "camera" : "note") }).addTo(tripMap);
   renderEntries(); renderStats();
 });
 function renderStats() {
@@ -122,7 +125,7 @@ function renderStory() {
   if (!storyMap) storyMap = makeMap("storyMap"); else storyMap.eachLayer((l) => { if (!(l instanceof L.TileLayer)) storyMap.removeLayer(l); });
   const pts = state.track.concat(state.entries.map((e) => e.pos));
   if (state.track.length > 1) L.polyline(state.track, { color: "#e0592a", weight: 5 }).addTo(storyMap);
-  state.entries.forEach((e, i) => L.marker(e.pos, { icon: pin(e.pics.length ? "📷" : "📝") }).addTo(storyMap).bindPopup(esc(e.note || "#" + (i + 1))));
+  state.entries.forEach((e, i) => L.marker(e.pos, { icon: pin(e.pics.length ? "camera" : "note") }).addTo(storyMap).bindPopup(esc(e.note || "#" + (i + 1))));
   setTimeout(() => { storyMap.invalidateSize(); if (pts.length) storyMap.fitBounds(L.latLngBounds(pts).pad(0.3), { maxZoom: 15 }); }, 60);
 }
 $("shareSeg").addEventListener("click", (e) => {
@@ -132,7 +135,7 @@ $("shareSeg").addEventListener("click", (e) => {
 
 // ---------- MIEJSCA ----------
 let placesMap;
-const PLACE_ICON = { view: "🏞", food: "🍽", sleep: "🛏", water: "🚰", info: "ℹ️" };
+const PLACE_ICON = { view: "mountain", food: "food", sleep: "bed", water: "drop", info: "info" };
 async function initPlaces() {
   if (placesMap) return;
   placesMap = makeMap("placesMap");
@@ -151,22 +154,61 @@ $("addPlace").addEventListener("click", () => {
 });
 
 // ---------- BEZPIECZEŃSTWO ----------
+const cn = (c) => c.n[lang] || c.n.en;
 function fillCountries() {
   const sel = $("country"), cur = sel.value || guessCountry();
-  sel.innerHTML = EMERGENCY.slice().sort((a, b) => a.n[lang].localeCompare(b.n[lang], lang)).map((c) => `<option value="${c.c}">${esc(c.n[lang])}</option>`).join("");
-  sel.value = cur; showNumbers();
+  sel.innerHTML = EMERGENCY.slice().sort((a, b) => cn(a).localeCompare(cn(b), lang)).map((c) => `<option value="${c.c}">${esc(cn(c))}</option>`).join("");
+  sel.value = cur; $("country2").innerHTML = sel.innerHTML; showNumbers();
 }
 function guessCountry() {
   const reg = (navigator.language.split("-")[1] || "").toUpperCase();
-  return EMERGENCY.some((c) => c.c === reg) ? reg : (lang === "zh" ? "CN" : "PL");
+  return EMERGENCY.some((c) => c.c === reg) ? reg : ({ zh: "CN", de: "DE", fr: "FR", it: "IT" }[lang] || "PL");
 }
 function showNumbers() {
   const c = EMERGENCY.find((x) => x.c === $("country").value) || EMERGENCY[0];
   $("sosBtn").href = "tel:" + c.g; $("sosNum").textContent = c.g;
   const tel = (n) => `<a href="tel:${n.replace(/\s/g, "")}">${esc(n)}</a>`;
+  countryInfo(c.c);
   $("nums").innerHTML = [["gen", c.g], ["pol", c.p], ["amb", c.a], ["fire", c.f]].map(([k, n]) => `<dt>${esc(t(k))}</dt><dd>${tel(n)}</dd>`).join("") + (c.x ? `<dt>${esc(t("extra"))}</dt><dd>${esc(c.x)}</dd>` : "");
 }
 $("country").addEventListener("change", showNumbers);
+$("country2").addEventListener("change", () => { $("country").value = $("country2").value; showNumbers(); });
+// waluta + zwroty dla kraju docelowego (bez pobierania kursów – kurs otwieramy w przeliczniku)
+const HOME_CUR = { pl: "PLN", zh: "CNY", en: "EUR", de: "EUR", fr: "EUR", it: "EUR" };
+function countryInfo(code) {
+  $("country2").value = code;
+  const cur = CURRENCY[code], home = HOME_CUR[lang] || "EUR";
+  let name = cur; try { name = new Intl.DisplayNames([lang], { type: "currency" }).of(cur); } catch {}
+  $("curCode").textContent = cur; $("curName").textContent = name;
+  $("rateLink").hidden = cur === home;
+  $("rateLink").href = `https://www.xe.com/currencyconverter/convert/?Amount=100&From=${home}&To=${cur}`;
+  const ll = PHRASES[LOCAL_LANG[code]] ? LOCAL_LANG[code] : "en", ph = PHRASES[ll], mean = t("ph");
+  const sl = SPEECH_LANG[ll] || "en-GB", canSpeak = "speechSynthesis" in window;
+  $("phr").dataset.sl = sl;
+  $("phr").innerHTML = ph.map((p, i) => { const [txt, say] = p.split("|");
+    const btn = canSpeak ? `<button type="button" class="say" data-say="${esc(txt)}" aria-label="${esc(t("listen"))}" title="${esc(t("listen"))}">🔊</button>` : "";
+    return `<dt>${esc(mean[i])}</dt><dd><span><b>${esc(txt)}</b>${say ? `<i>${esc(say)}</i>` : ""}</span>${btn}</dd>`; }).join("");
+  $("phrHint").hidden = !canSpeak; $("phrMsg").textContent = "";
+}
+// wymowa: syntezator mowy wbudowany w telefon/przeglądarkę (nic nie wysyłamy)
+function voiceFor(sl) {
+  const vs = speechSynthesis.getVoices(), base = sl.split("-")[0];
+  return vs.find((v) => v.lang.replace("_", "-") === sl) || vs.find((v) => v.lang.toLowerCase().startsWith(base)) || null;
+}
+if ("speechSynthesis" in window) speechSynthesis.getVoices();
+$("phr").addEventListener("click", (e) => {
+  const b = e.target.closest(".say"); if (!b) return;
+  const sl = $("phr").dataset.sl, text = b.dataset.say.replace(/[…]/g, "").split(" / ")[0];
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = sl; u.rate = 0.8;
+  const v = voiceFor(sl);
+  if (v) u.voice = v;
+  else if (speechSynthesis.getVoices().length) $("phrMsg").textContent = t("noVoice");
+  document.querySelectorAll(".say.on").forEach((x) => x.classList.remove("on"));
+  b.classList.add("on"); u.onend = u.onerror = () => b.classList.remove("on");
+  speechSynthesis.speak(u);
+});
 $("shareLoc").addEventListener("click", async () => {
   msg("safeMsg", t("locWait"));
   let p; try { p = await getPos(); } catch { return msg("safeMsg", t("locErr"), true); }
@@ -179,9 +221,24 @@ $("shareLoc").addEventListener("click", async () => {
 
 // ---------- PRZYDATNE ----------
 function updateTools() {
+  // linki zewnętrzne w języku wybranym przez użytkownika (nie wg przeglądarki)
+  const hl = { zh: "zh-CN" }[lang] || lang;
   const p = state.pos, at = p ? `/@${p[0].toFixed(4)},${p[1].toFixed(4)},14z` : "";
-  document.querySelectorAll(".tool[data-q]").forEach((a) => { a.href = `https://www.google.com/maps/search/${encodeURIComponent(a.dataset.q)}${at}`; });
-  $("transitLink").href = "https://www.google.com/maps/dir/?api=1&travelmode=transit" + (p ? `&origin=${p[0]},${p[1]}` : "");
+  document.querySelectorAll(".tool[data-q]").forEach((a) => { a.href = `https://www.google.com/maps/search/${encodeURIComponent(a.dataset.q)}${at}?hl=${hl}`; });
+  $("transitLink").href = `https://www.google.com/maps/dir/?api=1&travelmode=transit&hl=${hl}` + (p ? `&origin=${p[0]},${p[1]}` : "");
+  $("translateLink").href = `https://translate.google.com/?hl=${hl}&sl=auto&tl=${hl}&op=translate`;
+  $("esimLink").href = "https://www.airalo.com/" + ({ zh: "zh-CN", en: "" }[lang] ?? lang);
+  // oficjalne źródła: numery, dokumenty, szczepienia – wg języka
+  const EU = (l) => `https://europa.eu/youreurope/citizens/travel/entry-exit/index_${l}.htm`;
+  const SRC = {
+    pl: ["https://odyseusz.gov.pl/", "https://odyseusz.gov.pl/", EU("pl"), "https://www.gov.pl/web/gis/zdrowie-w-podrozy"],
+    en: ["https://digital-strategy.ec.europa.eu/en/policies/112", EU("en"), "", "https://wwwnc.cdc.gov/travel/destinations/list"],
+    zh: ["https://digital-strategy.ec.europa.eu/en/policies/112", "https://cs.mfa.gov.cn/", "", "https://wwwnc.cdc.gov/travel/destinations/list"],
+    de: ["https://www.auswaertiges-amt.de/de/reiseundsicherheit", "https://www.auswaertiges-amt.de/de/reiseundsicherheit", EU("de"), "https://www.auswaertiges-amt.de/de/reiseundsicherheit/reise-gesundheit"],
+    fr: ["https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/", "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/", EU("fr"), "https://www.pasteur.fr/fr/votre-sante/voyages-et-sante/recommandations-sanitaires-par-pays"],
+    it: ["https://www.viaggiaresicuri.it/", "https://www.viaggiaresicuri.it/", EU("it"), "https://www.viaggiaresicuri.it/"],
+  }[lang] || [];
+  ["numsLink", "docLink", "docLink2", "healthLink"].forEach((id, i) => { const el = $(id); el.href = SRC[i] || "#"; el.hidden = !SRC[i]; });
 }
 
 // ---------- zakup (demo) ----------
@@ -190,6 +247,16 @@ $("buyClose").addEventListener("click", () => $("buyDlg").close());
 
 function msg(id, text, err) { const m = $(id); m.textContent = text; m.classList.toggle("err", !!err); }
 
+// ---------- motyw jasny / ciemny (bez zapisywania – zgodnie z ustawieniem telefonu, przełącznik na tę wizytę) ----------
+function setTheme(dark) {
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  $("themeBtn").textContent = dark ? "☀️" : "🌙";
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#070f22" : "#0b3d5c";
+}
+setTheme(matchMedia("(prefers-color-scheme: dark)").matches);
+$("themeBtn").addEventListener("click", () => setTheme(document.documentElement.dataset.theme !== "dark"));
+
+ICONS.apply();
 applyLang();
 updateTools();
 // #trip, #story, #places, #safe, #tools – otwiera zakładkę z adresu

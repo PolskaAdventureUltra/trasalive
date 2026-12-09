@@ -236,3 +236,13 @@ body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 .say.on { background: linear-gradient(90deg, #ef3b2d, #c8102e); animation: pulse 1s ease-in-out infinite; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(214,31,38,.2); } }
 #phrMsg:empty { display: none; }
+
+/* --- Bezpieczeństwo: spokojne kolory, czerwony tylko dla SOS --- */
+.b-safe { background: radial-gradient(70% 90% at 0% 0%, rgba(95,211,224,.45), transparent 60%), radial-gradient(50% 80% at 100% 100%, rgba(239,59,45,.25), transparent 60%), linear-gradient(135deg, #0b2550, #0e5f7a); }
+#tab-safe .btn.primary { background: linear-gradient(90deg, #1a8fb0, #0b5f8a); box-shadow: 0 8px 20px rgba(11,95,138,.3); }
+#tab-safe .card h3 { color: var(--brand); }
+#tab-safe .nums dd a { color: #c8102e; }
+[data-theme="dark"] #tab-safe .nums dd a { color: #ff8a80; }
+#tab-safe .docs { border-left-color: #1a8fb0; }
+#tab-safe .check { background: rgba(26,143,176,.08); border-color: rgba(26,143,176,.3); }
+#tab-safe .check b { color: #1a8fb0; }

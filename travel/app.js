@@ -39,7 +39,7 @@ function makeMap(id, center, zoom) {
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(m);
   maps[id] = m; return m;
 }
-const pin = (emoji) => L.divIcon({ className: "pin", html: emoji, iconSize: [24, 24], iconAnchor: [12, 22] });
+const pin = (name) => L.divIcon({ className: "pin3d", html: ICONS.tile(name), iconSize: [30, 30], iconAnchor: [15, 28] });
 
 // ---------- położenie ----------
 function getPos() {
@@ -91,7 +91,7 @@ $("addEntry").addEventListener("click", async () => {
   const e = { note, pics: state.pending.slice(), pos, at: Date.now() };
   state.entries.push(e); state.pending = [];
   $("note").value = ""; $("thumbs").innerHTML = ""; msg("tripMsg", "✓");
-  L.marker(pos, { icon: pin(e.pics.length ? "📷" : "📝") }).addTo(tripMap);
+  L.marker(pos, { icon: pin(e.pics.length ? "camera" : "note") }).addTo(tripMap);
   renderEntries(); renderStats();
 });
 function renderStats() {
@@ -124,7 +124,7 @@ function renderStory() {
   if (!storyMap) storyMap = makeMap("storyMap"); else storyMap.eachLayer((l) => { if (!(l instanceof L.TileLayer)) storyMap.removeLayer(l); });
   const pts = state.track.concat(state.entries.map((e) => e.pos));
   if (state.track.length > 1) L.polyline(state.track, { color: "#e0592a", weight: 5 }).addTo(storyMap);
-  state.entries.forEach((e, i) => L.marker(e.pos, { icon: pin(e.pics.length ? "📷" : "📝") }).addTo(storyMap).bindPopup(esc(e.note || "#" + (i + 1))));
+  state.entries.forEach((e, i) => L.marker(e.pos, { icon: pin(e.pics.length ? "camera" : "note") }).addTo(storyMap).bindPopup(esc(e.note || "#" + (i + 1))));
   setTimeout(() => { storyMap.invalidateSize(); if (pts.length) storyMap.fitBounds(L.latLngBounds(pts).pad(0.3), { maxZoom: 15 }); }, 60);
 }
 $("shareSeg").addEventListener("click", (e) => {
@@ -134,7 +134,7 @@ $("shareSeg").addEventListener("click", (e) => {
 
 // ---------- MIEJSCA ----------
 let placesMap;
-const PLACE_ICON = { view: "🏞", food: "🍽", sleep: "🛏", water: "🚰", info: "ℹ️" };
+const PLACE_ICON = { view: "mountain", food: "food", sleep: "bed", water: "drop", info: "info" };
 async function initPlaces() {
   if (placesMap) return;
   placesMap = makeMap("placesMap");
@@ -201,6 +201,7 @@ function setTheme(dark) {
 setTheme(matchMedia("(prefers-color-scheme: dark)").matches);
 $("themeBtn").addEventListener("click", () => setTheme(document.documentElement.dataset.theme !== "dark"));
 
+ICONS.apply();
 applyLang();
 updateTools();
 // #trip, #story, #places, #safe, #tools – otwiera zakładkę z adresu

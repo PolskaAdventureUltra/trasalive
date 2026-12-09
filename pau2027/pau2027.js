@@ -1,5 +1,5 @@
 "use strict";
-// TrasaLive – Polska Adventure Ultra 2027 na żywo.
+// TrasaLive – Polska Adventure Ultra na żywo.
 // Dane: ta sama baza co aplikacja PAU (Supabase), funkcja list_challenge_progress.
 // Lista pojawia się tylko, gdy organizator włączy widoczność w aplikacji (challenge_settings.observers_visible).
 // Klucz "publishable" jest z założenia publiczny – dostęp ograniczają funkcje i RLS w bazie.
@@ -32,11 +32,12 @@ const PARTNERZY = [
   { name: "Sport Serwis Piotr Masicz", url: "https://masicz.pl/", logo: "masicz.png" },
 ];
 
+const dniTemu = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
 // Dane przykładowe – wyraźnie oznaczone, tylko po kliknięciu „Zobacz przykład”.
 const PRZYKLAD = [
-  { bib: 12, start: "2027-09-01", km_bieg: 612.4, km_rower: 1480.2, km_kajak: 96.0, minut_temu: 18 },
-  { bib: 7, start: "2027-09-01", km_bieg: 540.0, km_rower: 1210.7, km_kajak: 0, minut_temu: 95 },
-  { bib: 23, start: "2027-09-03", km_bieg: 288.3, km_rower: 702.5, km_kajak: 41.2, minut_temu: 60 * 7 },
+  { bib: 12, start: dniTemu(9), km_bieg: 612.4, km_rower: 1480.2, km_kajak: 96.0, minut_temu: 18 },
+  { bib: 7, start: dniTemu(9), km_bieg: 540.0, km_rower: 1210.7, km_kajak: 0, minut_temu: 95 },
+  { bib: 23, start: dniTemu(7), km_bieg: 288.3, km_rower: 702.5, km_kajak: 41.2, minut_temu: 60 * 7 },
 ];
 
 const $ = (id) => document.getElementById(id);
@@ -164,7 +165,7 @@ async function odswiez() {
     const dane = await pobierz();
     const uczestnicy = Array.isArray(dane.participants) ? dane.participants : [];
     if (!dane.visible || !uczestnicy.length) {
-      status.textContent = "Start: 2027";
+      status.textContent = "Wkrótce na żywo";
       status.className = "na-zywo czeka";
       pokazPusto(dane.visible
         ? "Zawodnicy pojawią się tutaj po starcie wyprawy."

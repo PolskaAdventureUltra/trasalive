@@ -310,3 +310,8 @@ body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 .end-done{display:block;max-width:520px;margin:0 auto 12px;text-align:center;font-weight:600;padding:.5rem .8rem;border-radius:10px;background:rgba(46,160,90,.18);border:1px solid rgba(46,160,90,.5)}
 .foot { text-align: center; font-size: .78rem; opacity: .65; padding: 18px 10px 110px; }
 .hero .end-done{color:#e6fff0!important;background:rgba(20,120,60,.55);border-color:rgba(120,230,160,.6);text-shadow:0 1px 2px rgba(0,0,0,.4)}
+
+/* --- daj znać bliskim --- */
+.fam-btns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.fam-btns .btn { margin: 0; padding-left: 6px; padding-right: 6px; font-size: .9rem; }
+@media (max-width: 420px) { .fam-btns { grid-template-columns: 1fr 1fr; } .fam-btns .btn:first-child { grid-column: 1 / -1; } }

@@ -292,3 +292,12 @@ body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 .health h4 { margin: 16px 0 2px; font-size: 15px; color: var(--brand); }
 .tools.mini { grid-template-columns: 1fr 1fr; margin: 8px 0 4px; }
 .tools.mini .tool { padding: 12px; }
+
+/* --- instalacja na telefonie --- */
+.install { border: 1px solid rgba(239,59,45,.35) !important; }
+.inst-head { display: flex; gap: 14px; align-items: center; margin-bottom: 10px; }
+.inst-head img { border-radius: 14px; box-shadow: 0 8px 18px rgba(200,16,46,.3); flex: none; }
+.inst-head h3 { margin: 0 0 2px; } .inst-head p { margin: 0; }
+#installBtn { width: 100%; margin: 4px 0 6px; }
+/* pełny ekran na iPhonie – miejsce pod paskiem statusu */
+@media (display-mode: standalone) { .top { padding-top: calc(10px + env(safe-area-inset-top)); } }

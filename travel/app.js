@@ -169,7 +169,7 @@ function showNumbers() {
   $("sosBtn").href = "tel:" + c.g; $("sosNum").textContent = c.g;
   const tel = (n) => `<a href="tel:${n.replace(/\s/g, "")}">${esc(n)}</a>`;
   countryInfo(c.c);
-  $("nums").innerHTML = [["gen", c.g], ["pol", c.p], ["amb", c.a], ["fire", c.f]].map(([k, n]) => `<dt>${esc(t(k))}</dt><dd>${tel(n)}</dd>`).join("") + (c.x ? `<dt>${esc(t("extra"))}</dt><dd>${esc(c.x)}</dd>` : "");
+  $("nums").innerHTML = [["gen", c.g], ["pol", c.p], ["amb", c.a], ["fire", c.f]].map(([k, n]) => `<dt>${esc(t(k))}</dt><dd>${tel(n)}</dd>`).join("") + (c.x ? `<dt>${esc(t("extra"))}</dt><dd>${esc(c.x.replace(/\{(\w+)\}/g, (_, k) => t("x" + k[0].toUpperCase() + k.slice(1))))}</dd>` : "");
 }
 $("country").addEventListener("change", showNumbers);
 $("country2").addEventListener("change", () => { $("country").value = $("country2").value; showNumbers(); });

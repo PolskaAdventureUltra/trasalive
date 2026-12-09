@@ -73,3 +73,8 @@ footer a{color:#93ab9a}
 .apka-druga{margin-top:14px}
 .apka-pin{display:inline-block;padding:.5rem .8rem;border-radius:10px;background:rgba(255,106,61,.12);border:1px solid rgba(255,106,61,.4)}
 .apka-pin strong{font-size:1.15em;letter-spacing:.08em;color:#ff8c66}
+/* sekcja aplikacji – wygląd jak na stronie głównej: pomarańczowa ramka, wyraźne kafelki */
+.karta.apka{background:rgba(10,20,15,.55);border:1px solid rgba(255,106,61,.45);border-radius:16px;padding:1.2rem 1.25rem}
+.apka-opcje{gap:22px;margin-top:.9rem}
+.apka-opcja{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:1rem}
+.apka-typ{color:#cfe0d4}

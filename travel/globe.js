@@ -1,6 +1,6 @@
 "use strict";
 // Globus 3D: prawdziwa Ziemia jak z kosmosu (WebGL2: zdjęcia satelitarne NASA, światła miast nocą,
-// chmury, odblask słońca na oceanach, atmosfera, dzień i noc wg prawdziwej godziny) + loty z Warszawy na wierzchu (canvas 2D).
+// chmury, atmosfera) + loty z Warszawy na wierzchu (canvas 2D).
 // Bez WebGL2 albo zanim wczytają się zdjęcia – zapasowy globus z kropek (land.js).
 (() => {
   const top = document.getElementById("globe");
@@ -30,33 +30,15 @@
   let rot = -78 * D, tilt = -0.42, vel = 0, drag = null, w = 0, h = 0, dpr = 1, last = performance.now(), t0 = 0;
   const R = 0.36; // promień kuli względem mniejszego boku
 
-  // Prawdziwy dzień i noc: punkt podsłoneczny z aktualnej daty i godziny UTC
-  // (deklinacja Słońca + równanie czasu; dokładność ~1°, wystarczy do widoku).
-  let sunCache = null, sunAt = 0;
-  function sunWorld() {
-    const ms = Date.now();
-    if (sunCache && ms - sunAt < 30000) return sunCache;
-    const d = new Date(ms);
-    const doy = (Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - Date.UTC(d.getUTCFullYear(), 0, 0)) / 864e5;
-    const decl = -23.44 * Math.cos(2 * Math.PI / 365 * (doy + 10));
-    const B = 2 * Math.PI * (doy - 81) / 364;
-    const eot = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B); // minuty
-    const utcH = d.getUTCHours() + d.getUTCMinutes() / 60 + d.getUTCSeconds() / 3600;
-    let lon = -15 * (utcH - 12 + eot / 60);
-    lon = ((lon + 540) % 360) - 180;
-    sunAt = ms; sunCache = vec(decl, lon);
-    return sunCache;
-  }
-
   // ---------- Ziemia w WebGL2 ----------
   const VS = `#version 300 es
 in vec2 a; void main(){ gl_Position = vec4(a, 0.0, 1.0); }`;
   const FS = `#version 300 es
 precision highp float;
-uniform sampler2D uDay, uMix; uniform vec2 uRes; uniform float uR, uRot, uTilt, uTime; uniform vec3 uSun;
+uniform sampler2D uDay, uMix; uniform vec2 uRes; uniform float uR, uRot, uTilt, uTime;
 out vec4 o;
 const float PI = 3.14159265;
-// uSun = kierunek do Słońca w układzie widoku, liczony z prawdziwej godziny (UTC) i pory roku
+const vec3 SUN = normalize(vec3(-0.62, 0.34, 0.70)); // słońce z lewej-góry-przodu: dzień + pas nocy z prawej
 vec4 tex(sampler2D s, vec2 uv, vec2 uvB){
   // szew na 180°: pochodne z drugiej (przesuniętej) współrzędnej, żeby nie było kreski
   vec2 dx = dFdx(uv), dy = dFdy(uv), dxB = dFdx(uvB), dyB = dFdy(uvB);
@@ -71,8 +53,7 @@ void main(){
   vec3 col = vec3(0.0); float alpha = 0.0;
   // poświata atmosfery wokół kuli (mocniejsza od strony słońca)
   if (d > 1.0 - aa) {
-    float sl = length(uSun.xy);
-    float side = 0.55 + 0.45 * (sl > 0.001 ? dot(normalize(p), uSun.xy / sl) : uSun.z);
+    float side = 0.55 + 0.45 * dot(normalize(p), normalize(SUN.xy));
     float g = exp(-(d - 1.0) * 16.0) * side;
     col = vec3(0.32, 0.62, 1.0) * g; alpha = g * 0.9;
   }
@@ -91,17 +72,13 @@ void main(){
     float cloud = tex(uMix, cuv, vec2(fract(cuv.x + 0.5), cuv.y)).g;
     float cloudSh = tex(uMix, cuv + vec2(0.0015, -0.0015), vec2(fract(cuv.x + 0.5015), cuv.y - 0.0015)).g;
 
-    float ndl = dot(n, uSun);
+    float ndl = dot(n, SUN);
     float lit = smoothstep(-0.10, 0.22, ndl);
     float lamb = max(ndl, 0.0);
     // dzień: zdjęcie + lekko głębsze oceany, cień chmur
     vec3 surf = pow(day, vec3(1.08)) * mix(1.0, 0.82, m.b);
     surf *= 1.0 - cloudSh * 0.35;
     vec3 dayCol = surf * (0.12 + 1.05 * lamb);
-    // odblask słońca na wodzie
-    vec3 refl = reflect(-uSun, n);
-    float spec = pow(max(refl.z, 0.0), 38.0) * m.b * (1.0 - cloud);
-    dayCol += vec3(1.0, 0.92, 0.78) * spec * 0.55;
     // chmury
     dayCol = mix(dayCol, vec3(1.0) * (0.10 + 0.95 * lamb), cloud * 0.92);
     // noc: światła miast
@@ -140,7 +117,7 @@ void main(){
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
       const loc = gl.getAttribLocation(prog, "a");
       gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-      for (const k of ["uDay", "uMix", "uRes", "uR", "uRot", "uTilt", "uTime", "uSun"]) U[k] = gl.getUniformLocation(prog, k);
+      for (const k of ["uDay", "uMix", "uRes", "uR", "uRot", "uTilt", "uTime"]) U[k] = gl.getUniformLocation(prog, k);
       gl.uniform1i(U.uDay, 0); gl.uniform1i(U.uMix, 1);
       const load = (src, unit) => new Promise((ok, bad) => {
         const im = new Image();
@@ -188,8 +165,6 @@ void main(){
     gl.viewport(0, 0, earthCv.width, earthCv.height);
     gl.uniform2f(U.uRes, earthCv.width, earthCv.height);
     gl.uniform1f(U.uR, r * dpr); gl.uniform1f(U.uRot, rot); gl.uniform1f(U.uTilt, tilt); gl.uniform1f(U.uTime, t0);
-    const sv = proj(sunWorld(), 1, 0, 0);
-    gl.uniform3f(U.uSun, sv[0], -sv[1], sv[2]);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   function drawDots(r, cx, cy) { // zapasowy globus z kropek

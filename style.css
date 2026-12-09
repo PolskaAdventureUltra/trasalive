@@ -24,3 +24,10 @@ footer{position:relative;z-index:1;text-align:center;padding:18px;color:#6f8a77;
 .karta:hover{border-color:#ff6a3d}
 .dalej{display:inline-block;margin-top:.7rem;color:#ff8c66;font-weight:600}
 .pau a{color:#ff8c66;font-weight:600;text-decoration:none}
+
+.apka{border:1px solid rgba(255,106,61,.35);border-radius:16px;padding:1.1rem 1.2rem;margin:0 0 1.4rem}
+.apka h2{margin:0 0 .3rem;font-size:1.15rem}.apka p{margin:.2rem 0 .7rem}
+.apka-przyciski{display:flex;flex-wrap:wrap;gap:10px}
+.apka-btn{flex:1 1 220px;text-align:center;padding:.75rem 1rem;border-radius:12px;font-weight:700;text-decoration:none;color:#fff;background:linear-gradient(90deg,#ef3b2d,#c8102e)}
+.apka-btn:hover{filter:brightness(1.08)}
+.apka-ios{font-size:.88rem;opacity:.8;margin-top:.7rem!important}

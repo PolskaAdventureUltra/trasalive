@@ -227,7 +227,7 @@ function updateTools() {
   // linki zewnętrzne w języku wybranym przez użytkownika (nie wg przeglądarki)
   const hl = { zh: "zh-CN" }[lang] || lang;
   const p = state.pos, at = p ? `/@${p[0].toFixed(4)},${p[1].toFixed(4)},14z` : "";
-  document.querySelectorAll(".tool[data-q]").forEach((a) => { a.href = `https://www.google.com/maps/search/${encodeURIComponent(a.dataset.q)}${at}?hl=${hl}`; });
+  document.querySelectorAll("a[data-q]").forEach((a) => { a.href = `https://www.google.com/maps/search/${encodeURIComponent(a.dataset.q)}${at}?hl=${hl}`; });
   $("transitLink").href = `https://www.google.com/maps/dir/?api=1&travelmode=transit&hl=${hl}` + (p ? `&origin=${p[0]},${p[1]}` : "");
   $("translateLink").href = `https://translate.google.com/?hl=${hl}&sl=auto&tl=${hl}&op=translate`;
   $("esimLink").href = "https://www.airalo.com/" + ({ zh: "zh-CN", en: "" }[lang] ?? lang);
@@ -241,6 +241,10 @@ function updateTools() {
     fr: ["https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/", "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/", EU("fr"), "https://www.pasteur.fr/fr/votre-sante/voyages-et-sante/recommandations-sanitaires-par-pays"],
     it: ["https://www.viaggiaresicuri.it/", "https://www.viaggiaresicuri.it/", EU("it"), "https://www.viaggiaresicuri.it/"],
   }[lang] || [];
+  const EHIC = (l) => `https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/european-health-insurance-card_${l}`;
+  const NFZ = "https://www.nfz.gov.pl/dla-pacjenta/nasze-zdrowie-w-ue/leczenie-w-krajach-unii-europejskiej-i-efta/jak-wyrobic-karte-ekuz/";
+  const [e1, e2] = lang === "pl" ? [NFZ, EHIC("pl")] : [EHIC({ zh: "en" }[lang] || lang), ""];
+  $("ekuzLink").href = e1; $("ekuzLink2").href = e2 || "#"; $("ekuzLink2").hidden = !e2;
   ["numsLink", "docLink", "docLink2", "healthLink"].forEach((id, i) => { const el = $(id); el.href = SRC[i] || "#"; el.hidden = !SRC[i]; });
 }
 

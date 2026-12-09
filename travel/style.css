@@ -286,3 +286,9 @@ body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 .hero-form { background: rgba(255,255,255,.82) !important; backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%); }
 .top select, [data-theme="light"] .top select { background: rgba(255,255,255,.14); color: #fff; border-color: rgba(255,255,255,.2); }
 .top select option { color: #14203a; }
+
+/* --- zdrowie i ubezpieczenie --- */
+.health { border-left: 4px solid #d0202a; }
+.health h4 { margin: 16px 0 2px; font-size: 15px; color: var(--brand); }
+.tools.mini { grid-template-columns: 1fr 1fr; margin: 8px 0 4px; }
+.tools.mini .tool { padding: 12px; }

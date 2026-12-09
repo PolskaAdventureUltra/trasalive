@@ -62,3 +62,11 @@ footer a{color:#93ab9a}
 .apka-btn{flex:1 1 220px;text-align:center;padding:.75rem 1rem;border-radius:12px;font-weight:700;text-decoration:none;color:#fff;background:linear-gradient(90deg,#ef3b2d,#c8102e)}
 .apka-btn:hover{filter:brightness(1.08)}
 .apka-ios{font-size:.88rem;opacity:.8;margin-top:.7rem!important}
+
+/* osobne kafelki: Android i iPhone */
+.apka-opcje{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:.6rem}
+.apka-opcja{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:.9rem;background:rgba(255,255,255,.03)}
+.apka-typ{margin:0 0 .55rem!important;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.apka-opcja .apka-btn{display:block}
+.apka-btn2{background:transparent!important;border:2px solid #ef3b2d;color:#ff8c66!important}
+.apka-opcja .apka-ios{margin:.6rem 0 0!important}

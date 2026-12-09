@@ -28,7 +28,7 @@ const ICONS = (() => {
     suitcase: ["#ffc069", "#e0620a"], bed: ["#8a9bff", "#2f3fb0"], food: ["#ff9a72", "#d4381a"], car: ["#5fd4ff", "#0a6fc2"],
     train: ["#7fe08a", "#1f8a3c"], translate: ["#d27bff", "#7a1fb0"], esim: ["#55d6c8", "#037a70"], camera: ["#a9b8c6", "#3c4a58"],
     note: ["#ffe066", "#f0a400"], map: ["#6fc0ff", "#1a6fd6"], mountain: ["#77d98f", "#1c7a52"], drop: ["#6fd6ff", "#0b7fc4"],
-    info: ["#9aa8ff", "#4152c9"], cash: ["#8fe388", "#2e8a2a"], atm: ["#7fb2ff", "#2b55c9"], plane: ["#ff9a6a", "#ff4f7b"],
+    info: ["#9aa8ff", "#4152c9"], cash: ["#8fe388", "#2e8a2a"], atm: ["#7fb2ff", "#2b55c9"], plane: ["#ff6b5f", "#c8102e"],
   };
   let n = 0;
   function tile(name) {

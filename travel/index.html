@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://*.tile.openstreetmap.org; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta name="theme-color" content="#0f3b46">
+<title>PAU Travel – dziennik podróży, SOS i numery alarmowe | TrasaLive</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://trasalive.pl/travel/">
+<meta name="description" content="Darmowa wersja w przeglądarce: dziennik podróży z mapą i zdjęciami, relacja, wysyłka położenia bliskim, SOS i numery alarmowe ok. 35 krajów. Bez reklam, bez kont, bez ciasteczek.">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../"><span class="logo">✈</span><b>PAU Travel</b><span class="badge">TrasaLive</span></a>
+  <select id="lang" aria-label="Język / Language / 语言"><option value="pl">PL</option><option value="en">EN</option><option value="zh">中文</option></select>
+</header>
+<p class="demo-bar" data-t="demo"></p>
+
+<main>
+  <!-- PODRÓŻ -->
+  <section class="tab" id="tab-trip">
+    <div class="card" id="tripStart">
+      <label for="tripName" data-t="tripName"></label>
+      <input id="tripName" data-ph="tripPh">
+      <button class="btn primary" id="startTrip" data-t="startTrip"></button>
+    </div>
+    <div id="tripBody" hidden>
+      <div class="trip-head"><h2 id="tripTitle"></h2><p class="stats" id="tripStats"></p></div>
+      <div class="map" id="tripMap"></div>
+      <div class="row"><button class="btn" id="recBtn" data-t="rec"></button></div>
+      <div class="card">
+        <h3 data-t="addEntry"></h3>
+        <textarea id="note" rows="3" data-ph="notePh"></textarea>
+        <label class="file"><span data-t="photo"></span><input type="file" id="photos" accept="image/*" multiple></label>
+        <div class="thumbs" id="thumbs"></div>
+        <button class="btn primary" id="addEntry" data-t="save"></button>
+        <p class="msg" id="tripMsg"></p>
+      </div>
+      <ul class="entries" id="entries"></ul>
+    </div>
+  </section>
+
+  <!-- RELACJA -->
+  <section class="tab" id="tab-story" hidden>
+    <p class="empty" id="storyEmpty" data-t="storyEmpty"></p>
+    <div id="story" hidden>
+      <div class="story-cover"><h2 id="storyTitle"></h2><p id="storyStats"></p></div>
+      <div class="map" id="storyMap"></div>
+      <div id="storyDays"></div>
+      <div class="card">
+        <h3 data-t="shareWho"></h3>
+        <div class="seg" id="shareSeg"><button data-v="public" data-t="sPublic"></button><button data-v="friends" class="on" data-t="sFriends"></button><button data-v="me" data-t="sMe"></button></div>
+        <button class="btn primary buy-open" data-t="share"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MIEJSCA -->
+  <section class="tab" id="tab-places" hidden>
+    <h2 data-t="places"></h2>
+    <div class="map tall" id="placesMap"></div>
+    <div class="card">
+      <h3 data-t="addPlace"></h3>
+      <div class="row2"><input id="placeName" data-ph="placeName"><select id="placeType"><option value="view">🏞</option><option value="food">🍽</option><option value="sleep">🛏</option><option value="water">🚰</option><option value="info">ℹ️</option></select></div>
+      <button class="btn" id="addPlace" data-t="addPlace"></button>
+    </div>
+  </section>
+
+  <!-- BEZPIECZEŃSTWO -->
+  <section class="tab" id="tab-safe" hidden>
+    <div class="row2"><label for="country" data-t="country"></label><select id="country"></select></div>
+    <a class="sos" id="sosBtn" href="tel:112"><span data-t="sos"></span> <b id="sosNum">112</b></a>
+    <div class="card">
+      <label for="contact" data-t="contact"></label>
+      <input id="contact" type="tel" data-ph="contactPh">
+      <button class="btn primary" id="shareLoc" data-t="shareLoc"></button>
+      <p class="msg" id="safeMsg"></p>
+    </div>
+    <div class="card">
+      <h3 data-t="live"></h3>
+      <p class="hint" data-t="liveInfo"></p>
+      <button class="btn buy-open" data-t="live"></button>
+    </div>
+    <div class="card"><h3 data-t="numbers"></h3><dl class="nums" id="nums"></dl><p class="hint small" data-t="numsNote"></p></div>
+    <a class="card odys" id="odys" href="https://odyseusz.msz.gov.pl/" target="_blank" rel="noopener"><b data-t="odys"></b><span class="hint" data-t="odysInfo"></span></a>
+  </section>
+
+  <!-- PRZYDATNE -->
+  <section class="tab" id="tab-tools" hidden>
+    <h2 data-t="tools"></h2>
+    <div class="tools">
+      <a class="tool" data-q="hotel" target="_blank" rel="noopener"><span>🛏</span><b data-t="sleep"></b></a>
+      <a class="tool" data-q="restaurant" target="_blank" rel="noopener"><span>🍽</span><b data-t="eat"></b></a>
+      <a class="tool" data-q="car rental" target="_blank" rel="noopener"><span>🚗</span><b data-t="car"></b></a>
+      <a class="tool" id="transitLink" target="_blank" rel="noopener"><span>🚆</span><b data-t="transit"></b></a>
+      <a class="tool" href="https://translate.google.com/" target="_blank" rel="noopener"><span>🗣</span><b data-t="translate"></b></a>
+      <a class="tool" href="https://www.airalo.com/" target="_blank" rel="noopener"><span>📶</span><b data-t="esim"></b></a>
+    </div>
+    <div class="card buy">
+      <h3 data-t="buyTitle"></h3><p data-t="buyText"></p>
+      <button class="btn primary buy-open" data-t="buyBtn"></button>
+    </div>
+    <div class="card"><h3 data-t="privT"></h3><p class="hint" data-t="priv"></p><p class="hint"><a href="https://polskaadventureultra.pl/" target="_blank" rel="noopener">Polska Adventure Ultra</a> · <a href="../pau2027/">PAU 2027 na żywo</a></p></div>
+  </section>
+</main>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="trip" class="on"><span>🧭</span><i data-t="tTrip"></i></button>
+  <button data-tab="story"><span>📖</span><i data-t="tStory"></i></button>
+  <button data-tab="places"><span>📍</span><i data-t="tPlaces"></i></button>
+  <button data-tab="safe"><span>🆘</span><i data-t="tSafe"></i></button>
+  <button data-tab="tools"><span>🧰</span><i data-t="tTools"></i></button>
+</nav>
+
+<dialog id="buyDlg"><h3 data-t="buyTitle"></h3><p data-t="buyText"></p><p class="hint" data-t="soon"></p><button class="btn primary" id="buyClose">OK</button></dialog>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+"use strict";
+// PAU Travel – DEMO. Wszystko trzymane tylko w pamięci karty (po odświeżeniu znika). Pełna wersja: zapis w telefonie + konto do udostępniania.
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let lang = (navigator.language || "pl").slice(0, 2);
+if (!T[lang]) lang = "en";
+const t = (k) => T[lang][k] || T.pl[k] || k;
+
+const state = { trip: null, track: [], entries: [], places: [], pending: [], watch: null, pos: null, share: "friends" };
+const DEFAULT = [52.0, 19.4];
+
+// ---------- język ----------
+function applyLang() {
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+  $("lang").value = lang;
+  document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = t(el.dataset.t); });
+  document.querySelectorAll("[data-ph]").forEach((el) => { el.placeholder = t(el.dataset.ph); });
+  if (state.watch !== null) $("recBtn").textContent = t("stop");
+  fillCountries(); renderEntries(); renderStats(); renderStory();
+}
+$("lang").addEventListener("change", (e) => { lang = e.target.value; applyLang(); });
+
+// ---------- zakładki ----------
+const maps = {};
+$("tabs").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x === b));
+  document.querySelectorAll(".tab").forEach((s) => { s.hidden = s.id !== "tab-" + b.dataset.tab; });
+  if (b.dataset.tab === "story") renderStory();
+  if (b.dataset.tab === "places") initPlaces();
+  if (b.dataset.tab === "tools") updateTools();
+  setTimeout(() => Object.values(maps).forEach((m) => m.invalidateSize()), 50);
+  window.scrollTo(0, 0);
+});
+
+// ---------- mapy ----------
+function makeMap(id, center, zoom) {
+  const m = L.map(id, { zoomControl: true, attributionControl: true }).setView(center || DEFAULT, zoom || 6);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(m);
+  maps[id] = m; return m;
+}
+const pin = (emoji) => L.divIcon({ className: "pin", html: emoji, iconSize: [24, 24], iconAnchor: [12, 22] });
+
+// ---------- położenie ----------
+function getPos() {
+  return new Promise((res, rej) => {
+    if (!navigator.geolocation) return rej(new Error("no geo"));
+    navigator.geolocation.getCurrentPosition((p) => { state.pos = [p.coords.latitude, p.coords.longitude]; res(state.pos); }, rej, { enableHighAccuracy: true, timeout: 12000, maximumAge: 30000 });
+  });
+}
+function dist(a, b) {
+  const R = 6371, r = Math.PI / 180, dLa = (b[0] - a[0]) * r, dLo = (b[1] - a[1]) * r;
+  const h = Math.sin(dLa / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLo / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+const km = () => state.track.reduce((s, p, i) => (i ? s + dist(state.track[i - 1], p) : 0), 0);
+
+// ---------- PODRÓŻ ----------
+let tripMap, trackLine;
+$("startTrip").addEventListener("click", async () => {
+  state.trip = { name: $("tripName").value.trim() || t("myTrip"), start: Date.now() };
+  $("tripStart").hidden = true; $("tripBody").hidden = false; $("tripTitle").textContent = state.trip.name;
+  tripMap = makeMap("tripMap");
+  trackLine = L.polyline([], { color: "#e0592a", weight: 5 }).addTo(tripMap);
+  try { const p = await getPos(); tripMap.setView(p, 14); } catch { /* zostaje widok domyślny */ }
+  renderStats();
+});
+$("recBtn").addEventListener("click", () => {
+  const b = $("recBtn");
+  if (state.watch !== null) { navigator.geolocation.clearWatch(state.watch); state.watch = null; b.textContent = t("rec"); b.classList.remove("rec"); return; }
+  if (!navigator.geolocation) return msg("tripMsg", t("locErr"), true);
+  state.watch = navigator.geolocation.watchPosition((p) => {
+    const pt = [p.coords.latitude, p.coords.longitude]; state.pos = pt;
+    const last = state.track[state.track.length - 1];
+    if (!last || dist(last, pt) > 0.01) { state.track.push(pt); trackLine.addLatLng(pt); tripMap.panTo(pt); renderStats(); }
+  }, () => msg("tripMsg", t("locErr"), true), { enableHighAccuracy: true });
+  b.textContent = t("stop"); b.classList.add("rec");
+});
+$("photos").addEventListener("change", (e) => {
+  for (const f of e.target.files) state.pending.push(URL.createObjectURL(f));
+  $("thumbs").innerHTML = state.pending.map((u) => `<img src="${u}" alt="">`).join("");
+  e.target.value = "";
+});
+$("addEntry").addEventListener("click", async () => {
+  const note = $("note").value.trim();
+  if (!note && !state.pending.length) return msg("tripMsg", t("noEntries"), true);
+  let pos = state.pos;
+  if (!pos) { msg("tripMsg", t("locWait")); try { pos = await getPos(); } catch { pos = tripMap ? [tripMap.getCenter().lat, tripMap.getCenter().lng] : DEFAULT; } }
+  const e = { note, pics: state.pending.slice(), pos, at: Date.now() };
+  state.entries.push(e); state.pending = [];
+  $("note").value = ""; $("thumbs").innerHTML = ""; msg("tripMsg", "✓");
+  L.marker(pos, { icon: pin(e.pics.length ? "📷" : "📝") }).addTo(tripMap);
+  renderEntries(); renderStats();
+});
+function renderStats() {
+  if (!state.trip) return;
+  $("tripStats").textContent = `${km().toFixed(1)} ${t("km")} · ${state.entries.length} ${t("entries")}`;
+}
+const fmt = (ms) => new Date(ms).toLocaleString(lang === "zh" ? "zh-CN" : lang, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+function entryHtml(e) {
+  return `<p class="when">${esc(fmt(e.at))}</p>${e.note ? `<p>${esc(e.note)}</p>` : ""}${e.pics.length ? `<div class="pics">${e.pics.map((u) => `<img src="${u}" alt="">`).join("")}</div>` : ""}`;
+}
+function renderEntries() {
+  if (!state.trip) return;
+  $("entries").innerHTML = state.entries.length ? state.entries.slice().reverse().map((e) => `<li>${entryHtml(e)}</li>`).join("") : `<li class="empty">${esc(t("noEntries"))}</li>`;
+}
+
+// ---------- RELACJA (powstaje sama) ----------
+let storyMap;
+function renderStory() {
+  const has = state.trip && (state.entries.length || state.track.length > 1);
+  $("storyEmpty").hidden = !!has; $("story").hidden = !has;
+  if (!has) return;
+  $("storyTitle").textContent = state.trip.name;
+  $("storyStats").textContent = `${km().toFixed(1)} ${t("km")} · ${state.entries.length} ${t("entries")}`;
+  const days = {};
+  state.entries.forEach((e) => { const d = new Date(e.at).toDateString(); (days[d] = days[d] || []).push(e); });
+  $("storyDays").innerHTML = Object.values(days).map((list, i) => {
+    const label = lang === "zh" ? `${t("day")} ${i + 1} 天` : `${t("day")} ${i + 1}`;
+    return `<div class="day"><h3>${esc(label)}</h3>${list.map((e) => `<div class="item">${entryHtml(e)}</div>`).join("")}</div>`;
+  }).join("");
+  if (!storyMap) storyMap = makeMap("storyMap"); else storyMap.eachLayer((l) => { if (!(l instanceof L.TileLayer)) storyMap.removeLayer(l); });
+  const pts = state.track.concat(state.entries.map((e) => e.pos));
+  if (state.track.length > 1) L.polyline(state.track, { color: "#e0592a", weight: 5 }).addTo(storyMap);
+  state.entries.forEach((e, i) => L.marker(e.pos, { icon: pin(e.pics.length ? "📷" : "📝") }).addTo(storyMap).bindPopup(esc(e.note || "#" + (i + 1))));
+  setTimeout(() => { storyMap.invalidateSize(); if (pts.length) storyMap.fitBounds(L.latLngBounds(pts).pad(0.3), { maxZoom: 15 }); }, 60);
+}
+$("shareSeg").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  state.share = b.dataset.v; [...$("shareSeg").children].forEach((x) => x.classList.toggle("on", x === b));
+});
+
+// ---------- MIEJSCA ----------
+let placesMap;
+const PLACE_ICON = { view: "🏞", food: "🍽", sleep: "🛏", water: "🚰", info: "ℹ️" };
+async function initPlaces() {
+  if (placesMap) return;
+  placesMap = makeMap("placesMap");
+  let c = state.pos;
+  if (!c) { try { c = await getPos(); } catch { c = [51.2465, 22.5684]; } } // bez GPS: Lublin
+  placesMap.setView(c, 13);
+  // Przykładowe miejsca od „innych podróżników” – oznaczone jako przykład
+  [["view", 0.006, 0.008, "Punkt widokowy"], ["food", -0.004, 0.003, "Lokalna kuchnia"], ["water", 0.002, -0.007, "Woda pitna"]].forEach(([k, dy, dx, n]) =>
+    L.marker([c[0] + dy, c[1] + dx], { icon: pin(PLACE_ICON[k]) }).addTo(placesMap).bindPopup(`${esc(n)} <small>(${esc(t("example"))})</small>`));
+}
+$("addPlace").addEventListener("click", () => {
+  if (!placesMap) return;
+  const name = $("placeName").value.trim() || t("placeName"), k = $("placeType").value, c = placesMap.getCenter();
+  L.marker(c, { icon: pin(PLACE_ICON[k]) }).addTo(placesMap).bindPopup(esc(name)).openPopup();
+  $("placeName").value = "";
+});
+
+// ---------- BEZPIECZEŃSTWO ----------
+function fillCountries() {
+  const sel = $("country"), cur = sel.value || guessCountry();
+  sel.innerHTML = EMERGENCY.slice().sort((a, b) => a.n[lang].localeCompare(b.n[lang], lang)).map((c) => `<option value="${c.c}">${esc(c.n[lang])}</option>`).join("");
+  sel.value = cur; showNumbers();
+}
+function guessCountry() {
+  const reg = (navigator.language.split("-")[1] || "").toUpperCase();
+  return EMERGENCY.some((c) => c.c === reg) ? reg : (lang === "zh" ? "CN" : "PL");
+}
+function showNumbers() {
+  const c = EMERGENCY.find((x) => x.c === $("country").value) || EMERGENCY[0];
+  $("sosBtn").href = "tel:" + c.g; $("sosNum").textContent = c.g;
+  const tel = (n) => `<a href="tel:${n.replace(/\s/g, "")}">${esc(n)}</a>`;
+  $("nums").innerHTML = [["gen", c.g], ["pol", c.p], ["amb", c.a], ["fire", c.f]].map(([k, n]) => `<dt>${esc(t(k))}</dt><dd>${tel(n)}</dd>`).join("") + (c.x ? `<dt>${esc(t("extra"))}</dt><dd>${esc(c.x)}</dd>` : "");
+}
+$("country").addEventListener("change", showNumbers);
+$("shareLoc").addEventListener("click", async () => {
+  msg("safeMsg", t("locWait"));
+  let p; try { p = await getPos(); } catch { return msg("safeMsg", t("locErr"), true); }
+  const link = `https://www.openstreetmap.org/?mlat=${p[0].toFixed(5)}&mlon=${p[1].toFixed(5)}#map=16/${p[0].toFixed(5)}/${p[1].toFixed(5)}`;
+  const text = `${t("here")}: ${link}`, num = $("contact").value.replace(/[^\d+]/g, "");
+  if (num) { location.href = `sms:${num}?body=${encodeURIComponent(text)}`; msg("safeMsg", "✓"); return; }
+  if (navigator.share) { try { await navigator.share({ text }); msg("safeMsg", "✓"); return; } catch { /* anulowano */ } }
+  try { await navigator.clipboard.writeText(text); msg("safeMsg", t("copied")); } catch { msg("safeMsg", text); }
+});
+
+// ---------- PRZYDATNE ----------
+function updateTools() {
+  const p = state.pos, at = p ? `/@${p[0].toFixed(4)},${p[1].toFixed(4)},14z` : "";
+  document.querySelectorAll(".tool[data-q]").forEach((a) => { a.href = `https://www.google.com/maps/search/${encodeURIComponent(a.dataset.q)}${at}`; });
+  $("transitLink").href = "https://www.google.com/maps/dir/?api=1&travelmode=transit" + (p ? `&origin=${p[0]},${p[1]}` : "");
+}
+
+// ---------- zakup (demo) ----------
+document.addEventListener("click", (e) => { if (e.target.closest(".buy-open")) $("buyDlg").showModal(); });
+$("buyClose").addEventListener("click", () => $("buyDlg").close());
+
+function msg(id, text, err) { const m = $(id); m.textContent = text; m.classList.toggle("err", !!err); }
+
+applyLang();
+updateTools();
+// #trip, #story, #places, #safe, #tools – otwiera zakładkę z adresu
+const startTab = document.querySelector(`#tabs button[data-tab="${location.hash.slice(1)}"]`);
+if (startTab) startTab.click();

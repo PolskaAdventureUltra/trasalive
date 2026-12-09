@@ -182,9 +182,33 @@ function countryInfo(code) {
   $("curCode").textContent = cur; $("curName").textContent = name;
   $("rateLink").hidden = cur === home;
   $("rateLink").href = `https://www.xe.com/currencyconverter/convert/?Amount=100&From=${home}&To=${cur}`;
-  const ph = PHRASES[LOCAL_LANG[code]] || PHRASES.en, mean = t("ph");
-  $("phr").innerHTML = ph.map((p, i) => { const [txt, say] = p.split("|"); return `<dt>${esc(mean[i])}</dt><dd><b>${esc(txt)}</b>${say ? `<i>${esc(say)}</i>` : ""}</dd>`; }).join("");
+  const ll = PHRASES[LOCAL_LANG[code]] ? LOCAL_LANG[code] : "en", ph = PHRASES[ll], mean = t("ph");
+  const sl = SPEECH_LANG[ll] || "en-GB", canSpeak = "speechSynthesis" in window;
+  $("phr").dataset.sl = sl;
+  $("phr").innerHTML = ph.map((p, i) => { const [txt, say] = p.split("|");
+    const btn = canSpeak ? `<button type="button" class="say" data-say="${esc(txt)}" aria-label="${esc(t("listen"))}" title="${esc(t("listen"))}">🔊</button>` : "";
+    return `<dt>${esc(mean[i])}</dt><dd><span><b>${esc(txt)}</b>${say ? `<i>${esc(say)}</i>` : ""}</span>${btn}</dd>`; }).join("");
+  $("phrHint").hidden = !canSpeak; $("phrMsg").textContent = "";
 }
+// wymowa: syntezator mowy wbudowany w telefon/przeglądarkę (nic nie wysyłamy)
+function voiceFor(sl) {
+  const vs = speechSynthesis.getVoices(), base = sl.split("-")[0];
+  return vs.find((v) => v.lang.replace("_", "-") === sl) || vs.find((v) => v.lang.toLowerCase().startsWith(base)) || null;
+}
+if ("speechSynthesis" in window) speechSynthesis.getVoices();
+$("phr").addEventListener("click", (e) => {
+  const b = e.target.closest(".say"); if (!b) return;
+  const sl = $("phr").dataset.sl, text = b.dataset.say.replace(/[…]/g, "").split(" / ")[0];
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = sl; u.rate = 0.8;
+  const v = voiceFor(sl);
+  if (v) u.voice = v;
+  else if (speechSynthesis.getVoices().length) $("phrMsg").textContent = t("noVoice");
+  document.querySelectorAll(".say.on").forEach((x) => x.classList.remove("on"));
+  b.classList.add("on"); u.onend = u.onerror = () => b.classList.remove("on");
+  speechSynthesis.speak(u);
+});
 $("shareLoc").addEventListener("click", async () => {
   msg("safeMsg", t("locWait"));
   let p; try { p = await getPos(); } catch { return msg("safeMsg", t("locErr"), true); }

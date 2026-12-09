@@ -84,6 +84,9 @@ const T = {
     phrT: "Ważne zwroty",
     phrNote: "Wymowa jest przybliżona. W razie wątpliwości użyj Tłumacza.",
     ph: ["Dzień dobry", "Dziękuję", "Proszę", "Przepraszam", "Ile to kosztuje?", "Pomocy!", "Gdzie jest toaleta?", "Nie rozumiem"],
+    listen: "Posłuchaj wymowy",
+    noVoice: "Twoje urządzenie nie ma głosu dla tego języka. Możesz dodać go w ustawieniach (Zamiana tekstu na mowę) albo użyć Tłumacza.",
+    tapHint: "Dotknij 🔊, aby usłyszeć wymowę.",
   },
   en: {
     demo: "Free browser version – nothing is saved after you close the tab. Phone app with saved trips – coming soon.",
@@ -128,6 +131,9 @@ const T = {
     phrT: "Useful phrases",
     phrNote: "Pronunciation is approximate. If unsure, use the Translator.",
     ph: ["Hello", "Thank you", "Please", "Excuse me", "How much is it?", "Help!", "Where is the toilet?", "I don’t understand"],
+    listen: "Listen to pronunciation",
+    noVoice: "Your device has no voice for this language. You can add one in settings (Text-to-speech) or use the Translator.",
+    tapHint: "Tap 🔊 to hear the pronunciation.",
   },
   zh: {
     demo: "免费浏览器版 – 关闭页面后不保存任何数据。可保存旅程的手机应用即将推出。",
@@ -172,6 +178,9 @@ const T = {
     phrT: "常用语",
     phrNote: "发音为近似读法。如不确定，请使用翻译。",
     ph: ["你好", "谢谢", "请", "打扰一下", "多少钱？", "救命！", "洗手间在哪里？", "我听不懂"],
+    listen: "收听发音",
+    noVoice: "您的设备没有该语言的语音。可在设置（文字转语音）中添加，或使用翻译。",
+    tapHint: "点击 🔊 收听发音。",
   },
   de: {
     demo: "Kostenlose Browser-Version – nach dem Schließen des Tabs wird nichts gespeichert. Handy-App mit gespeicherten Reisen – bald verfügbar.",
@@ -282,6 +291,9 @@ const T = {
     phrT: "Wichtige Sätze",
     phrNote: "Die Aussprache ist ungefähr. Im Zweifel den Übersetzer nutzen.",
     ph: ["Guten Tag", "Danke", "Bitte", "Entschuldigung", "Wie viel kostet das?", "Hilfe!", "Wo ist die Toilette?", "Ich verstehe nicht"],
+    listen: "Aussprache anhören",
+    noVoice: "Dein Gerät hat keine Stimme für diese Sprache. Du kannst sie in den Einstellungen (Text-zu-Sprache) hinzufügen oder den Übersetzer nutzen.",
+    tapHint: "Tippe auf 🔊, um die Aussprache zu hören.",
   },
   fr: {
     demo: "Version navigateur gratuite – rien n’est enregistré après la fermeture de l’onglet. Application mobile avec voyages enregistrés – bientôt disponible.",
@@ -392,6 +404,9 @@ const T = {
     phrT: "Phrases utiles",
     phrNote: "La prononciation est approximative. En cas de doute, utilisez le traducteur.",
     ph: ["Bonjour", "Merci", "S’il vous plaît", "Excusez-moi", "Combien ça coûte ?", "Au secours !", "Où sont les toilettes ?", "Je ne comprends pas"],
+    listen: "Écouter la prononciation",
+    noVoice: "Votre appareil n’a pas de voix pour cette langue. Vous pouvez en ajouter une dans les réglages (synthèse vocale) ou utiliser le traducteur.",
+    tapHint: "Touchez 🔊 pour entendre la prononciation.",
   },
   it: {
     demo: "Versione gratuita nel browser – nulla viene salvato dopo la chiusura della scheda. App per telefono con viaggi salvati – in arrivo.",
@@ -502,6 +517,9 @@ const T = {
     phrT: "Frasi utili",
     phrNote: "La pronuncia è approssimativa. Se hai dubbi, usa il traduttore.",
     ph: ["Buongiorno", "Grazie", "Per favore", "Mi scusi", "Quanto costa?", "Aiuto!", "Dov’è il bagno?", "Non capisco"],
+    listen: "Ascolta la pronuncia",
+    noVoice: "Il tuo dispositivo non ha una voce per questa lingua. Puoi aggiungerla nelle impostazioni (sintesi vocale) o usare il traduttore.",
+    tapHint: "Tocca 🔊 per ascoltare la pronuncia.",
   },
 };
 
@@ -760,3 +778,4 @@ const PHRASES = {
 "Saya tidak mengerti"
 ]
 };
+const SPEECH_LANG = {"pl":"pl-PL","de":"de-DE","cs":"cs-CZ","sk":"sk-SK","it":"it-IT","fr":"fr-FR","es":"es-ES","pt":"pt-PT","ptbr":"pt-BR","el":"el-GR","hr":"hr-HR","no":"nb-NO","is":"is-IS","en":"en-GB","uk":"uk-UA","tr":"tr-TR","he":"he-IL","ar":"ar-SA","th":"th-TH","vi":"vi-VN","zh":"zh-CN","ja":"ja-JP","ko":"ko-KR","hi":"hi-IN","id":"id-ID"};

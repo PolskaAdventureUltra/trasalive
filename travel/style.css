@@ -226,3 +226,13 @@ body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 .phr dt { color: var(--muted); font-size: 13.5px; align-self: center; }
 .phr dd { margin: 0; } .phr dd b { display: block; font-size: 16px; } .phr dd i { display: block; font-size: 12.5px; color: var(--muted); }
 .phr dt, .phr dd { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+
+/* --- wymowa zwrotów --- */
+.phr dd { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.say { flex: none; width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); cursor: pointer; font-size: 18px;
+  background: linear-gradient(145deg, #eaf3ff, #ffeee6); box-shadow: 0 4px 10px rgba(11,26,58,.1); transition: transform .15s; }
+[data-theme="dark"] .say { background: linear-gradient(145deg, rgba(143,227,255,.18), rgba(255,122,69,.18)); }
+.say:active { transform: scale(.94); }
+.say.on { background: linear-gradient(90deg, #ff7a45, #ff4f7b); animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(255,79,123,.2); } }
+#phrMsg:empty { display: none; }

@@ -130,7 +130,7 @@ function rysuj(uczestnicy, przyklad) {
   const razem = posortowani.reduce((s, p) => s + sumaKm(p), 0);
   $("podsumowanie").innerHTML = posortowani.length
     ? `<div><span>${posortowani.length}</span>zawodników</div><div><span>${fmtKm(razem)}</span>km razem</div>` +
-      (przyklad ? `<p class="uwaga">To dane przykładowe — tak będzie wyglądać ta strona w trakcie wyprawy. <button type="button" id="koniec-przykladu">Ukryj przykład</button></p>` : "")
+      (przyklad ? `<p class="uwaga">To dane przykładowe — tak będzie wyglądać ta strona w trakcie wyzwania. <button type="button" id="koniec-przykladu">Ukryj przykład</button></p>` : "")
     : "";
   const koniec = $("koniec-przykladu");
   if (koniec) koniec.addEventListener("click", () => { trybPrzyklad = false; odswiez(); });
@@ -168,8 +168,8 @@ async function odswiez() {
       status.textContent = "Wkrótce na żywo";
       status.className = "na-zywo czeka";
       pokazPusto(dane.visible
-        ? "Zawodnicy pojawią się tutaj po starcie wyprawy."
-        : "Lista zawodników pojawi się tutaj, gdy wyprawa wystartuje.");
+        ? "Zawodnicy pojawią się tutaj po starcie wyzwania."
+        : "Lista zawodników pojawi się tutaj, gdy wyzwanie wystartuje.");
       return;
     }
     $("pusto").hidden = true;

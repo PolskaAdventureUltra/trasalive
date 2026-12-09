@@ -307,5 +307,6 @@ body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 [data-theme="dark"] .end-btn { color: #ff8a80 !important; }
 .end-hint { text-align: center; margin-top: 6px; }
 .end-done:empty{display:none}
-.end-done{display:inline-block;padding:.5rem .8rem;border-radius:10px;background:rgba(46,160,90,.18);border:1px solid rgba(46,160,90,.5)}
+.end-done{display:block;max-width:520px;margin:0 auto 12px;text-align:center;font-weight:600;padding:.5rem .8rem;border-radius:10px;background:rgba(46,160,90,.18);border:1px solid rgba(46,160,90,.5)}
 .foot { text-align: center; font-size: .78rem; opacity: .65; padding: 18px 10px 110px; }
+.hero .end-done{color:#e6fff0!important;background:rgba(20,120,60,.55);border-color:rgba(120,230,160,.6);text-shadow:0 1px 2px rgba(0,0,0,.4)}

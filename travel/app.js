@@ -278,10 +278,18 @@ $("installBtn").addEventListener("click", async () => { if (!installEvt) return;
 if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) $("installCard").hidden = true;
 addEventListener("appinstalled", () => { $("installCard").hidden = true; });
 
-// ---------- zakończ i wyczyść (aplikacja nie może sama się zamknąć – próbujemy, a potem wracamy do czystego startu) ----------
+// ---------- zakończ i wyczyść (wersja darmowa): czyści podróż na miejscu – bez zamykania i przeładowania ----------
 $("endTrip").addEventListener("click", () => {
   if (!confirm(t("endQ"))) return;
   if (state.watch !== null) { navigator.geolocation.clearWatch(state.watch); state.watch = null; }
-  try { window.close(); } catch { /* telefon nie pozwala */ }
-  setTimeout(() => location.replace(location.pathname), 250);
+  state.entries.forEach((e) => e.pics.forEach((u) => URL.revokeObjectURL(u)));
+  state.pending.forEach((u) => URL.revokeObjectURL(u));
+  state.trip = null; state.track = []; state.entries = []; state.pending = [];
+  if (tripMap) { tripMap.remove(); tripMap = null; trackLine = null; }
+  $("entries").innerHTML = ""; $("thumbs").innerHTML = ""; $("note").value = ""; $("tripMsg").textContent = "";
+  $("photos").value = ""; $("tripName").value = "";
+  const b = $("recBtn"); b.textContent = t("rec"); b.classList.remove("rec");
+  $("tripBody").hidden = true; $("tripStart").hidden = false; $("quick").hidden = false;
+  renderStory();
+  window.scrollTo({ top: 0, behavior: "smooth" });
 });

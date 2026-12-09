@@ -116,7 +116,7 @@ const T = {
     instAndroid: "Android (Chrome): menu ⋮ → „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”.",
     instIos: "iPhone (Safari): przycisk Udostępnij □↑ → „Do ekranu początk.”.",
     instNote: "To wersja do wypróbowania: nic nie jest zapisywane – po zamknięciu aplikacji Twoje wpisy znikają. Zapisywanie podróży będzie w pełnej wersji.",
-    endBtn: "✕ Zamknij i wyczyść", endQ: "Aplikacja zamknie się, a wszystko z tej podróży (wpisy, zdjęcia, trasa) zostanie usunięte. Kontynuować?", endHint: "Wersja darmowa niczego nie zapisuje – po zamknięciu otwórz aplikację ponownie z ikonki.", endDone: "Wszystko usunięte. Telefon nie pozwolił zamknąć okna – zamknij aplikację gestem.",
+    endBtn: "✕ Zakończ i wyczyść", endQ: "Wszystko z tej podróży (wpisy, zdjęcia, trasa) zostanie usunięte. Kontynuować?", endHint: "Wersja darmowa niczego nie zapisuje.", endDone: "✓ Wszystko usunięte. Aby wyjść na ekran telefonu, naciśnij Wstecz lub zamknij aplikację gestem.",
     rights: "Wszelkie prawa zastrzeżone.",
   },
   en: {
@@ -193,7 +193,7 @@ const T = {
     instAndroid: "Android (Chrome): menu ⋮ → “Install app” or “Add to Home screen”.",
     instIos: "iPhone (Safari): Share button □↑ → “Add to Home Screen”.",
     instNote: "This is a try-out version: nothing is saved – your entries disappear when you close the app. Saving trips will come in the full version.",
-    endBtn: "✕ Close and clear", endQ: "The app will close and everything from this trip (entries, photos, route) will be deleted. Continue?", endHint: "The free version saves nothing – after closing, open the app again from its icon.", endDone: "Everything deleted. Your phone didn’t allow closing the window – close the app with a gesture.",
+    endBtn: "✕ End and clear", endQ: "Everything from this trip (entries, photos, route) will be deleted. Continue?", endHint: "The free version saves nothing.", endDone: "✓ Everything deleted. To return to your home screen, press Back or close the app with a gesture.",
     rights: "All rights reserved.",
   },
   zh: {
@@ -270,7 +270,7 @@ const T = {
     instAndroid: "Android（Chrome）：菜单 ⋮ →“安装应用”或“添加到主屏幕”。",
     instIos: "iPhone（Safari）：分享按钮 □↑ →“添加到主屏幕”。",
     instNote: "这是试用版：不保存任何内容 – 关闭应用后记录即消失。保存旅程功能将在完整版中提供。",
-    endBtn: "✕ 关闭并清除", endQ: "应用将关闭，本次旅程的全部内容（记录、照片、路线）将被删除。继续吗？", endHint: "免费版不保存任何内容 – 关闭后请从图标重新打开应用。", endDone: "已全部删除。手机不允许关闭窗口 – 请用手势关闭应用。",
+    endBtn: "✕ 结束并清除", endQ: "本次旅程的全部内容（记录、照片、路线）将被删除。继续吗？", endHint: "免费版不保存任何内容。", endDone: "✓ 已全部删除。按返回键或用手势关闭应用即可回到手机主屏幕。",
     rights: "版权所有。",
   },
   de: {
@@ -413,7 +413,7 @@ const T = {
     instAndroid: "Android (Chrome): Menü ⋮ → „App installieren“ oder „Zum Startbildschirm hinzufügen“.",
     instIos: "iPhone (Safari): Teilen-Taste □↑ → „Zum Home-Bildschirm“.",
     instNote: "Dies ist eine Testversion: Nichts wird gespeichert – deine Einträge verschwinden beim Schließen der App. Das Speichern von Reisen kommt mit der Vollversion.",
-    endBtn: "✕ Schließen und löschen", endQ: "Die App wird geschlossen und alles von dieser Reise (Einträge, Fotos, Route) gelöscht. Fortfahren?", endHint: "Die kostenlose Version speichert nichts – nach dem Schließen die App erneut über das Symbol öffnen.", endDone: "Alles gelöscht. Das Telefon hat das Schließen nicht erlaubt – App per Geste schließen.",
+    endBtn: "✕ Beenden und löschen", endQ: "Alles von dieser Reise (Einträge, Fotos, Route) wird gelöscht. Fortfahren?", endHint: "Die kostenlose Version speichert nichts.", endDone: "✓ Alles gelöscht. Zum Startbildschirm: Zurück drücken oder App per Geste schließen.",
     rights: "Alle Rechte vorbehalten.",
   },
   fr: {
@@ -556,7 +556,7 @@ const T = {
     instAndroid: "Android (Chrome) : menu ⋮ → « Installer l’application » ou « Ajouter à l’écran d’accueil ».",
     instIos: "iPhone (Safari) : bouton Partager □↑ → « Sur l’écran d’accueil ».",
     instNote: "Version d’essai : rien n’est enregistré – vos entrées disparaissent à la fermeture de l’application. L’enregistrement des voyages viendra avec la version complète.",
-    endBtn: "✕ Fermer et effacer", endQ: "L’application va se fermer et tout ce voyage (entrées, photos, itinéraire) sera supprimé. Continuer ?", endHint: "La version gratuite n’enregistre rien – après la fermeture, rouvrez l’application depuis son icône.", endDone: "Tout est supprimé. Le téléphone n’a pas permis de fermer la fenêtre – fermez l’application par un geste.",
+    endBtn: "✕ Terminer et effacer", endQ: "Tout ce voyage (entrées, photos, itinéraire) sera supprimé. Continuer ?", endHint: "La version gratuite n’enregistre rien.", endDone: "✓ Tout est supprimé. Pour revenir à l’écran d’accueil, appuyez sur Retour ou fermez l’application par un geste.",
     rights: "Tous droits réservés.",
   },
   it: {
@@ -699,7 +699,7 @@ const T = {
     instAndroid: "Android (Chrome): menu ⋮ → “Installa app” o “Aggiungi a schermata Home”.",
     instIos: "iPhone (Safari): pulsante Condividi □↑ → “Aggiungi alla schermata Home”.",
     instNote: "Versione di prova: non viene salvato nulla – le tue note scompaiono alla chiusura dell’app. Il salvataggio dei viaggi arriverà con la versione completa.",
-    endBtn: "✕ Chiudi e cancella", endQ: "L’app si chiuderà e tutto di questo viaggio (note, foto, percorso) verrà eliminato. Continuare?", endHint: "La versione gratuita non salva nulla – dopo la chiusura riapri l’app dall’icona.", endDone: "Tutto eliminato. Il telefono non ha permesso di chiudere la finestra – chiudi l’app con un gesto.",
+    endBtn: "✕ Termina e cancella", endQ: "Tutto di questo viaggio (note, foto, percorso) verrà eliminato. Continuare?", endHint: "La versione gratuita non salva nulla.", endDone: "✓ Tutto eliminato. Per tornare alla schermata home premi Indietro o chiudi l’app con un gesto.",
     rights: "Tutti i diritti riservati.",
   },
 };

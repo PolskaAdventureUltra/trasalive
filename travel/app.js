@@ -279,7 +279,7 @@ $("installBtn").addEventListener("click", async () => { if (!installEvt) return;
 if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) $("installCard").hidden = true;
 addEventListener("appinstalled", () => { $("installCard").hidden = true; });
 
-// ---------- zamknij i wyczyść (wersja darmowa): czyści wszystko na miejscu, potem zamyka aplikację ----------
+// ---------- zakończ i wyczyść (wersja darmowa): czyści wszystko na miejscu ----------
 $("endTrip").addEventListener("click", () => {
   if (!confirm(t("endQ"))) return;
   if (state.watch !== null) { navigator.geolocation.clearWatch(state.watch); state.watch = null; }
@@ -293,7 +293,6 @@ $("endTrip").addEventListener("click", () => {
   $("tripBody").hidden = true; $("tripStart").hidden = false; $("quick").hidden = false;
   renderStory();
   window.scrollTo({ top: 0 });
-  // zamknięcie aplikacji (działa w apce uruchomionej z ikonki na Androidzie); jeśli telefon nie pozwoli – komunikat
-  try { window.close(); } catch { /* brak zgody */ }
-  setTimeout(() => { if (!window.closed) msg("startMsg", t("endDone")); }, 400);
+  // bez window.close(): na Androidzie zostawia puste okno. Wstecz na pierwszym ekranie zamyka zainstalowaną apkę.
+  msg("startMsg", t("endDone"));
 });

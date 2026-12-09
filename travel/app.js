@@ -212,8 +212,11 @@ $("phr").addEventListener("click", (e) => {
 $("shareLoc").addEventListener("click", async () => {
   msg("safeMsg", t("locWait"));
   let p; try { p = await getPos(); } catch { return msg("safeMsg", t("locErr"), true); }
-  const link = `https://www.openstreetmap.org/?mlat=${p[0].toFixed(5)}&mlon=${p[1].toFixed(5)}#map=16/${p[0].toFixed(5)}/${p[1].toFixed(5)}`;
-  const text = `${t("here")}: ${link}`, num = $("contact").value.replace(/[^\d+]/g, "");
+  const ll = `${p[0].toFixed(5)},${p[1].toFixed(5)}`;
+  const google = `https://www.google.com/maps?q=${ll}`;
+  const osm = `https://www.openstreetmap.org/?mlat=${p[0].toFixed(5)}&mlon=${p[1].toFixed(5)}#map=16/${p[0].toFixed(5)}/${p[1].toFixed(5)}`;
+  const text = `${t("here")}: ${google}
+(OpenStreetMap: ${osm})`, num = $("contact").value.replace(/[^\d+]/g, "");
   if (num) { location.href = `sms:${num}?body=${encodeURIComponent(text)}`; msg("safeMsg", "✓"); return; }
   if (navigator.share) { try { await navigator.share({ text }); msg("safeMsg", "✓"); return; } catch { /* anulowano */ } }
   try { await navigator.clipboard.writeText(text); msg("safeMsg", t("copied")); } catch { msg("safeMsg", text); }

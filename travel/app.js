@@ -61,6 +61,7 @@ $("quick").addEventListener("click", (e) => { const b = e.target.closest("[data-
 // ---------- PODRÓŻ ----------
 let tripMap, trackLine;
 $("startTrip").addEventListener("click", async () => {
+  $("startMsg").textContent = "";
   state.trip = { name: $("tripName").value.trim() || t("myTrip"), start: Date.now() };
   $("tripStart").hidden = true; $("quick").hidden = true; $("tripBody").hidden = false; $("tripTitle").textContent = state.trip.name;
   tripMap = makeMap("tripMap");
@@ -278,10 +279,21 @@ $("installBtn").addEventListener("click", async () => { if (!installEvt) return;
 if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) $("installCard").hidden = true;
 addEventListener("appinstalled", () => { $("installCard").hidden = true; });
 
-// ---------- zakończ i wyczyść (aplikacja nie może sama się zamknąć – próbujemy, a potem wracamy do czystego startu) ----------
+// ---------- zamknij i wyczyść (wersja darmowa): czyści wszystko na miejscu, potem zamyka aplikację ----------
 $("endTrip").addEventListener("click", () => {
   if (!confirm(t("endQ"))) return;
   if (state.watch !== null) { navigator.geolocation.clearWatch(state.watch); state.watch = null; }
-  try { window.close(); } catch { /* telefon nie pozwala */ }
-  setTimeout(() => location.replace(location.pathname), 250);
+  state.entries.forEach((e) => e.pics.forEach((u) => URL.revokeObjectURL(u)));
+  state.pending.forEach((u) => URL.revokeObjectURL(u));
+  state.trip = null; state.track = []; state.entries = []; state.pending = [];
+  if (tripMap) { tripMap.remove(); tripMap = null; trackLine = null; }
+  $("entries").innerHTML = ""; $("thumbs").innerHTML = ""; $("note").value = ""; $("tripMsg").textContent = "";
+  $("photos").value = ""; $("tripName").value = "";
+  const b = $("recBtn"); b.textContent = t("rec"); b.classList.remove("rec");
+  $("tripBody").hidden = true; $("tripStart").hidden = false; $("quick").hidden = false;
+  renderStory();
+  window.scrollTo({ top: 0 });
+  // zamknięcie aplikacji (działa w apce uruchomionej z ikonki na Androidzie); jeśli telefon nie pozwoli – komunikat
+  try { window.close(); } catch { /* brak zgody */ }
+  setTimeout(() => { if (!window.closed) msg("startMsg", t("endDone")); }, 400);
 });

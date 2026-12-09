@@ -10,6 +10,7 @@
 <link rel="canonical" href="https://trasalive.pl/travel/">
 <meta name="description" content="Darmowa wersja w przeglądarce: dziennik podróży z mapą i zdjęciami, relacja, wysyłka położenia bliskim, SOS i numery alarmowe ok. 35 krajów. Bez reklam, bez kont, bez ciasteczek.">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<script src="theme-init.js"></script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -100,6 +101,21 @@
     </div>
     <div class="card"><h3 data-t="numbers"></h3><dl class="nums" id="nums"></dl><p class="hint small" data-t="numsNote"></p>
       <p class="check"><b>⚠</b> <span data-t="numsCheck"></span> <a id="numsLink" target="_blank" rel="noopener" data-t="numsLinkT"></a></p></div>
+    <div class="card health">
+      <h3 data-t="hT"></h3>
+      <div class="tools mini">
+        <a class="tool" data-q="hospital" target="_blank" rel="noopener"><span data-ico="hospital"></span><b data-t="hosp"></b></a>
+        <a class="tool" data-q="pharmacy" target="_blank" rel="noopener"><span data-ico="pharmacy"></span><b data-t="pharm"></b></a>
+      </div>
+      <h4 data-t="ekuzT"></h4>
+      <ul class="doclist"><li data-t="ekuz1"></li><li data-t="ekuz2"></li><li data-t="ekuz3"></li></ul>
+      <h4 data-t="insT"></h4>
+      <ul class="doclist"><li data-t="ins1"></li><li data-t="ins2"></li><li data-t="ins3"></li><li data-t="ins4"></li></ul>
+      <h4 data-t="carryT"></h4>
+      <ul class="doclist"><li data-t="car1"></li><li data-t="car2"></li><li data-t="car3"></li><li data-t="car4"></li><li data-t="car5"></li></ul>
+      <p class="check" data-t="hWarn"></p>
+      <div class="doclinks"><a class="btn" id="ekuzLink" target="_blank" rel="noopener" data-t="ekuzLinkT"></a><a class="btn" id="ekuzLink2" target="_blank" rel="noopener" data-t="ekuzLink2T"></a></div>
+    </div>
     <div class="card docs">
       <h3 data-t="docT"></h3>
       <ul class="doclist"><li data-t="doc1"></li><li data-t="doc2"></li><li data-t="doc3"></li><li data-t="doc4"></li><li data-t="doc5"></li></ul>

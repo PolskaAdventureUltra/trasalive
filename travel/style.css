@@ -248,6 +248,47 @@ body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 #tab-safe .check b { color: #1a8fb0; }
 
 /* --- jasny motyw: szare tło, białe karty --- */
-:root, [data-theme="light"] { --bg: #e6e9ef; }
+[data-theme="light"] { --bg: #e6e9ef; }
 [data-theme="light"] body { background: var(--bg); }
 [data-theme="light"] .card, [data-theme="light"] .tool, [data-theme="light"] .quick button { box-shadow: 0 6px 18px rgba(11,26,58,.07); }
+
+/* --- efekt szkła (glassmorphism) --- */
+[data-theme="light"] body {
+  background:
+    radial-gradient(40% 30% at 10% 15%, rgba(26,166,183,.22), transparent 70%),
+    radial-gradient(45% 35% at 95% 35%, rgba(124,92,255,.18), transparent 70%),
+    radial-gradient(40% 30% at 20% 75%, rgba(255,154,106,.20), transparent 70%),
+    radial-gradient(45% 35% at 90% 95%, rgba(26,143,176,.18), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+}
+[data-theme="light"] .card, [data-theme="light"] .tool, [data-theme="light"] .quick button,
+[data-theme="light"] .entries li, [data-theme="light"] .day .item {
+  background: linear-gradient(145deg, rgba(255,255,255,.72), rgba(255,255,255,.42));
+  border: 1px solid rgba(255,255,255,.75);
+  box-shadow: 0 10px 30px rgba(11,26,58,.10), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.25);
+  backdrop-filter: blur(18px) saturate(170%); -webkit-backdrop-filter: blur(18px) saturate(170%);
+}
+[data-theme="dark"] .card, [data-theme="dark"] .tool, [data-theme="dark"] .quick button,
+[data-theme="dark"] .entries li, [data-theme="dark"] .day .item {
+  background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.03));
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 12px 32px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12);
+  backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+.tool, .quick button { position: relative; overflow: hidden; }
+.tool::after, .quick button::after { content: ""; position: absolute; inset: 0 0 55% 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0)); border-radius: inherit; }
+[data-theme="dark"] .tool::after, [data-theme="dark"] .quick button::after { background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0)); }
+[data-theme="light"] input, [data-theme="light"] select, [data-theme="light"] textarea { background: rgba(255,255,255,.7); border-color: rgba(20,33,58,.12); }
+[data-theme="light"] .btn:not(.primary) { background: rgba(255,255,255,.55); border-color: rgba(255,255,255,.8); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+[data-theme="light"] .tabs { background: rgba(255,255,255,.6); border-color: rgba(255,255,255,.8); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); }
+.hero-form { background: rgba(255,255,255,.82) !important; backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%); }
+.top select, [data-theme="light"] .top select { background: rgba(255,255,255,.14); color: #fff; border-color: rgba(255,255,255,.2); }
+.top select option { color: #14203a; }
+
+/* --- zdrowie i ubezpieczenie --- */
+.health { border-left: 4px solid #d0202a; }
+.health h4 { margin: 16px 0 2px; font-size: 15px; color: var(--brand); }
+.tools.mini { grid-template-columns: 1fr 1fr; margin: 8px 0 4px; }
+.tools.mini .tool { padding: 12px; }

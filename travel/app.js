@@ -269,3 +269,11 @@ updateTools();
 // #trip, #story, #places, #safe, #tools – otwiera zakładkę z adresu
 const startTab = document.querySelector(`#tabs button[data-tab="${location.hash.slice(1)}"]`);
 if (startTab) startTab.click();
+
+// ---------- aplikacja na telefon (PWA): ikonka, pełny ekran, offline – bez zapisywania danych użytkownika ----------
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+let installEvt = null;
+addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; $("installBtn").hidden = false; });
+$("installBtn").addEventListener("click", async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice.catch(() => {}); installEvt = null; $("installBtn").hidden = true; });
+if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) $("installCard").hidden = true;
+addEventListener("appinstalled", () => { $("installCard").hidden = true; });

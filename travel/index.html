@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://*.tile.openstreetmap.org; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://*.tile.openstreetmap.org; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <meta name="theme-color" content="#0b3d5c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PAU Travel">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>PAU Travel – dziennik podróży, SOS i numery alarmowe | TrasaLive</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://trasalive.pl/travel/">
@@ -151,6 +158,12 @@
       <dl class="phr" id="phr"></dl>
       <p class="check" id="phrMsg" aria-live="polite"></p>
       <p class="hint small" data-t="phrNote"></p>
+    </div>
+    <div class="card install" id="installCard">
+      <div class="inst-head"><img src="icons/icon-192.png" alt="" width="52" height="52"><div><h3 data-t="instT"></h3><p class="hint" data-t="instSub"></p></div></div>
+      <button class="btn primary" id="installBtn" type="button" data-t="instBtn" hidden></button>
+      <ul class="doclist"><li data-t="instAndroid"></li><li data-t="instIos"></li></ul>
+      <p class="check" data-t="instNote"></p>
     </div>
     <div class="card buy">
       <h3 data-t="buyTitle"></h3><p data-t="buyText"></p>

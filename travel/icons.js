@@ -19,6 +19,8 @@ const ICONS = (() => {
     mountain: '<path d="M2.5 20l6.5-11 4 6.5 2.5-3.5 6 8z"/><circle cx="17" cy="6" r="2" fill="#fff"/>',
     drop: '<path d="M12 3s6.2 6.6 6.2 11.2a6.2 6.2 0 0 1-12.4 0C5.8 9.6 12 3 12 3z"/><path d="M9.2 14.5a2.8 2.8 0 0 0 2.8 2.8"/>',
     info: '<circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r="1.1" fill="#fff"/>',
+    cash: '<rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v5M18 9.5v5"/>',
+    atm: '<rect x="3" y="4" width="18" height="7" rx="1.8"/><path d="M6.5 11v8.5h11V11"/><path d="M9.5 14.5h5M12 8v.1"/>',
     plane: '<path d="M21 15.5v-2l-7.5-4.7V4a1.5 1.5 0 0 0-3 0v4.8L3 13.5v2l7.5-2.3V18l-2.2 1.6V21l3.7-1 3.7 1v-1.4L13.5 18v-4.8z" fill="#fff" stroke="none"/>',
   };
   const C = {
@@ -26,7 +28,7 @@ const ICONS = (() => {
     suitcase: ["#ffc069", "#e0620a"], bed: ["#8a9bff", "#2f3fb0"], food: ["#ff9a72", "#d4381a"], car: ["#5fd4ff", "#0a6fc2"],
     train: ["#7fe08a", "#1f8a3c"], translate: ["#d27bff", "#7a1fb0"], esim: ["#55d6c8", "#037a70"], camera: ["#a9b8c6", "#3c4a58"],
     note: ["#ffe066", "#f0a400"], map: ["#6fc0ff", "#1a6fd6"], mountain: ["#77d98f", "#1c7a52"], drop: ["#6fd6ff", "#0b7fc4"],
-    info: ["#9aa8ff", "#4152c9"], plane: ["#ff9a6a", "#ff4f7b"],
+    info: ["#9aa8ff", "#4152c9"], cash: ["#8fe388", "#2e8a2a"], atm: ["#7fb2ff", "#2b55c9"], plane: ["#ff9a6a", "#ff4f7b"],
   };
   let n = 0;
   function tile(name) {

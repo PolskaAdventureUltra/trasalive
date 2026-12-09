@@ -158,7 +158,7 @@ const cn = (c) => c.n[lang] || c.n.en;
 function fillCountries() {
   const sel = $("country"), cur = sel.value || guessCountry();
   sel.innerHTML = EMERGENCY.slice().sort((a, b) => cn(a).localeCompare(cn(b), lang)).map((c) => `<option value="${c.c}">${esc(cn(c))}</option>`).join("");
-  sel.value = cur; showNumbers();
+  sel.value = cur; $("country2").innerHTML = sel.innerHTML; showNumbers();
 }
 function guessCountry() {
   const reg = (navigator.language.split("-")[1] || "").toUpperCase();
@@ -168,9 +168,23 @@ function showNumbers() {
   const c = EMERGENCY.find((x) => x.c === $("country").value) || EMERGENCY[0];
   $("sosBtn").href = "tel:" + c.g; $("sosNum").textContent = c.g;
   const tel = (n) => `<a href="tel:${n.replace(/\s/g, "")}">${esc(n)}</a>`;
+  countryInfo(c.c);
   $("nums").innerHTML = [["gen", c.g], ["pol", c.p], ["amb", c.a], ["fire", c.f]].map(([k, n]) => `<dt>${esc(t(k))}</dt><dd>${tel(n)}</dd>`).join("") + (c.x ? `<dt>${esc(t("extra"))}</dt><dd>${esc(c.x)}</dd>` : "");
 }
 $("country").addEventListener("change", showNumbers);
+$("country2").addEventListener("change", () => { $("country").value = $("country2").value; showNumbers(); });
+// waluta + zwroty dla kraju docelowego (bez pobierania kursów – kurs otwieramy w przeliczniku)
+const HOME_CUR = { pl: "PLN", zh: "CNY", en: "EUR", de: "EUR", fr: "EUR", it: "EUR" };
+function countryInfo(code) {
+  $("country2").value = code;
+  const cur = CURRENCY[code], home = HOME_CUR[lang] || "EUR";
+  let name = cur; try { name = new Intl.DisplayNames([lang], { type: "currency" }).of(cur); } catch {}
+  $("curCode").textContent = cur; $("curName").textContent = name;
+  $("rateLink").hidden = cur === home;
+  $("rateLink").href = `https://www.xe.com/currencyconverter/convert/?Amount=100&From=${home}&To=${cur}`;
+  const ph = PHRASES[LOCAL_LANG[code]] || PHRASES.en, mean = t("ph");
+  $("phr").innerHTML = ph.map((p, i) => { const [txt, say] = p.split("|"); return `<dt>${esc(mean[i])}</dt><dd><b>${esc(txt)}</b>${say ? `<i>${esc(say)}</i>` : ""}</dd>`; }).join("");
+}
 $("shareLoc").addEventListener("click", async () => {
   msg("safeMsg", t("locWait"));
   let p; try { p = await getPos(); } catch { return msg("safeMsg", t("locErr"), true); }

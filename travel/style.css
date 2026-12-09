@@ -246,3 +246,8 @@ body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 #tab-safe .docs { border-left-color: #1a8fb0; }
 #tab-safe .check { background: rgba(26,143,176,.08); border-color: rgba(26,143,176,.3); }
 #tab-safe .check b { color: #1a8fb0; }
+
+/* --- jasny motyw: szare tło, białe karty --- */
+:root, [data-theme="light"] { --bg: #e6e9ef; }
+[data-theme="light"] body { background: var(--bg); }
+[data-theme="light"] .card, [data-theme="light"] .tool, [data-theme="light"] .quick button { box-shadow: 0 6px 18px rgba(11,26,58,.07); }

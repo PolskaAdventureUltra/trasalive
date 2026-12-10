@@ -1,7 +1,8 @@
 "use strict";
 // Globus 3D: prawdziwa Ziemia jak z kosmosu (WebGL2: zdjęcia satelitarne NASA, światła miast nocą,
 // chmury, atmosfera) + loty z Warszawy na wierzchu (canvas 2D).
-// Bez WebGL2 albo zanim wczytają się zdjęcia – zapasowy globus z kropek (land.js).
+// Bez WebGL2 (albo gdy zdjęcia się nie wczytają) – zapasowy globus z kropek (land.js).
+// Podczas wczytywania zdjęć nie rysujemy nic, a globus łagodnie się pojawia (klasa .ready).
 (() => {
   const top = document.getElementById("globe");
   if (!top) return;
@@ -190,6 +191,11 @@ void main(){
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
     const real = gl && earthReady;
+    if (gl && !earthReady) { // zdjęcia Ziemi jeszcze się wczytują – nic nie rysujemy (bez mignięcia globusa z kropek)
+      if (wrap.offsetParent !== null && !document.hidden) requestAnimationFrame(frame); else waiting = true;
+      return;
+    }
+    if (!shown) { shown = true; wrap.classList.add("ready"); }
     if (real) drawEarth(r); else drawDots(r, cx, cy);
 
     // loty (na prawdziwej Ziemi – jaśniejsze, cieńsze, z poświatą)
@@ -227,7 +233,7 @@ void main(){
     if (wrap.offsetParent !== null && !document.hidden) requestAnimationFrame(frame);
     else waiting = true;
   }
-  let waiting = false;
+  let waiting = false, shown = false;
   const wake = () => { if (waiting && wrap.offsetParent !== null && !document.hidden) { waiting = false; last = performance.now(); requestAnimationFrame(frame); } };
   document.addEventListener("visibilitychange", wake);
   setInterval(wake, 800);

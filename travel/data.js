@@ -33,12 +33,64 @@ const EMERGENCY = [
   { c: "ID", n: { pl: "Indonezja", en: "Indonesia", zh: "印度尼西亚", de: "Indonesien", fr: "Indonésie", it: "Indonesia" }, g: "112", p: "110", a: "119", f: "113", x: "SAR 115" },
   { c: "AU", n: { pl: "Australia", en: "Australia", zh: "澳大利亚", de: "Australien", fr: "Australie", it: "Australia" }, g: "000", p: "000", a: "000", f: "000", x: "112 – {mobile}" },
   { c: "NZ", n: { pl: "Nowa Zelandia", en: "New Zealand", zh: "新西兰", de: "Neuseeland", fr: "Nouvelle-Zélande", it: "Nuova Zelanda" }, g: "111", p: "111", a: "111", f: "111" },
-  { c: "US", n: { pl: "USA", en: "USA", zh: "美国", de: "USA", fr: "États-Unis", it: "Stati Uniti" }, g: "911", p: "911", a: "911", f: "911" },
+  { c: "US", n: { pl: "USA", en: "USA", zh: "美国", de: "USA", fr: "États-Unis", it: "Stati Uniti" }, g: "911", p: "911", a: "911", f: "911", x: "{alaska}" },
   { c: "CA", n: { pl: "Kanada", en: "Canada", zh: "加拿大", de: "Kanada", fr: "Canada", it: "Canada" }, g: "911", p: "911", a: "911", f: "911" },
   { c: "MX", n: { pl: "Meksyk", en: "Mexico", zh: "墨西哥", de: "Mexiko", fr: "Mexique", it: "Messico" }, g: "911", p: "911", a: "911", f: "911" },
   { c: "BR", n: { pl: "Brazylia", en: "Brazil", zh: "巴西", de: "Brasilien", fr: "Brésil", it: "Brasile" }, g: "190", p: "190", a: "192", f: "193" },
   { c: "AR", n: { pl: "Argentyna", en: "Argentina", zh: "阿根廷", de: "Argentinien", fr: "Argentine", it: "Argentina" }, g: "911", p: "101", a: "107", f: "100", x: "911 – {varies}" },
   { c: "ZA", n: { pl: "RPA", en: "South Africa", zh: "南非", de: "Südafrika", fr: "Afrique du Sud", it: "Sudafrica" }, g: "112", p: "10111", a: "10177", f: "10177", x: "112 – {mobile}" },
+  // 2026-12-10: +51 krajów (FCDO getting-help + travel.gc.ca); ET i ZW pominięte – sprzeczne źródła.
+  { c: "LT", n: { pl: "Litwa", en: "Lithuania", zh: "立陶宛", de: "Litauen", fr: "Lituanie", it: "Lituania" }, g: "112", p: "112", a: "112", f: "112" },
+  { c: "LV", n: { pl: "Łotwa", en: "Latvia", zh: "拉脱维亚", de: "Lettland", fr: "Lettonie", it: "Lettonia" }, g: "112", p: "110", a: "113", f: "112", x: "{tourist} (Rīga) +371 6718 1818" },
+  { c: "EE", n: { pl: "Estonia", en: "Estonia", zh: "爱沙尼亚", de: "Estland", fr: "Estonie", it: "Estonia" }, g: "112", p: "112", a: "112", f: "112" },
+  { c: "FI", n: { pl: "Finlandia", en: "Finland", zh: "芬兰", de: "Finnland", fr: "Finlande", it: "Finlandia" }, g: "112", p: "112", a: "112", f: "112" },
+  { c: "SE", n: { pl: "Szwecja", en: "Sweden", zh: "瑞典", de: "Schweden", fr: "Suède", it: "Svezia" }, g: "112", p: "112", a: "112", f: "112" },
+  { c: "DK", n: { pl: "Dania", en: "Denmark", zh: "丹麦", de: "Dänemark", fr: "Danemark", it: "Danimarca" }, g: "112", p: "112", a: "112", f: "112" },
+  { c: "GL", n: { pl: "Grenlandia", en: "Greenland", zh: "格陵兰", de: "Grönland", fr: "Groenland", it: "Groenlandia" }, g: "112", p: "+299 70 14 48", a: "112", f: "112" },
+  { c: "NL", n: { pl: "Holandia", en: "Netherlands", zh: "荷兰", de: "Niederlande", fr: "Pays-Bas", it: "Paesi Bassi" }, g: "112", p: "112", a: "112", f: "112" },
+  { c: "BE", n: { pl: "Belgia", en: "Belgium", zh: "比利时", de: "Belgien", fr: "Belgique", it: "Belgio" }, g: "112", p: "101", a: "112", f: "112" },
+  { c: "IE", n: { pl: "Irlandia", en: "Ireland", zh: "爱尔兰", de: "Irland", fr: "Irlande", it: "Irlanda" }, g: "112", p: "112", a: "112", f: "112", x: "{also} 999" },
+  { c: "HU", n: { pl: "Węgry", en: "Hungary", zh: "匈牙利", de: "Ungarn", fr: "Hongrie", it: "Ungheria" }, g: "112", p: "107", a: "104", f: "105" },
+  { c: "RO", n: { pl: "Rumunia", en: "Romania", zh: "罗马尼亚", de: "Rumänien", fr: "Roumanie", it: "Romania" }, g: "112", p: "112", a: "112", f: "112", x: "Salvamont 0725 826 668" },
+  { c: "BG", n: { pl: "Bułgaria", en: "Bulgaria", zh: "保加利亚", de: "Bulgarien", fr: "Bulgarie", it: "Bulgaria" }, g: "112", p: "112", a: "112", f: "112", x: "ПСС / Mountain Rescue 1470" },
+  { c: "SI", n: { pl: "Słowenia", en: "Slovenia", zh: "斯洛文尼亚", de: "Slowenien", fr: "Slovénie", it: "Slovenia" }, g: "112", p: "113", a: "112", f: "112" },
+  { c: "RS", n: { pl: "Serbia", en: "Serbia", zh: "塞尔维亚", de: "Serbien", fr: "Serbie", it: "Serbia" }, g: "192", p: "192", a: "194", f: "193" },
+  { c: "ME", n: { pl: "Czarnogóra", en: "Montenegro", zh: "黑山", de: "Montenegro", fr: "Monténégro", it: "Montenegro" }, g: "112", p: "122", a: "124", f: "123" },
+  { c: "AL", n: { pl: "Albania", en: "Albania", zh: "阿尔巴尼亚", de: "Albanien", fr: "Albanie", it: "Albania" }, g: "112", p: "129", a: "127", f: "128" },
+  { c: "BA", n: { pl: "Bośnia i Hercegowina", en: "Bosnia and Herzegovina", zh: "波斯尼亚和黑塞哥维那", de: "Bosnien und Herzegowina", fr: "Bosnie-Herzégovine", it: "Bosnia ed Erzegovina" }, g: "122", p: "122", a: "124", f: "123", x: "112 – {varies}" },
+  { c: "MK", n: { pl: "Macedonia Płn.", en: "North Macedonia", zh: "北马其顿", de: "Nordmazedonien", fr: "Macédoine du Nord", it: "Macedonia del Nord" }, g: "112", p: "192", a: "194", f: "193" },
+  { c: "MD", n: { pl: "Mołdawia", en: "Moldova", zh: "摩尔多瓦", de: "Moldau", fr: "Moldavie", it: "Moldavia" }, g: "112", p: "112", a: "112", f: "112" },
+  { c: "NP", n: { pl: "Nepal", en: "Nepal", zh: "尼泊尔", de: "Nepal", fr: "Népal", it: "Nepal" }, g: "100", p: "100", a: "102", f: "101", x: "{tourist} 1144" },
+  { c: "KZ", n: { pl: "Kazachstan", en: "Kazakhstan", zh: "哈萨克斯坦", de: "Kasachstan", fr: "Kazakhstan", it: "Kazakistan" }, g: "112", p: "102", a: "103", f: "101" },
+  { c: "IR", n: { pl: "Iran", en: "Iran", zh: "伊朗", de: "Iran", fr: "Iran", it: "Iran" }, g: "110", p: "110", a: "115", f: "125", x: "{noTravel}" },
+  { c: "IQ", n: { pl: "Irak", en: "Iraq", zh: "伊拉克", de: "Irak", fr: "Irak", it: "Iraq" }, g: "104", p: "104", a: "122", f: "115", x: "{also} 911 · {noTravel}" },
+  { c: "GE", n: { pl: "Gruzja", en: "Georgia", zh: "格鲁吉亚", de: "Georgien", fr: "Géorgie", it: "Georgia" }, g: "112", p: "112", a: "112", f: "112" },
+  { c: "AM", n: { pl: "Armenia", en: "Armenia", zh: "亚美尼亚", de: "Armenien", fr: "Arménie", it: "Armenia" }, g: "911", p: "102", a: "103", f: "101", x: "{also} 112" },
+  { c: "KG", n: { pl: "Kirgistan", en: "Kyrgyzstan", zh: "吉尔吉斯斯坦", de: "Kirgisistan", fr: "Kirghizistan", it: "Kirghizistan" }, g: "112", p: "102", a: "103", f: "101" },
+  { c: "UZ", n: { pl: "Uzbekistan", en: "Uzbekistan", zh: "乌兹别克斯坦", de: "Usbekistan", fr: "Ouzbékistan", it: "Uzbekistan" }, g: "112", p: "102", a: "103", f: "101", x: "Safe Tourism 1173" },
+  { c: "LK", n: { pl: "Sri Lanka", en: "Sri Lanka", zh: "斯里兰卡", de: "Sri Lanka", fr: "Sri Lanka", it: "Sri Lanka" }, g: "119", p: "119", a: "1990", f: "111", x: "{tourist} 011 242 1052" },
+  { c: "MN", n: { pl: "Mongolia", en: "Mongolia", zh: "蒙古", de: "Mongolei", fr: "Mongolie", it: "Mongolia" }, g: "102", p: "102", a: "103", f: "101" },
+  { c: "PH", n: { pl: "Filipiny", en: "Philippines", zh: "菲律宾", de: "Philippinen", fr: "Philippines", it: "Filippine" }, g: "911", p: "911", a: "911", f: "911" },
+  { c: "MY", n: { pl: "Malezja", en: "Malaysia", zh: "马来西亚", de: "Malaysia", fr: "Malaisie", it: "Malesia" }, g: "999", p: "999", a: "999", f: "994", x: "112 – {mobile}" },
+  { c: "SG", n: { pl: "Singapur", en: "Singapore", zh: "新加坡", de: "Singapur", fr: "Singapour", it: "Singapore" }, g: "999", p: "999", a: "995", f: "995" },
+  { c: "KH", n: { pl: "Kambodża", en: "Cambodia", zh: "柬埔寨", de: "Kambodscha", fr: "Cambodge", it: "Cambogia" }, g: "117", p: "117", a: "119", f: "118" },
+  { c: "JO", n: { pl: "Jordania", en: "Jordan", zh: "约旦", de: "Jordanien", fr: "Jordanie", it: "Giordania" }, g: "911", p: "911", a: "911", f: "911" },
+  { c: "TN", n: { pl: "Tunezja", en: "Tunisia", zh: "突尼斯", de: "Tunesien", fr: "Tunisie", it: "Tunisia" }, g: "197", p: "197", a: "190", f: "198", x: "Garde nationale 193" },
+  { c: "DZ", n: { pl: "Algieria", en: "Algeria", zh: "阿尔及利亚", de: "Algerien", fr: "Algérie", it: "Algeria" }, g: "17", p: "17", a: "1021", f: "14", x: "1548" },
+  { c: "KE", n: { pl: "Kenia", en: "Kenya", zh: "肯尼亚", de: "Kenia", fr: "Kenya", it: "Kenya" }, g: "999", p: "999", a: "999", f: "999", x: "{also} 112" },
+  { c: "TZ", n: { pl: "Tanzania", en: "Tanzania", zh: "坦桑尼亚", de: "Tansania", fr: "Tanzanie", it: "Tanzania" }, g: "112", p: "112", a: "112", f: "112" },
+  { c: "UG", n: { pl: "Uganda", en: "Uganda", zh: "乌干达", de: "Uganda", fr: "Ouganda", it: "Uganda" }, g: "999", p: "999", a: "999", f: "999" },
+  { c: "RW", n: { pl: "Rwanda", en: "Rwanda", zh: "卢旺达", de: "Ruanda", fr: "Rwanda", it: "Ruanda" }, g: "112", p: "112", a: "912", f: "111" },
+  { c: "NA", n: { pl: "Namibia", en: "Namibia", zh: "纳米比亚", de: "Namibia", fr: "Namibie", it: "Namibia" }, g: "10111", p: "10111", a: "10177", f: "998" },
+  { c: "BW", n: { pl: "Botswana", en: "Botswana", zh: "博茨瓦纳", de: "Botswana", fr: "Botswana", it: "Botswana" }, g: "999", p: "999", a: "997", f: "998" },
+  { c: "ZM", n: { pl: "Zambia", en: "Zambia", zh: "赞比亚", de: "Sambia", fr: "Zambie", it: "Zambia" }, g: "991", p: "991", a: "992", f: "993" },
+  { c: "MG", n: { pl: "Madagaskar", en: "Madagascar", zh: "马达加斯加", de: "Madagaskar", fr: "Madagascar", it: "Madagascar" }, g: "117", p: "117", a: "117", f: "118", x: "{fixed}: 17 / 18" },
+  { c: "SN", n: { pl: "Senegal", en: "Senegal", zh: "塞内加尔", de: "Senegal", fr: "Sénégal", it: "Senegal" }, g: "17", p: "17", a: "15", f: "18", x: "Gendarmerie 123" },
+  { c: "GH", n: { pl: "Ghana", en: "Ghana", zh: "加纳", de: "Ghana", fr: "Ghana", it: "Ghana" }, g: "112", p: "191", a: "193", f: "192" },
+  { c: "NG", n: { pl: "Nigeria", en: "Nigeria", zh: "尼日利亚", de: "Nigeria", fr: "Nigeria", it: "Nigeria" }, g: "112", p: "112", a: "112", f: "112", x: "{also} 199" },
+  { c: "MU", n: { pl: "Mauritius", en: "Mauritius", zh: "毛里求斯", de: "Mauritius", fr: "Maurice", it: "Mauritius" }, g: "999", p: "999", a: "114", f: "999" },
+  { c: "SC", n: { pl: "Seszele", en: "Seychelles", zh: "塞舌尔", de: "Seychellen", fr: "Seychelles", it: "Seychelles" }, g: "999", p: "999", a: "999", f: "999" },
+  { c: "CV", n: { pl: "Republika Zielonego Przylądka", en: "Cape Verde", zh: "佛得角", de: "Kap Verde", fr: "Cap-Vert", it: "Capo Verde" }, g: "132", p: "132", a: "130", f: "131" },
 ];
 
 const T = {
@@ -88,7 +140,7 @@ const T = {
     listen: "Posłuchaj wymowy",
     noVoice: "Twoje urządzenie nie ma głosu dla tego języka. Możesz dodać go w ustawieniach (Zamiana tekstu na mowę) albo użyć Tłumacza.",
     tapHint: "Dotknij 🔊, aby usłyszeć wymowę.",
-    xTourist: "Policja turystyczna", xMobile: "z telefonu komórkowego", xAlso: "działa też", xFixed: "ze stacjonarnego", xVaries: "zależnie od regionu",
+    xTourist: "Policja turystyczna", xMobile: "z telefonu komórkowego", xAlso: "działa też", xFixed: "ze stacjonarnego", xVaries: "zależnie od regionu", xNoTravel: "wiele państw odradza podróże – sprawdź komunikat MSZ", xAlaska: "Alaska: poza miastami 911 bywa niedostępne – miej łączność satelitarną",
     hT: "Zdrowie i ubezpieczenie",
     hosp: "Szpitale w pobliżu",
     pharm: "Apteki w pobliżu",
@@ -172,7 +224,7 @@ const T = {
     listen: "Listen to pronunciation",
     noVoice: "Your device has no voice for this language. You can add one in settings (Text-to-speech) or use the Translator.",
     tapHint: "Tap 🔊 to hear the pronunciation.",
-    xTourist: "Tourist police", xMobile: "from a mobile phone", xAlso: "also works:", xFixed: "from a landline", xVaries: "depends on the region",
+    xTourist: "Tourist police", xMobile: "from a mobile phone", xAlso: "also works:", xFixed: "from a landline", xVaries: "depends on the region", xNoTravel: "many governments advise against travel – check official advice", xAlaska: "Alaska: outside towns 911 may be unavailable – carry satellite communication",
     hT: "Health & insurance",
     hosp: "Hospitals nearby",
     pharm: "Pharmacies nearby",
@@ -256,7 +308,7 @@ const T = {
     listen: "收听发音",
     noVoice: "您的设备没有该语言的语音。可在设置（文字转语音）中添加，或使用翻译。",
     tapHint: "点击 🔊 收听发音。",
-    xTourist: "旅游警察", xMobile: "手机拨打", xAlso: "也可拨打", xFixed: "座机拨打", xVaries: "因地区而异",
+    xTourist: "旅游警察", xMobile: "手机拨打", xAlso: "也可拨打", xFixed: "座机拨打", xVaries: "因地区而异", xNoTravel: "多国政府建议勿前往——请查看官方旅行提示", xAlaska: "阿拉斯加：城镇以外可能无法拨打911——请携带卫星通讯设备",
     hT: "健康与保险",
     hosp: "附近的医院",
     pharm: "附近的药店",
@@ -406,7 +458,7 @@ const T = {
     listen: "Aussprache anhören",
     noVoice: "Dein Gerät hat keine Stimme für diese Sprache. Du kannst sie in den Einstellungen (Text-zu-Sprache) hinzufügen oder den Übersetzer nutzen.",
     tapHint: "Tippe auf 🔊, um die Aussprache zu hören.",
-    xTourist: "Touristenpolizei", xMobile: "vom Handy", xAlso: "auch:", xFixed: "vom Festnetz", xVaries: "je nach Region",
+    xTourist: "Touristenpolizei", xMobile: "vom Handy", xAlso: "auch:", xFixed: "vom Festnetz", xVaries: "je nach Region", xNoTravel: "viele Staaten raten von Reisen ab – Reisehinweise prüfen", xAlaska: "Alaska: außerhalb der Orte ist 911 teils nicht erreichbar – Satellitenkommunikation mitnehmen",
     hT: "Gesundheit & Versicherung",
     hosp: "Krankenhäuser in der Nähe",
     pharm: "Apotheken in der Nähe",
@@ -556,7 +608,7 @@ const T = {
     listen: "Écouter la prononciation",
     noVoice: "Votre appareil n’a pas de voix pour cette langue. Vous pouvez en ajouter une dans les réglages (synthèse vocale) ou utiliser le traducteur.",
     tapHint: "Touchez 🔊 pour entendre la prononciation.",
-    xTourist: "Police touristique", xMobile: "depuis un mobile", xAlso: "aussi :", xFixed: "depuis un fixe", xVaries: "selon la région",
+    xTourist: "Police touristique", xMobile: "depuis un mobile", xAlso: "aussi :", xFixed: "depuis un fixe", xVaries: "selon la région", xNoTravel: "de nombreux États déconseillent d’y voyager – consultez les conseils officiels", xAlaska: "Alaska : hors des villes, le 911 peut être indisponible – emportez un moyen de communication satellite",
     hT: "Santé et assurance",
     hosp: "Hôpitaux à proximité",
     pharm: "Pharmacies à proximité",
@@ -706,7 +758,7 @@ const T = {
     listen: "Ascolta la pronuncia",
     noVoice: "Il tuo dispositivo non ha una voce per questa lingua. Puoi aggiungerla nelle impostazioni (sintesi vocale) o usare il traduttore.",
     tapHint: "Tocca 🔊 per ascoltare la pronuncia.",
-    xTourist: "Polizia turistica", xMobile: "da cellulare", xAlso: "funziona anche", xFixed: "da fisso", xVaries: "a seconda della regione",
+    xTourist: "Polizia turistica", xMobile: "da cellulare", xAlso: "funziona anche", xFixed: "da fisso", xVaries: "a seconda della regione", xNoTravel: "molti governi sconsigliano i viaggi – verifica gli avvisi ufficiali", xAlaska: "Alaska: fuori dai centri abitati il 911 può non funzionare – porta un comunicatore satellitare",
     hT: "Salute e assicurazione",
     hosp: "Ospedali nelle vicinanze",
     pharm: "Farmacie nelle vicinanze",
@@ -747,9 +799,239 @@ const T = {
 };
 
 // Waluta i język kraju; zwroty: hello, thanks, please, sorry, howMuch, help, toilet, noUnd („tekst|wymowa”).
-const CURRENCY = {"PL": "PLN", "DE": "EUR", "CZ": "CZK", "SK": "EUR", "AT": "EUR", "CH": "CHF", "IT": "EUR", "FR": "EUR", "ES": "EUR", "PT": "EUR", "GR": "EUR", "HR": "EUR", "NO": "NOK", "IS": "ISK", "GB": "GBP", "UA": "UAH", "TR": "TRY", "IL": "ILS", "EG": "EGP", "MA": "MAD", "AE": "AED", "TH": "THB", "VN": "VND", "CN": "CNY", "JP": "JPY", "KR": "KRW", "IN": "INR", "ID": "IDR", "AU": "AUD", "NZ": "NZD", "US": "USD", "CA": "CAD", "MX": "MXN", "BR": "BRL", "AR": "ARS", "ZA": "ZAR"};
-const LOCAL_LANG = {"PL": "pl", "DE": "de", "CZ": "cs", "SK": "sk", "AT": "de", "CH": "de", "IT": "it", "FR": "fr", "ES": "es", "PT": "pt", "GR": "el", "HR": "hr", "NO": "no", "IS": "is", "GB": "en", "UA": "uk", "TR": "tr", "IL": "he", "EG": "ar", "MA": "ar", "AE": "ar", "TH": "th", "VN": "vi", "CN": "zh", "JP": "ja", "KR": "ko", "IN": "hi", "ID": "id", "AU": "en", "NZ": "en", "US": "en", "CA": "en", "MX": "es", "BR": "ptbr", "AR": "es", "ZA": "en"};
+const CURRENCY = {"PL": "PLN", "DE": "EUR", "CZ": "CZK", "SK": "EUR", "AT": "EUR", "CH": "CHF", "IT": "EUR", "FR": "EUR", "ES": "EUR", "PT": "EUR", "GR": "EUR", "HR": "EUR", "NO": "NOK", "IS": "ISK", "GB": "GBP", "UA": "UAH", "TR": "TRY", "IL": "ILS", "EG": "EGP", "MA": "MAD", "AE": "AED", "TH": "THB", "VN": "VND", "CN": "CNY", "JP": "JPY", "KR": "KRW", "IN": "INR", "ID": "IDR", "AU": "AUD", "NZ": "NZD", "US": "USD", "CA": "CAD", "MX": "MXN", "BR": "BRL", "AR": "ARS", "ZA": "ZAR", "LT": "EUR", "LV": "EUR", "EE": "EUR", "FI": "EUR", "SE": "SEK", "DK": "DKK", "GL": "DKK", "NL": "EUR", "BE": "EUR", "IE": "EUR", "HU": "HUF", "RO": "RON", "BG": "EUR", "SI": "EUR", "RS": "RSD", "ME": "EUR", "AL": "ALL", "BA": "BAM", "MK": "MKD", "MD": "MDL", "NP": "NPR", "KZ": "KZT", "IR": "IRR", "IQ": "IQD", "GE": "GEL", "AM": "AMD", "KG": "KGS", "UZ": "UZS", "LK": "LKR", "MN": "MNT", "PH": "PHP", "MY": "MYR", "SG": "SGD", "KH": "KHR", "JO": "JOD", "TN": "TND", "DZ": "DZD", "KE": "KES", "TZ": "TZS", "UG": "UGX", "RW": "RWF", "NA": "NAD", "BW": "BWP", "ZM": "ZMW", "MG": "MGA", "SN": "XOF", "GH": "GHS", "NG": "NGN", "MU": "MUR", "SC": "SCR", "CV": "CVE"};
+const LOCAL_LANG = {"PL": "pl", "DE": "de", "CZ": "cs", "SK": "sk", "AT": "de", "CH": "de", "IT": "it", "FR": "fr", "ES": "es", "PT": "pt", "GR": "el", "HR": "hr", "NO": "no", "IS": "is", "GB": "en", "UA": "uk", "TR": "tr", "IL": "he", "EG": "ar", "MA": "ar", "AE": "ar", "TH": "th", "VN": "vi", "CN": "zh", "JP": "ja", "KR": "ko", "IN": "hi", "ID": "id", "AU": "en", "NZ": "en", "US": "en", "CA": "en", "MX": "es", "BR": "ptbr", "AR": "es", "ZA": "en", "LT": "lt", "LV": "lv", "EE": "et", "FI": "fi", "SE": "sv", "DK": "da", "GL": "da", "NL": "nl", "BE": "fr", "IE": "en", "HU": "hu", "RO": "ro", "BG": "bg", "SI": "sl", "RS": "sr", "ME": "sr", "AL": "sq", "BA": "bs", "MK": "mk", "MD": "ro", "NP": "ne", "KZ": "ru", "IR": "fa", "IQ": "ar", "GE": "ka", "AM": "hy", "KG": "ru", "UZ": "ru", "LK": "si", "MN": "mn", "PH": "tl", "MY": "ms", "SG": "en", "KH": "km", "JO": "ar", "TN": "ar", "DZ": "ar", "KE": "sw", "TZ": "sw", "UG": "en", "RW": "en", "NA": "en", "BW": "en", "ZM": "en", "MG": "fr", "SN": "fr", "GH": "en", "NG": "en", "MU": "fr", "SC": "en", "CV": "pt"};
 const PHRASES = {
+"lt": [
+"Laba diena",
+"Ačiū",
+"Prašau",
+"Atsiprašau",
+"Kiek tai kainuoja?",
+"Padėkite!",
+"Kur yra tualetas?",
+"Nesuprantu"
+],
+"lv": [
+"Labdien",
+"Paldies",
+"Lūdzu",
+"Atvainojiet",
+"Cik tas maksā?",
+"Palīgā!",
+"Kur ir tualete?",
+"Es nesaprotu"
+],
+"et": [
+"Tere",
+"Aitäh",
+"Palun",
+"Vabandage",
+"Kui palju see maksab?",
+"Appi!",
+"Kus on tualett?",
+"Ma ei saa aru"
+],
+"fi": [
+"Hyvää päivää",
+"Kiitos",
+"Ole hyvä",
+"Anteeksi",
+"Paljonko tämä maksaa?",
+"Apua!",
+"Missä on vessa?",
+"En ymmärrä"
+],
+"sv": [
+"Hej",
+"Tack",
+"Snälla",
+"Ursäkta",
+"Hur mycket kostar det?",
+"Hjälp!",
+"Var är toaletten?",
+"Jag förstår inte"
+],
+"da": [
+"Goddag",
+"Tak",
+"Vær så venlig",
+"Undskyld",
+"Hvor meget koster det?",
+"Hjælp!",
+"Hvor er toilettet?",
+"Jeg forstår ikke"
+],
+"nl": [
+"Goedendag",
+"Dank u",
+"Alstublieft",
+"Pardon",
+"Hoeveel kost het?",
+"Help!",
+"Waar is het toilet?",
+"Ik begrijp het niet"
+],
+"hu": [
+"Jó napot",
+"Köszönöm",
+"Kérem",
+"Elnézést",
+"Mennyibe kerül?",
+"Segítség!",
+"Hol van a mosdó?",
+"Nem értem"
+],
+"ro": [
+"Bună ziua",
+"Mulțumesc",
+"Vă rog",
+"Scuzați-mă",
+"Cât costă?",
+"Ajutor!",
+"Unde este toaleta?",
+"Nu înțeleg"
+],
+"bg": [
+"Добър ден|Dobar den",
+"Благодаря|Blagodarya",
+"Моля|Molya",
+"Извинете|Izvinete",
+"Колко струва?|Kolko struva?",
+"Помощ!|Pomosht!",
+"Къде е тоалетната?|Kade e toaletnata?",
+"Не разбирам|Ne razbiram"
+],
+"sl": [
+"Dober dan",
+"Hvala",
+"Prosim",
+"Oprostite",
+"Koliko stane?",
+"Na pomoč!",
+"Kje je stranišče?",
+"Ne razumem"
+],
+"sr": [
+"Dobar dan",
+"Hvala",
+"Molim",
+"Izvinite",
+"Koliko košta?",
+"Upomoć!",
+"Gde je toalet?",
+"Ne razumem"
+],
+"bs": [
+"Dobar dan",
+"Hvala",
+"Molim",
+"Izvinite",
+"Koliko košta?",
+"Upomoć!",
+"Gdje je toalet?",
+"Ne razumijem"
+],
+"sq": [
+"Mirëdita",
+"Faleminderit",
+"Ju lutem",
+"Më falni",
+"Sa kushton?",
+"Ndihmë!",
+"Ku është tualeti?",
+"Nuk kuptoj"
+],
+"mk": [
+"Добар ден|Dobar den",
+"Благодарам|Blagodaram",
+"Ве молам|Ve molam",
+"Извинете|Izvinete",
+"Колку чини?|Kolku čini?",
+"Помош!|Pomoš!",
+"Каде е тоалетот?|Kade e toaletot?",
+"Не разбирам|Ne razbiram"
+],
+"ru": [
+"Здравствуйте|Zdravstvuyte",
+"Спасибо|Spasibo",
+"Пожалуйста|Pozhaluysta",
+"Извините|Izvinite",
+"Сколько это стоит?|Skolko eto stoit?",
+"Помогите!|Pomogite!",
+"Где туалет?|Gde tualet?",
+"Я не понимаю|Ya ne ponimayu"
+],
+"sw": [
+"Jambo / Habari",
+"Asante",
+"Tafadhali",
+"Samahani",
+"Bei gani?",
+"Msaada!",
+"Choo kiko wapi?",
+"Sielewi"
+],
+"ne": [
+"नमस्ते|Namaste",
+"धन्यवाद|Dhanyabad",
+"कृपया|Kripaya",
+"माफ गर्नुहोस्|Maaf garnuhos",
+"कति हो?|Kati ho?",
+"बचाउनुहोस्!|Bachaunuhos!",
+"शौचालय कहाँ छ?|Shauchalaya kaha chha?",
+"मैले बुझिनँ|Maile bujhina"
+],
+"fa": [
+"سلام|Salâm",
+"ممنون|Mamnun",
+"لطفاً|Lotfan",
+"ببخشید|Bebakhshid",
+"قیمتش چند است؟|Gheymatash chand ast?",
+"کمک!|Komak!",
+"دستشویی کجاست؟|Dastshuyi kojast?",
+"نمی‌فهمم|Nemifahmam"
+],
+"ka": [
+"გამარჯობა|Gamarjoba",
+"მადლობა|Madloba",
+"თუ შეიძლება|Tu sheidzleba",
+"ბოდიში|Bodishi",
+"რა ღირს?|Ra ghirs?",
+"მიშველეთ!|Mishvelet!",
+"სად არის ტუალეტი?|Sad aris tualeti?",
+"არ მესმის|Ar mesmis"
+],
+"hy": [
+"Բարև Ձեզ|Barev dzez",
+"Շնորհակալություն|Shnorhakalutyun",
+"Խնդրում եմ|Khndrum em",
+"Ներեցեք|Neretsek",
+"Ի՞նչ արժե|Inch arzhe?",
+"Օգնեցե՛ք|Ognetsek!",
+"Որտե՞ղ է զուգարանը|Vortegh e zugarane?",
+"Չեմ հասկանում|Chem haskanum"
+],
+"ms": [
+"Selamat pagi",
+"Terima kasih",
+"Tolong",
+"Maafkan saya",
+"Berapa harganya?",
+"Tolong!",
+"Di mana tandas?",
+"Saya tidak faham"
+],
+"tl": [
+"Magandang araw",
+"Salamat",
+"Pakiusap",
+"Paumanhin",
+"Magkano ito?",
+"Saklolo!",
+"Nasaan ang banyo?",
+"Hindi ko maintindihan"
+],
 "pl": [
 "Dzień dobry",
 "Dziękuję",
@@ -1001,4 +1283,4 @@ const PHRASES = {
 "Saya tidak mengerti"
 ]
 };
-const SPEECH_LANG = {"pl":"pl-PL","de":"de-DE","cs":"cs-CZ","sk":"sk-SK","it":"it-IT","fr":"fr-FR","es":"es-ES","pt":"pt-PT","ptbr":"pt-BR","el":"el-GR","hr":"hr-HR","no":"nb-NO","is":"is-IS","en":"en-GB","uk":"uk-UA","tr":"tr-TR","he":"he-IL","ar":"ar-SA","th":"th-TH","vi":"vi-VN","zh":"zh-CN","ja":"ja-JP","ko":"ko-KR","hi":"hi-IN","id":"id-ID"};
+const SPEECH_LANG = {"pl":"pl-PL","de":"de-DE","cs":"cs-CZ","sk":"sk-SK","it":"it-IT","fr":"fr-FR","es":"es-ES","pt":"pt-PT","ptbr":"pt-BR","el":"el-GR","hr":"hr-HR","no":"nb-NO","is":"is-IS","en":"en-GB","uk":"uk-UA","tr":"tr-TR","he":"he-IL","ar":"ar-SA","th":"th-TH","vi":"vi-VN","zh":"zh-CN","ja":"ja-JP","ko":"ko-KR","hi":"hi-IN","id":"id-ID","lt":"lt-LT","lv":"lv-LV","et":"et-EE","fi":"fi-FI","sv":"sv-SE","da":"da-DK","nl":"nl-NL","hu":"hu-HU","ro":"ro-RO","bg":"bg-BG","sl":"sl-SI","sr":"sr-RS","bs":"bs-BA","sq":"sq-AL","mk":"mk-MK","ru":"ru-RU","sw":"sw-KE","ne":"ne-NP","fa":"fa-IR","ka":"ka-GE","hy":"hy-AM","ms":"ms-MY","tl":"fil-PH"};

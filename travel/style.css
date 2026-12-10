@@ -316,7 +316,9 @@ body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 .fam-btns .btn { margin: 0; padding-left: 6px; padding-right: 6px; font-size: .9rem; }
 @media (max-width: 420px) { .fam-btns { grid-template-columns: 1fr 1fr; } .fam-btns .btn:first-child { grid-column: 1 / -1; } }
 /* globus – prawdziwa Ziemia (WebGL) pod spodem, loty na wierzchu */
-.globe-wrap { position: relative; }
+.globe-wrap { position: relative; opacity: 0; transition: opacity .5s ease; }
+.globe-wrap.ready { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .globe-wrap { transition: none; } }
 .globe-wrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .globe-top { cursor: grab; touch-action: pan-y; }
 .globe-top:active { cursor: grabbing; }

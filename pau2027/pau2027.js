@@ -43,6 +43,8 @@ const PRZYKLAD = [
 const $ = (id) => document.getElementById(id);
 const KOLORY = ["#ff6a3d", "#ffd23d", "#5ec8ff", "#9be36a", "#e58cff", "#ff9fb0"];
 let trybPrzyklad = false;
+let wybrany = null;      // numer startowy wybranego zawodnika (karta pod mapą)
+let ostatni = [];        // ostatnio narysowani zawodnicy (posortowani)
 let timer = null;
 
 function esc(s) {
@@ -106,7 +108,7 @@ function rysuj(uczestnicy, przyklad) {
     const kolor = KOLORY[i % KOLORY.length];
     const czesci = [["Bieg", p.km_bieg], ["Rower", p.km_rower], ["Kajak", p.km_kajak]]
       .filter(([, v]) => Number(v) > 0).map(([n, v]) => `${n} ${fmtKm(Number(v))}`).join(" · ");
-    return `<li>
+    return `<li data-nr="${esc(numer(p, i))}" tabindex="0" role="button" aria-label="Pokaż szczegóły zawodnika nr ${esc(numer(p, i))}"${numer(p, i) === wybrany ? ' class="wybrany"' : ""}>
       <span class="miejsce">${i + 1}.</span>
       <span class="numer" style="background:${kolor}" title="Numer startowy">${esc(numer(p, i))}</span>
       <div class="dane">
@@ -122,8 +124,10 @@ function rysuj(uczestnicy, przyklad) {
     const frac = Math.min(1, sumaKm(p) / CHALLENGE_KM);
     const pt = trasa.getPointAtLength(frac * dl);
     const kolor = KOLORY[i % KOLORY.length];
-    return `<g class="zawodnik"><title>Nr ${esc(numer(p, i))} – ${fmtKm(sumaKm(p))} km</title>
-      <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="5.5" fill="${kolor}"/>
+    const nr = numer(p, i);
+    return `<g class="zawodnik${nr === wybrany ? " wybrany" : ""}" data-nr="${esc(nr)}" tabindex="0" role="button" aria-label="Zawodnik nr ${esc(nr)} – pokaż szczegóły"><title>Nr ${esc(nr)} – ${fmtKm(sumaKm(p))} km (kliknij po szczegóły)</title>
+      <circle class="pole" cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="11"/>
+      <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${nr === wybrany ? 7.5 : 5.5}" fill="${kolor}"/>
       <text x="${(pt.x + 8).toFixed(1)}" y="${(pt.y - 6).toFixed(1)}">${esc(numer(p, i))}</text></g>`;
   }).join("");
 
@@ -133,7 +137,71 @@ function rysuj(uczestnicy, przyklad) {
       (przyklad ? `<p class="uwaga">To dane przykładowe — tak będzie wyglądać ta strona w trakcie wyzwania. <button type="button" id="koniec-przykladu">Ukryj przykład</button></p>` : "")
     : "";
   const koniec = $("koniec-przykladu");
-  if (koniec) koniec.addEventListener("click", () => { trybPrzyklad = false; odswiez(); });
+  if (koniec) koniec.addEventListener("click", () => { trybPrzyklad = false; wybrany = null; odswiez(); });
+  ostatni = posortowani;
+  rysujKarte();
+}
+
+const fmtData = (d) => d.toLocaleDateString("pl-PL", { day: "numeric", month: "long" });
+const dniSlownie = (n) => (n === 1 ? "1 dzień" : `${n} dni`);
+
+// Karta wybranego zawodnika – wyłącznie z danych, które już przychodzą z bazy (km, start, aktualizacja).
+function rysujKarte() {
+  const karta = $("karta-zawodnika");
+  const i = ostatni.findIndex((p, j) => numer(p, j) === wybrany);
+  if (i < 0) { karta.hidden = true; karta.innerHTML = ""; if (!ostatni.length) wybrany = null; return; }
+  const p = ostatni[i];
+  const nr = numer(p, i);
+  const km = sumaKm(p);
+  const pct = Math.min(100, (km / CHALLENGE_KM) * 100);
+  const kolor = KOLORY[i % KOLORY.length];
+  const dzien = p.start ? dzienWyprawy(p.start) : null;
+  const naDzien = dzien ? km / dzien : null;
+  const zostalo = Math.max(0, CHALLENGE_KM - km);
+  const lider = sumaKm(ostatni[0]);
+  const wiersze = [];
+  wiersze.push(["Miejsce", `${i + 1} z ${ostatni.length}`]);
+  wiersze.push(["Przebyte", `${fmtKm(km)} km z ${fmtKm(CHALLENGE_KM)} (${pct.toFixed(1).replace(".", ",")}%)`]);
+  [["🏃 Bieg", p.km_bieg], ["🚴 Rower", p.km_rower], ["🛶 Kajak", p.km_kajak]]
+    .forEach(([n, v]) => wiersze.push([n, `${fmtKm(Number(v) || 0)} km`]));
+  if (dzien) wiersze.push(["Dzień wyprawy", String(dzien)]);
+  if (naDzien) wiersze.push(["Średnio", `${fmtKm(naDzien)} km dziennie`]);
+  if (i > 0) wiersze.push(["Strata do lidera", `${fmtKm(lider - km)} km`]);
+  let meta = "";
+  if (zostalo <= 0) meta = "🏁 Na mecie!";
+  else {
+    wiersze.push(["Do mety", `${fmtKm(zostalo)} km`]);
+    if (naDzien > 0) {
+      const dni = Math.ceil(zostalo / naDzien);
+      meta = `Szacowana meta: <strong>${fmtData(new Date(Date.now() + dni * 864e5))}</strong> (za ${dniSlownie(dni)})`;
+    }
+  }
+  if (p.updated_at) wiersze.push(["Ostatnia aktualizacja", ileTemu(new Date(p.updated_at))]);
+  karta.innerHTML = `
+    <div class="kz-gora">
+      <span class="numer" style="background:${kolor}">${esc(nr)}</span>
+      <strong>Zawodnik nr ${esc(nr)}</strong>
+      <button type="button" class="kz-zamknij" aria-label="Zamknij szczegóły">✕</button>
+    </div>
+    <div class="pasek"><span style="width:${pct.toFixed(1)}%;background:${kolor}"></span></div>
+    <dl>${wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>
+    ${meta ? `<p class="kz-meta">${meta}</p>` : ""}
+    ${meta && zostalo > 0 ? `<p class="kz-uwaga">Szacunek przy obecnym średnim tempie – na trasie wszystko może się zmienić.</p>` : ""}`;
+  karta.hidden = false;
+}
+
+function wybierz(nr) {
+  wybrany = wybrany === nr ? null : nr;
+  rysuj(ostatni, trybPrzyklad);
+  if (wybrany) $("karta-zawodnika").scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+
+function obsluzWybor(e) {
+  if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+  const el = e.target.closest("[data-nr]");
+  if (!el) return;
+  e.preventDefault();
+  wybierz(el.getAttribute("data-nr"));
 }
 
 function pokazPusto(tekst) {
@@ -186,6 +254,8 @@ async function odswiez() {
 rysujTrase();
 rysujPartnerow();
 $("przyklad").addEventListener("click", () => { trybPrzyklad = true; odswiez(); });
+["punkty", "lista"].forEach((id) => { $(id).addEventListener("click", obsluzWybor); $(id).addEventListener("keydown", obsluzWybor); });
+$("karta-zawodnika").addEventListener("click", (e) => { if (e.target.closest(".kz-zamknij")) { wybrany = null; rysuj(ostatni, trybPrzyklad); } });
 if (new URLSearchParams(location.search).has("przyklad")) trybPrzyklad = true;
 odswiez();
 timer = setInterval(() => { if (!document.hidden) odswiez(); }, ODSWIEZ_MS);

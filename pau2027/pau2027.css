@@ -84,3 +84,23 @@ footer a{color:#93ab9a}
 .tytul-logo h1{margin:0}
 .logo-pau{flex:none;width:84px;height:84px;border-radius:50%;background:#fff;padding:5px;box-sizing:border-box;box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 0 2px rgba(255,106,61,.35)}
 @media (max-width:520px){.logo-pau{width:64px;height:64px;padding:4px}}
+
+/* karta zawodnika (klik w kropkę lub na liście) */
+.zawodnik{cursor:pointer;outline:none}
+.zawodnik .pole{fill:transparent;stroke:none}
+.zawodnik.wybrany circle:not(.pole){stroke:#fff;stroke-width:2}
+.zawodnik:focus-visible circle:not(.pole){stroke:#fff;stroke-width:2}
+.lista li{cursor:pointer;border-radius:10px;padding:4px;margin:-4px;outline:none}
+.lista li:hover,.lista li:focus-visible{background:rgba(255,255,255,.04)}
+.lista li.wybrany{background:rgba(255,106,61,.10);box-shadow:inset 0 0 0 1px rgba(255,106,61,.45)}
+.karta-zawodnika{margin-top:12px;background:rgba(10,20,15,.7);border:1px solid rgba(255,106,61,.45);border-radius:12px;padding:12px 14px}
+.kz-gora{display:flex;align-items:center;gap:10px}
+.kz-gora strong{flex:1;font-size:1.05rem}
+.kz-zamknij{background:none;border:0;color:#93ab9a;font-size:1.1rem;cursor:pointer;padding:2px 6px}
+.kz-zamknij:hover{color:#fff}
+.karta-zawodnika dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.9rem}
+.karta-zawodnika dt{color:#7fa58c}
+.karta-zawodnika dd{font-weight:700;font-variant-numeric:tabular-nums}
+.kz-meta{margin-top:10px;color:#ffd9cc;font-size:.95rem}
+.kz-meta strong{color:#ff8c66}
+.kz-uwaga{margin-top:4px;color:#7fa58c;font-size:.78rem}

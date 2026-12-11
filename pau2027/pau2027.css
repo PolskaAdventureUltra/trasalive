@@ -104,3 +104,12 @@ footer a{color:#93ab9a}
 .kz-meta{margin-top:10px;color:#ffd9cc;font-size:.95rem}
 .kz-meta strong{color:#ff8c66}
 .kz-uwaga{margin-top:4px;color:#7fa58c;font-size:.78rem}
+
+/* przełącznik języka PL / EN / DE */
+.gora{gap:12px;flex-wrap:wrap}
+.gora-prawa{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.jezyki{display:inline-flex;border:1px solid #23402f;border-radius:999px;overflow:hidden;background:rgba(20,36,27,.85)}
+.jezyki button{font:inherit;font-size:.8rem;font-weight:700;letter-spacing:.06em;color:#b9c9bd;background:transparent;border:0;padding:.35rem .7rem;cursor:pointer;min-height:34px}
+.jezyki button+button{border-left:1px solid #23402f}
+.jezyki button[aria-pressed="true"]{background:#ff6a3d;color:#0f1a14}
+.jezyki button:focus-visible{outline:2px solid #ffd23d;outline-offset:-2px}

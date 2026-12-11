@@ -9,7 +9,11 @@
 <meta property="og:description" content="Sport, wyprawy i podróże na żywo. Polska Adventure Ultra i PAU Travel.">
 <meta name="theme-color" content="#0f1a14">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=20261209k">
+<link rel="stylesheet" href="style.css?v=20261211a">
+<link rel="alternate" hreflang="pl" href="https://trasalive.pl/?lang=pl">
+<link rel="alternate" hreflang="en" href="https://trasalive.pl/?lang=en">
+<link rel="alternate" hreflang="de" href="https://trasalive.pl/?lang=de">
+<link rel="alternate" hreflang="x-default" href="https://trasalive.pl/">
 </head>
 <body>
 <svg class="mapa" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -32,25 +36,30 @@
 </svg>
 
 <main>
-  <p class="logo"><span class="kropka" aria-hidden="true"></span>TrasaLive</p>
-  <h1>Sport · Wyprawy · Podróże<br>— na żywo.</h1>
-  <p class="opis">Mapa trasy, śledzenie z telefonu, relacje z drogi i bezpieczeństwo dla tych, którzy są w drodze — i dla ich bliskich.</p>
+  <div class="gorny-pasek">
+    <p class="logo"><span class="kropka" aria-hidden="true"></span>TrasaLive</p>
+    <div class="jezyki" role="group" aria-label="Język / Language / Sprache"><button type="button" data-lang="pl" lang="pl" title="Polski">PL</button><button type="button" data-lang="en" lang="en" title="English">EN</button><button type="button" data-lang="de" lang="de" title="Deutsch">DE</button></div>
+  </div>
+  <h1 data-i18n-html="h1">Sport · Wyprawy · Podróże<br>— na żywo.</h1>
+  <p class="opis" data-i18n="opis">Mapa trasy, śledzenie z telefonu, relacje z drogi i bezpieczeństwo dla tych, którzy są w drodze — i dla ich bliskich.</p>
   <div class="karty">
     <a class="pierwsza karta" href="pau2027/">
-      <p class="etykieta">Wyzwanie na żywo</p>
-      <p><strong>Polska Adventure Ultra</strong> — 4000 km w drodze. Śledź postęp zawodników na trasie.</p>
-      <span class="dalej">Śledź PAU na żywo →</span>
+      <p class="etykieta" data-i18n="k1etykieta">Wyzwanie na żywo</p>
+      <p data-i18n-html="k1tekst"><strong>Polska Adventure Ultra</strong> — 4000 km w drodze. Śledź postęp zawodników na trasie.</p>
+      <span class="dalej" data-i18n="k1dalej">Śledź PAU na żywo →</span>
     </a>
     <a class="pierwsza karta" href="travel/">
-      <p class="etykieta">Nowość · za darmo</p>
-      <p><strong>PAU Travel</strong> — dziennik podróży z mapą i zdjęciami, wysyłka położenia bliskim, SOS i numery alarmowe ponad 85 krajów. Bez reklam.</p>
-      <span class="dalej">Otwórz PAU Travel →</span>
+      <p class="etykieta" data-i18n="k2etykieta">Nowość · za darmo</p>
+      <p data-i18n-html="k2tekst"><strong>PAU Travel</strong> — dziennik podróży z mapą i zdjęciami, wysyłka położenia bliskim, SOS i numery alarmowe ponad 85 krajów. Bez reklam.</p>
+      <span class="dalej" data-i18n="k2dalej">Otwórz PAU Travel →</span>
     </a>
   </div>
-  <p class="wkrotce">Wkrótce: zapisy na wydarzenia</p>
-  <p class="pau"><a href="https://polskaadventureultra.pl/" rel="noopener">Poznaj Polska Adventure Ultra →</a></p>
+  <p class="wkrotce" data-i18n="wkrotce">Wkrótce: zapisy na wydarzenia</p>
+  <p class="pau"><a href="https://polskaadventureultra.pl/" rel="noopener" data-i18n="poznaj">Poznaj Polska Adventure Ultra →</a></p>
 </main>
 
-<footer>© 2026 TrasaLive. Wszelkie prawa zastrzeżone.</footer>
+<footer data-i18n="stopka">© 2026 TrasaLive. Wszelkie prawa zastrzeżone.</footer>
+<script src="jezyk.js?v=20261211a"></script>
+<script src="teksty.js?v=20261211a"></script>
 </body>
 </html>

@@ -9,26 +9,33 @@
 <meta property="og:description" content="4000 km dookoła Polski — postęp zawodników na żywo w TrasaLive.">
 <meta name="theme-color" content="#0f1a14">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="pau2027.css?v=20261210a">
+<link rel="stylesheet" href="pau2027.css?v=20261211a">
+<link rel="alternate" hreflang="pl" href="https://trasalive.pl/pau2027/?lang=pl">
+<link rel="alternate" hreflang="en" href="https://trasalive.pl/pau2027/?lang=en">
+<link rel="alternate" hreflang="de" href="https://trasalive.pl/pau2027/?lang=de">
+<link rel="alternate" hreflang="x-default" href="https://trasalive.pl/pau2027/">
 </head>
 <body>
 <header class="gora">
   <a class="logo" href="../"><span class="kropka" aria-hidden="true"></span>TrasaLive</a>
-  <span class="na-zywo" id="status">Łączenie…</span>
+  <div class="gora-prawa">
+    <div class="jezyki" role="group" aria-label="Język / Language / Sprache"><button type="button" data-lang="pl" lang="pl" title="Polski">PL</button><button type="button" data-lang="en" lang="en" title="English">EN</button><button type="button" data-lang="de" lang="de" title="Deutsch">DE</button></div>
+    <span class="na-zywo" id="status" data-i18n="laczenie">Łączenie…</span>
+  </div>
 </header>
 
 <main>
   <section class="naglowek">
     <div>
-      <p class="etykieta">Wyzwanie na żywo</p>
-      <div class="tytul-logo"><h1>Polska Adventure Ultra</h1><img class="logo-pau" src="logo-pau-320.png" width="84" height="84" alt="Logo Polska Adventure Ultra"></div>
-      <p class="opis">4000 km dookoła Polski — biegiem, rowerem i kajakiem. Start i meta w Lublinie.</p>
+      <p class="etykieta" data-i18n="etykieta">Wyzwanie na żywo</p>
+      <div class="tytul-logo"><h1>Polska Adventure Ultra</h1><img class="logo-pau" src="logo-pau-320.png" width="84" height="84" alt="Logo Polska Adventure Ultra" data-i18n-alt="logoAlt"></div>
+      <p class="opis" data-i18n="opis">4000 km dookoła Polski — biegiem, rowerem i kajakiem. Start i meta w Lublinie.</p>
     </div>
   </section>
 
   <div class="uklad">
-    <section class="karta mapa-karta" aria-label="Mapa trasy">
-      <svg id="mapa" viewBox="-10 -10 316 300" role="img" aria-label="Schematyczna trasa dookoła Polski z pozycjami zawodników">
+    <section class="karta mapa-karta" aria-label="Mapa trasy" data-i18n-aria="mapaAria">
+      <svg id="mapa" viewBox="-10 -10 316 300" role="img" aria-label="Schematyczna trasa dookoła Polski z pozycjami zawodników" data-i18n-aria="mapaSvgAria">
         <path id="kontur" class="kontur" d=""/>
         <path id="trasa" class="trasa" d=""/>
         <g id="punkty"></g>
@@ -38,51 +45,52 @@
         </g>
       </svg>
       <div id="karta-zawodnika" class="karta-zawodnika" hidden aria-live="polite"></div>
-      <p class="przypis">Kliknij kropkę zawodnika albo jego nazwę na liście, aby zobaczyć szczegóły. Trasa schematyczna. Położenie zawodnika jest wyliczane z przebytych kilometrów, nie z GPS.</p>
+      <p class="przypis" data-i18n="przypis">Kliknij kropkę zawodnika albo jego nazwę na liście, aby zobaczyć szczegóły. Trasa schematyczna. Położenie zawodnika jest wyliczane z przebytych kilometrów, nie z GPS.</p>
     </section>
 
     <section class="karta" aria-labelledby="tytul-lista">
-      <h2 id="tytul-lista">Zawodnicy</h2>
+      <h2 id="tytul-lista" data-i18n="zawodnicy">Zawodnicy</h2>
       <div id="podsumowanie" class="podsumowanie"></div>
       <ol id="lista" class="lista"></ol>
       <div id="pusto" class="pusto" hidden>
         <p id="pusto-tekst"></p>
-        <button type="button" id="przyklad">Zobacz przykład</button>
+        <button type="button" id="przyklad" data-i18n="zobaczPrzyklad">Zobacz przykład</button>
       </div>
     </section>
   </div>
 
   <section class="karta apka" aria-labelledby="tytul-apka">
-    <h2 id="tytul-apka">Aplikacja Polska Adventure Ultra</h2>
-    <p>Treningi, trasy, nawigacja i wyzwanie PAU w telefonie.</p>
-    <p class="apka-pin">Pierwsze uruchomienie: wpisz PIN <strong>1234</strong> – potem możesz go zmienić w aplikacji („Zmień PIN”).</p>
+    <h2 id="tytul-apka" data-i18n="apkaTytul">Aplikacja Polska Adventure Ultra</h2>
+    <p data-i18n="apkaOpis">Treningi, trasy, nawigacja i wyzwanie PAU w telefonie.</p>
+    <p class="apka-pin" data-i18n-html="apkaPin">Pierwsze uruchomienie: wpisz PIN <strong>1234</strong> – potem możesz go zmienić w aplikacji („Zmień PIN”).</p>
     <div class="apka-opcje">
       <div class="apka-opcja">
-        <p class="apka-typ">Telefon z Androidem</p>
-        <a class="apka-btn" href="https://play.google.com/store/apps/details?id=pl.polskaadventureultra.app" target="_blank" rel="noopener">▶ Pobierz z Google Play</a>
-        <a class="apka-btn apka-btn2 apka-druga" href="https://polskaadventureultra.github.io/polska-adventure-ultra-pwa/" target="_blank" rel="noopener">Otwórz w przeglądarce</a>
-        <p class="apka-ios">Bez instalacji – działa od razu w Chrome.</p>
+        <p class="apka-typ" data-i18n="android">Telefon z Androidem</p>
+        <a class="apka-btn" href="https://play.google.com/store/apps/details?id=pl.polskaadventureultra.app" target="_blank" rel="noopener" data-i18n="googlePlay">▶ Pobierz z Google Play</a>
+        <a class="apka-btn apka-btn2 apka-druga" href="https://polskaadventureultra.github.io/polska-adventure-ultra-pwa/" target="_blank" rel="noopener" data-i18n="wPrzegladarce">Otwórz w przeglądarce</a>
+        <p class="apka-ios" data-i18n="bezInstalacji">Bez instalacji – działa od razu w Chrome.</p>
       </div>
       <div class="apka-opcja">
         <p class="apka-typ">iPhone</p>
-        <a class="apka-btn apka-btn2" href="https://polskaadventureultra.github.io/polska-adventure-ultra-pwa/" target="_blank" rel="noopener">Otwórz w przeglądarce</a>
-        <p class="apka-ios">Otwórz w Safari → przycisk Udostępnij → „Do ekranu początk.” – ikonka PAU pojawi się na ekranie.</p>
+        <a class="apka-btn apka-btn2" href="https://polskaadventureultra.github.io/polska-adventure-ultra-pwa/" target="_blank" rel="noopener" data-i18n="wPrzegladarce">Otwórz w przeglądarce</a>
+        <p class="apka-ios" data-i18n="ios">Otwórz w Safari → przycisk Udostępnij → „Do ekranu początk.” – ikonka PAU pojawi się na ekranie.</p>
       </div>
     </div>
   </section>
 
   <section class="karta partnerzy" aria-labelledby="tytul-partnerzy">
-    <h2 id="tytul-partnerzy">Partnerzy wyzwania</h2>
+    <h2 id="tytul-partnerzy" data-i18n="partnerzy">Partnerzy wyzwania</h2>
     <div id="loga" class="loga"></div>
-    <a class="dolacz" href="https://polskaadventureultra.pl/#contact" rel="noopener">Miejsce dla Twojej marki →</a>
+    <a class="dolacz" href="https://polskaadventureultra.pl/#contact" rel="noopener" data-i18n="dolacz">Miejsce dla Twojej marki →</a>
   </section>
 </main>
 
 <footer>
   <a href="https://polskaadventureultra.pl/" rel="noopener">polskaadventureultra.pl</a> ·
-  <a href="https://play.google.com/store/apps/details?id=pl.polskaadventureultra.app" rel="noopener">Aplikacja PAU</a> ·
-  © 2026 TrasaLive. Wszelkie prawa zastrzeżone.
+  <a href="https://play.google.com/store/apps/details?id=pl.polskaadventureultra.app" rel="noopener" data-i18n="aplikacjaPau">Aplikacja PAU</a> ·
+  <span data-i18n="prawa">© 2026 TrasaLive. Wszelkie prawa zastrzeżone.</span>
 </footer>
-<script src="pau2027.js?v=20261210a"></script>
+<script src="../jezyk.js?v=20261211a"></script>
+<script src="pau2027.js?v=20261211a"></script>
 </body>
 </html>

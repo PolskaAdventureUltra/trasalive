@@ -2,7 +2,10 @@
 // PAU Travel – DEMO. Wszystko trzymane tylko w pamięci karty (po odświeżeniu znika). Pełna wersja: zapis w telefonie + konto do udostępniania.
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-let lang = (navigator.language || "pl").slice(0, 2);
+// Język: ?lang= > wybór zapisany na trasalive.pl (wspólny dla strony głównej, PAU 2027 i Travel) > język przeglądarki.
+let lang = (() => {
+  try { return new URLSearchParams(location.search).get("lang") || localStorage.getItem("trasalive-lang") || ""; } catch (e) { return ""; }
+})() || (navigator.language || "pl").slice(0, 2);
 if (!T[lang]) lang = "en";
 const t = (k) => (k in T[lang] ? T[lang][k] : T.en[k] ?? T.pl[k] ?? k);
 
@@ -21,7 +24,10 @@ function applyLang() {
   fillCountries(); renderEntries(); renderStats(); renderStory(); updateTools();
   fbLink();
 }
-$("lang").addEventListener("change", (e) => { lang = e.target.value; applyLang(); });
+$("lang").addEventListener("change", (e) => {
+  lang = e.target.value; applyLang();
+  try { localStorage.setItem("trasalive-lang", lang); } catch (err) { /* tryb prywatny */ }
+});
 
 // ---------- zakładki ----------
 const maps = {};

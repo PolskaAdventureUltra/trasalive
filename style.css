@@ -40,3 +40,12 @@ footer{position:relative;z-index:1;text-align:center;padding:18px;color:#6f8a77;
 .apka-btn2{background:transparent!important;border:2px solid #ef3b2d;color:#ff8c66!important}
 .apka-opcja .apka-ios{margin:.6rem 0 0!important}
 .apka-druga{margin-top:14px}
+
+/* przełącznik języka PL / EN / DE (strona główna i PAU 2027) */
+.gorny-pasek{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:2.2rem}
+.gorny-pasek .logo{margin-bottom:0}
+.jezyki{display:inline-flex;border:1px solid #23402f;border-radius:999px;overflow:hidden;background:rgba(20,36,27,.85);text-shadow:none}
+.jezyki button{font:inherit;font-size:.82rem;font-weight:700;letter-spacing:.06em;color:#b9c9bd;background:transparent;border:0;padding:.4rem .75rem;cursor:pointer;min-height:36px}
+.jezyki button+button{border-left:1px solid #23402f}
+.jezyki button[aria-pressed="true"]{background:#ff6a3d;color:#0f1a14}
+.jezyki button:focus-visible{outline:2px solid #ffd23d;outline-offset:-2px}

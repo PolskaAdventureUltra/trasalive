@@ -292,7 +292,7 @@ $("licBtn").addEventListener("click", async () => {
 // ---------- start ----------
 const mail = (s, b) => `mailto:${MAIL}?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b)}`;
 $("price").textContent = CENA;
-$("buyMail").href = mail("PAU Rolnik – pełna wersja", "Dzień dobry,\n\nchcę kupić pełną wersję PAU Rolnik na rok. Proszę o potwierdzenie i dane do przelewu.\n\nImię i nazwisko:\nFaktura (tak/nie, jeśli tak: dane):\n");
+$("buyMail").href = mail("PAU Rolnik – pełna wersja", "Dzień dobry,\n\nchcę kupić pełną wersję PAU Rolnik na rok. Proszę o potwierdzenie i dane do przelewu.\n\nImię i nazwisko:\nFaktura (tak/nie, jeśli tak: dane):\nChcę dostać kod od razu po wpłacie i wiem, że po jego otrzymaniu nie mogę odstąpić od umowy bez podania przyczyny (wpisz tak/nie):\n");
 $("joinMail").href = mail("PAU Rolnik – zgłaszam gospodarstwo", "Dzień dobry,\n\nnazwa gospodarstwa:\nmiejscowość:\nco produkuję:\nstrona lub telefon do publikacji:\n");
 $("fbMail").href = mail("PAU Rolnik – opinia", "");
 $("dl-crops").innerHTML = Object.keys(UPRAWY).map((c) => `<option value="${esc(c)}"></option>`).join("");

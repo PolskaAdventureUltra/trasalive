@@ -356,7 +356,7 @@ $("licBtn").addEventListener("click", async () => {
 // ---------- start ----------
 const mail = (s, b) => `mailto:${MAIL}?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b)}`;
 $("price").textContent = CENA;
-$("buyMail").href = mail("PAU Agro – pełna wersja", "Dzień dobry,\n\nproszę o zasady i dane do płatności za pełną wersję PAU Agro.\n");
+$("buyMail").href = mail("PAU Agro – pełna wersja", "Dzień dobry,\n\nchcę kupić pełną wersję PAU Agro na rok. Proszę o potwierdzenie i dane do przelewu.\n\nImię i nazwisko:\nFaktura (tak/nie, jeśli tak: dane):\nChcę dostać kod od razu po wpłacie i wiem, że po jego otrzymaniu nie mogę odstąpić od umowy bez podania przyczyny (wpisz tak/nie):\n");
 $("joinMail").href = mail("PAU Agro – zgłaszam miejsce", "Dzień dobry,\n\nnazwa miejsca:\nmiejscowość:\npokoje i miejsca:\nczy przyjmuję na jedną noc:\nstrona lub telefon do publikacji:\n");
 $("fbMail").href = mail("PAU Agro – opinia", "");
 try { load(); } catch { broken = true; alert("Nie udało się odczytać zapisanych danych. Nie kasuję ich. Napisz na " + MAIL + "."); }

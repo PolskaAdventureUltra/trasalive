@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
+<title>PAU Rolnik – notes gospodarstwa: opryski, pola, pieniądze, terminy | TrasaLive</title>
+<meta name="description" content="Aplikacja dla rolników na telefon: ewidencja oprysków z plikiem CSV, karencja, pola, koszty i sprzedaż, terminy KRUS i podatku, wspólna oferta z sąsiadami. Działa bez internetu, bez reklam i bez konta.">
+<meta property="og:title" content="PAU Rolnik – notes gospodarstwa w telefonie">
+<meta property="og:description" content="Opryski, karencja, pola, pieniądze, terminy i wspólna oferta z sąsiadami. Dane zostają w Twoim telefonie.">
+<meta name="theme-color" content="#1c5a33">
+<link rel="canonical" href="https://trasalive.pl/rolnik/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PAU Rolnik">
+<link rel="stylesheet" href="style.css?v=20261215a">
+</head>
+<body>
+<header class="top"><a class="brand" href="../"><img src="icons/icon-192.png" alt="" width="34" height="34"><b>PAU Rolnik</b></a><span class="plan" id="plan"></span></header>
+
+<main>
+  <section class="tab" id="tab-dzis">
+    <div class="hero"><h1>Twoje gospodarstwo w jednym miejscu</h1><p id="heroSub"></p></div>
+    <div class="quick">
+      <button data-add="oprysk"><span>💧</span>Oprysk</button>
+      <button data-add="praca"><span>🚜</span>Praca w polu</button>
+      <button data-add="koszt"><span>🧾</span>Wydatek</button>
+      <button data-add="sprzedaz"><span>💰</span>Sprzedaż</button>
+    </div>
+    <div id="alerts"></div>
+    <div class="card"><div class="head"><h2>Najbliższe terminy</h2><button class="link" data-add="termin">+ własny</button></div><ul class="list" id="terms"></ul>
+      <p class="hint">Terminy oznaczone „sprawdź” zależą od ogłoszeń na 2027 rok. Gdy termin wypada w dzień wolny, zwykle liczy się następny dzień roboczy.</p></div>
+  </section>
+
+  <section class="tab" id="tab-pola" hidden>
+    <div class="card"><div class="head"><h2>Moje pola</h2><button class="link" data-add="pole">+ dodaj pole</button></div><ul class="list" id="fields"></ul></div>
+    <div class="card"><h2>Dziennik prac i oprysków</h2>
+      <div class="row2"><button class="btn" data-add="oprysk">+ Oprysk</button><button class="btn" data-add="praca">+ Praca / notatka</button></div>
+      <label for="opFilter">Pokaż</label><select id="opFilter"></select>
+      <ul class="list" id="ops"></ul></div>
+    <div class="card law"><h3>Ewidencja oprysków od 1.01.2027</h3>
+      <p>Zapisy o środkach ochrony roślin mają być elektroniczne i czytelne dla programu. Zdjęcie zeszytu, skan ani PDF nie wystarczą. Na lata 2027–2029 przewidziano okres przejściowy: zapis na papierze trzeba przenieść do pliku do 31 stycznia następnego roku.</p>
+      <button class="btn primary" id="csvOps">Pobierz ewidencję oprysków (CSV)</button><p class="msg" id="csvMsg" role="status"></p>
+      <p class="hint">CSV to zwykła tabela do otwarcia w Excelu. Ministerstwo zapowiedziało też bezpłatną usługę w Portalu Rolnika. Ta aplikacja nie wysyła danych do urzędów. Stan na 15.12.2026; przepisy przejściowe czekały wtedy na ogłoszenie, więc sprawdź komunikat <a href="https://www.gov.pl/web/piorin" target="_blank" rel="noopener">PIORiN</a>.</p></div>
+  </section>
+
+  <section class="tab" id="tab-kasa" hidden>
+    <div class="card"><div class="head"><h2>Pieniądze</h2><select id="year" class="year" aria-label="Rok"></select></div>
+      <div class="sums" id="sums"></div>
+      <div class="row2"><button class="btn" data-add="koszt">+ Wydatek</button><button class="btn" data-add="sprzedaz">+ Sprzedaż</button></div>
+      <ul class="list" id="money"></ul>
+      <button class="btn" id="csvMoney">Pobierz zestawienie (CSV)</button></div>
+    <div class="card"><h2>Za ile sprzedać, żeby nie stracić?</h2>
+      <div class="grid2"><div><label for="cCost">Koszt całkowity (zł)</label><input id="cCost" inputmode="decimal" placeholder="np. 24000"></div>
+      <div><label for="cKg">Zbiór (kg)</label><input id="cKg" inputmode="decimal" placeholder="np. 30000"></div>
+      <div><label for="cLoss">Straty i odpad (%)</label><input id="cLoss" inputmode="decimal" placeholder="np. 10"></div>
+      <div><label for="cProfit">Zysk, jaki chcesz (%)</label><input id="cProfit" inputmode="decimal" placeholder="np. 20"></div></div>
+      <p class="result" id="cOut" role="status">Wpisz koszt i zbiór.</p></div>
+  </section>
+
+  <section class="tab" id="tab-razem" hidden>
+    <div class="hero"><h1>Razem silniejsi</h1><p>Polska żywność, polska siła gospodarcza. Jeden rolnik prosi o cenę, dziesięciu może ją negocjować.</p></div>
+    <div class="card"><h2>Wspólna oferta z sąsiadami</h2><p>Wpisz, ile kto ma. Aplikacja zsumuje ilość i przygotuje jedną wiadomość do kupującego.</p>
+      <label for="gProd">Produkt</label><input id="gProd" placeholder="np. kapusta biała, 1,5–2,5 kg">
+      <div class="grid2"><div><label for="gArea">Okolica</label><input id="gArea" placeholder="np. powiat lubelski"></div><div><label for="gWhen">Termin</label><input id="gWhen" placeholder="np. od 15 lipca"></div></div>
+      <label for="gTel">Telefon do kontaktu</label><input id="gTel" type="tel">
+      <div id="gRows"></div>
+      <button class="btn" id="gAdd">+ Kolejne gospodarstwo</button>
+      <p class="result" id="gSum"></p>
+      <button class="btn primary" id="gShare">Udostępnij ofertę</button><p class="msg" id="gMsg" role="status"></p>
+      <p class="hint">Ofertę wysyłasz sam: SMS-em, mailem lub komunikatorem. Nazwy gospodarstw nie trafiają do wiadomości. Nie pośredniczymy w sprzedaży i nie bierzemy prowizji.</p></div>
+    <div class="card"><h2>Pokaż też swoje gospodarstwo</h2><p>Polska Adventure Ultra to 4000 km dookoła Polski. Chcemy po drodze pokazywać jej piękno, rolników i polskie produkty. Na trasalive.pl planujemy mapę miejsc z dobrą polską żywnością.</p>
+      <a class="btn primary" id="joinMail">Zgłoś swoje gospodarstwo</a><p class="hint">Otworzy się mail na kontakt@trasalive.pl. Nic nie opublikujemy bez Twojej zgody.</p></div>
+    <div class="card"><h2>Jak zacząć we trzech</h2><ol class="steps"><li>Wybierzcie <b>jeden produkt</b> i jeden standard: odmiana, kaliber, opakowanie.</li><li>Policzcie razem ilość i najniższą cenę, poniżej której nie schodzicie.</li><li>Wybierzcie jedną osobę do rozmów i spiszcie zasady.</li><li>Wyślijcie tę samą ofertę do kilku kupujących.</li><li>Gdy to działa, zapytajcie ARiMR lub ośrodek doradztwa o grupę producentów.</li></ol></div>
+    <div class="card"><h2>Smaki Polski</h2><p>Wybrane produkty z unijną ochroną nazwy. Warto je znać i kupować w drodze.</p><ul class="tags" id="tastes"></ul></div>
+  </section>
+
+  <section class="tab" id="tab-wiecej" hidden>
+    <div class="card buy" id="pelna"><h2>Pełna wersja: <span id="price"></span></h2>
+      <p id="licInfo"></p>
+      <div id="licBuy"><ul class="steps"><li>pola i wpisy bez limitu</li><li>jedna opłata na rok, bez automatycznego odnawiania</li><li>wspierasz rozwój PAU i promocję polskich rolników</li></ul>
+      <a class="btn primary" id="buyMail">Napisz po pełną wersję</a>
+      <label for="lic">Masz kod? Wklej go tutaj</label><textarea id="lic" rows="2" autocomplete="off" spellcheck="false"></textarea><button class="btn" id="licBtn">Włącz pełną wersję</button></div>
+      <p class="msg" id="licMsg" role="status"></p></div>
+    <div class="card"><h2>Twoje dane</h2><p>Wszystko jest zapisane <b>tylko w tym telefonie</b>. Nie mamy do tego dostępu i nie odzyskamy danych, jeśli zgubisz telefon lub wyczyścisz przeglądarkę. Rób kopię.</p>
+      <button class="btn primary" id="backup">Zapisz kopię</button>
+      <label class="btn file">Wczytaj kopię<input type="file" id="restore" accept=".json,application/json"></label>
+      <button class="btn danger" id="wipe">Usuń wszystkie dane</button><p class="msg" id="dataMsg" role="status"></p></div>
+    <div class="card" id="installCard"><h2>Ikonka na telefonie</h2><p><b>Android:</b> menu ⋮ w Chrome → „Dodaj do ekranu głównego”.</p><p><b>iPhone:</b> Safari → Udostępnij → „Do ekranu początkowego”. Zrób to <b>przed</b> wpisaniem danych, bo Safari potrafi je usunąć po kilku dniach przerwy.</p><button class="btn" id="installBtn" hidden>Zainstaluj</button></div>
+    <div class="card"><h2>Wypadek w gospodarstwie</h2><a class="sos" href="tel:112">Zadzwoń 112</a>
+      <ul class="steps"><li>Najpierw wyłącz maszynę i zadbaj o własne bezpieczeństwo.</li><li>Do silosu, szamba i studni nie wchodź za poszkodowanym. Gaz zabija też ratujących.</li><li>Przy zatruciu środkiem ochrony roślin miej pod ręką etykietę.</li></ul></div>
+    <div class="card"><h2>Przydatne strony</h2><div class="links">
+      <a href="https://zyskwfirmie.pl/rolnicy.html" target="_blank" rel="noopener">Strefa rolnika: sprzedaż, oszustwa, checklista</a>
+      <a href="https://www.gov.pl/web/arimr" target="_blank" rel="noopener">ARiMR: dopłaty i nabory</a>
+      <a href="https://www.gov.pl/web/krus" target="_blank" rel="noopener">KRUS: składki i świadczenia</a>
+      <a href="https://www.gov.pl/web/rolnictwo" target="_blank" rel="noopener">Ministerstwo Rolnictwa</a>
+      <a href="https://gd.eppo.int/" target="_blank" rel="noopener">Baza kodów EPPO</a></div></div>
+    <div class="card"><h2>Czego Ci brakuje?</h2><p>Napisz, co ułatwiłoby Ci pracę. Czytamy każdą wiadomość.</p><a class="btn" id="fbMail">Napisz opinię</a></div>
+  </section>
+  <p class="foot">© 2026 TrasaLive. Wszelkie prawa zastrzeżone.<br>Informacje są ogólne i nie zastępują porady. O środku ochrony roślin decyduje jego etykieta.</p>
+</main>
+
+<nav class="tabs" id="tabs"><button class="on" data-tab="dzis"><span>☀️</span>Dziś</button><button data-tab="pola"><span>🌱</span>Pola</button><button data-tab="kasa"><span>💰</span>Pieniądze</button><button data-tab="razem"><span>🤝</span>Razem</button><button data-tab="wiecej"><span>⚙️</span>Więcej</button></nav>
+
+<dialog id="dlg"><form id="form" novalidate><h2 id="dlgT"></h2><div id="dlgF"></div><p class="msg err" id="dlgMsg" role="alert"></p><button class="btn primary" type="submit">Zapisz</button><button class="btn" type="button" id="dlgX">Anuluj</button><button class="btn danger" type="button" id="dlgDel" hidden>Usuń</button></form></dialog>
+<datalist id="dl-crops"></datalist>
+<script src="data.js?v=20261215a"></script>
+<script src="app.js?v=20261215a"></script>
+</body>
+</html>

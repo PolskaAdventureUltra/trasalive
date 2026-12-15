@@ -49,3 +49,14 @@ footer{position:relative;z-index:1;text-align:center;padding:18px;color:#6f8a77;
 .jezyki button+button{border-left:1px solid #23402f}
 .jezyki button[aria-pressed="true"]{background:#ff6a3d;color:#0f1a14}
 .jezyki button:focus-visible{outline:2px solid #ffd23d;outline-offset:-2px}
+
+/* strona główna: wyzwanie PAU na pierwszym miejscu, pod nim wsparcie po drodze */
+.glowna{padding:1.7rem 1.6rem;border-left:4px solid #ff6a3d;margin-bottom:2.6rem}
+.glowna h2{font-size:clamp(1.4rem,5vw,2rem);line-height:1.15;margin-bottom:.6rem}
+.glowna p:not(.etykieta){font-size:1.08rem}
+.wsparcie>h2{font-size:clamp(1.25rem,4.5vw,1.6rem);line-height:1.2;margin-bottom:.7rem}
+.wsparcie .opis{font-size:1.05rem}
+.wsparcie .karty{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.wsparcie .karta{display:flex;flex-direction:column}
+.wsparcie .karta h3{font-size:1.2rem;margin-bottom:.4rem}
+.wsparcie .dalej{margin-top:auto;padding-top:.9rem}

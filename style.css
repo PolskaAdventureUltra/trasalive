@@ -56,7 +56,8 @@ footer{position:relative;z-index:1;text-align:center;padding:18px;color:#6f8a77;
 .glowna p:not(.etykieta){font-size:1.08rem}
 .wsparcie>h2{font-size:clamp(1.25rem,4.5vw,1.6rem);line-height:1.2;margin-bottom:.7rem}
 .wsparcie .opis{font-size:1.05rem}
-.wsparcie .karty{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.wsparcie .karty{grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr))}
+.wsparcie .karta{padding:1.1rem 1.15rem}
 .wsparcie .karta{display:flex;flex-direction:column}
 .wsparcie .karta h3{font-size:1.2rem;margin-bottom:.4rem}
 .wsparcie .dalej{margin-top:auto;padding-top:.9rem}

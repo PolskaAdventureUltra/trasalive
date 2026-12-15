@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
+<title>PAU Agro – rezerwacje, regulamin i goście w agroturystyce | TrasaLive</title>
+<meta name="description" content="Aplikacja dla agroturystyki na telefon: kalendarz pokoi, zadatki, wiadomości do gości, regulamin pod nową ustawę, koszty i cena noclegu. Działa bez internetu, bez reklam, konta i prowizji.">
+<meta property="og:title" content="PAU Agro – agroturystyka w telefonie">
+<meta property="og:description" content="Kalendarz pokoi, zadatki, wiadomości do gości i regulamin pod nową ustawę. Bez prowizji, dane zostają w Twoim telefonie.">
+<meta name="theme-color" content="#1f4e5f">
+<link rel="canonical" href="https://trasalive.pl/agro/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PAU Agro">
+<link rel="stylesheet" href="style.css?v=20261215a">
+</head>
+<body>
+<header class="top"><a class="brand" href="../"><img src="icons/icon-192.png" alt="" width="34" height="34"><b>PAU Agro</b></a><span class="plan" id="plan"></span></header>
+
+<main>
+  <section class="tab" id="tab-dzis">
+    <div class="hero"><h1 id="heroT">Goście, pokoje i spokój w jednym miejscu</h1><p id="heroSub"></p></div>
+    <div class="quick">
+      <button data-add="pobyt"><span>🛏️</span>Rezerwacja</button>
+      <button data-go="goscie"><span>💬</span>Wiadomość</button>
+      <button data-add="koszt"><span>🧾</span>Wydatek</button>
+      <button data-go="regulamin"><span>📋</span>Regulamin</button>
+    </div>
+    <div id="alerts"></div>
+    <div class="card"><h2>Ruch w domu</h2><ul class="list" id="moves"></ul></div>
+    <div class="card"><div class="head"><h2>Terminy</h2><button class="link" data-add="termin">+ własny</button></div><ul class="list" id="terms"></ul></div>
+  </section>
+
+  <section class="tab" id="tab-pokoje" hidden>
+    <div class="card"><div class="head"><button class="nav-m" id="mPrev" aria-label="Poprzedni miesiąc">‹</button><h2 id="mName"></h2><button class="nav-m" id="mNext" aria-label="Następny miesiąc">›</button></div>
+      <div class="cal" id="cal" tabindex="0" aria-label="Kalendarz pokoi"></div>
+      <p class="hint" id="mStat"></p>
+      <button class="btn primary" data-add="pobyt">+ Rezerwacja</button></div>
+    <div class="card"><div class="head"><h2>Moje pokoje</h2><button class="link" data-add="pokoj">+ dodaj pokój</button></div><ul class="list" id="rooms"></ul></div>
+    <div class="card"><h2>Rezerwacje</h2><label for="sFilter">Pokaż</label><select id="sFilter"><option value="next">obecne i przyszłe</option><option value="">wszystkie</option></select><ul class="list" id="stays"></ul><button class="btn" id="csvStays">Pobierz rezerwacje (CSV)</button></div>
+  </section>
+
+  <section class="tab" id="tab-kasa" hidden>
+    <div class="card"><div class="head"><h2>Pieniądze</h2><select id="year" class="year" aria-label="Rok"></select></div>
+      <div class="sums" id="sums"></div>
+      <p class="hint">Pobyty liczą się w roku przyjazdu, także te jeszcze niezapłacone.</p>
+      <div class="row2"><button class="btn" data-add="koszt">+ Wydatek</button><button class="btn" data-add="wplyw">+ Inny wpływ</button></div>
+      <ul class="list" id="money"></ul><button class="btn" id="csvMoney">Pobierz zestawienie (CSV)</button></div>
+    <div class="card"><h2>Ile naprawdę kosztuje Cię noc?</h2>
+      <div class="grid2"><div><label for="cFix">Koszty stałe w roku (zł)</label><input id="cFix" inputmode="decimal" placeholder="np. 18000"></div>
+      <div><label for="cRooms">Liczba pokoi</label><input id="cRooms" inputmode="numeric" placeholder="np. 4"></div>
+      <div><label for="cNights">Zajęte noce w roku na pokój</label><input id="cNights" inputmode="numeric" placeholder="np. 90"></div>
+      <div><label for="cVar">Koszt jednej nocy: pranie, media, śniadanie (zł)</label><input id="cVar" inputmode="decimal" placeholder="np. 45"></div></div>
+      <p class="result" id="cOut" role="status">Wpisz koszty, pokoje i noce.</p></div>
+    <div class="card"><h2>Opłata miejscowa</h2><p>Jeśli gmina ją pobiera, wpisz stawkę. Policzymy osoby i doby w miesiącu wybranym w kalendarzu pokoi.</p>
+      <label for="taxRate">Stawka za osobę i dobę (zł)</label><input id="taxRate" inputmode="decimal"><p class="result" id="taxOut"></p>
+      <p class="hint">Liczymy pobyty dłuższe niż jedna noc. Zwolnienia i dokładne zasady sprawdź w swojej gminie.</p></div>
+  </section>
+
+  <section class="tab" id="tab-goscie" hidden>
+    <div class="card"><h2>Wiadomość do gościa</h2><label for="mStay">Rezerwacja</label><select id="mStay"></select>
+      <label for="mKind">Rodzaj</label><select id="mKind"><option value="ok">Potwierdzenie rezerwacji</option><option value="zadatek">Prośba o zadatek</option><option value="przed">Dzień przed przyjazdem</option><option value="po">Podziękowanie po pobycie</option></select>
+      <label for="mText">Treść (możesz poprawić)</label><textarea id="mText" rows="9"></textarea>
+      <div class="row2"><button class="btn primary" id="mShare">Udostępnij</button><a class="btn" id="mSms">SMS</a></div><p class="msg" id="mMsg" role="status"></p></div>
+    <div class="card"><div class="head"><h2>Przed przyjazdem</h2><button class="link" id="chkClear">od nowa</button></div><ul class="checks" id="checks"></ul></div>
+    <div class="card" id="regulamin"><h2>Regulamin obiektu</h2>
+      <p>Nowa ustawa wymaga regulaminu wywieszonego w widocznym miejscu. Wypełnij pola, a aplikacja ułoży tekst z wymaganymi punktami.</p>
+      <div id="houseF"></div>
+      <button class="btn" id="houseSave">Zapisz dane obiektu</button>
+      <label for="regText">Gotowy regulamin</label><textarea id="regText" rows="14" readonly></textarea>
+      <div class="row2"><button class="btn primary" id="regPrint">Drukuj</button><button class="btn" id="regShare">Udostępnij</button></div><p class="msg" id="regMsg" role="status"></p>
+      <p class="hint">To projekt do sprawdzenia i dopasowania, nie porada prawna. Numer ID nada gmina przez nowy centralny wykaz. Zanim go dostaniesz, zostaw pole puste.</p></div>
+  </section>
+
+  <section class="tab" id="tab-razem" hidden>
+    <div class="hero"><h1>Wieś, która zaprasza</h1><p>Odpocząć, przenocować i pobyć razem. Gość przyjeżdża do Ciebie, a zyskuje cała okolica.</p></div>
+    <div class="card"><h2>Pakiet z sąsiadami</h2><p>Połącz nocleg z tym, co obok: śniadaniem od rolnika, miodem, kajakami, przejażdżką. Zaznacz i wyślij gościom.</p>
+      <ul class="checks" id="packs"></ul>
+      <label for="pOwn">Coś jeszcze?</label><input id="pOwn" placeholder="np. warsztaty chleba w KGW"><label for="pPrice">Cena pakietu</label><input id="pPrice" placeholder="np. 390 zł za 2 osoby, 2 noce">
+      <button class="btn primary" id="pShare">Udostępnij ofertę</button><p class="msg" id="pMsg" role="status"></p>
+      <p class="hint">Aplikacja tylko układa tekst. Ustalenia z sąsiadami zostają w Waszych SMS-ach, komunikatorze lub mailu. Nie zapisujemy ich na serwerze.</p>
+      <p class="hint">Uzgodnij z sąsiadami ceny i kto odpowiada za swoją część. Łączenie noclegu z innymi usługami w jednej cenie może podlegać przepisom o imprezach turystycznych, więc przy większych pakietach zapytaj ośrodek doradztwa rolniczego.</p></div>
+    <div class="card"><h2>Miejsce przyjazne ludziom w drodze</h2><p>Rowerzyści, biegacze i piechurzy często szukają jednej nocy. To goście także poza sezonem. Czego potrzebują?</p>
+      <ul class="steps"><li>zamykanego miejsca na rower i kranu do jego umycia</li><li>pralki lub suszarni na jedną noc</li><li>śniadania o świcie albo paczki na drogę</li><li>gniazdek do ładowania przy łóżku</li><li>jasnej informacji: „przyjmujemy na jedną noc”</li></ul></div>
+    <div class="card"><h2>Pokaż swoje miejsce na trasie PAU</h2><p>Polska Adventure Ultra to 4000 km dookoła Polski. Planujemy na trasalive.pl mapę miejsc, w których można dobrze zjeść i spokojnie przenocować.</p>
+      <a class="btn primary" id="joinMail">Zgłoś swoje miejsce</a><p class="hint">Otworzy się mail na kontakt@trasalive.pl. Nic nie opublikujemy bez Twojej zgody.</p></div>
+    <div class="card"><h2>Masz też gospodarstwo?</h2><p>PAU Rolnik pomaga prowadzić opryski, pola, koszty i wspólną ofertę z sąsiadami.</p><a class="btn" href="../rolnik/">Otwórz PAU Rolnik</a></div>
+  </section>
+
+  <section class="tab" id="tab-wiecej" hidden>
+    <div class="card law"><h2>Nowa ustawa o noclegach</h2>
+      <p>Prezydent podpisał ją 11 grudnia 2026. Zacznie działać 14 dni po ogłoszeniu w Dzienniku Ustaw.</p>
+      <ul class="steps"><li><b>Już przyjmujesz gości:</b> w 4 miesiące od wejścia ustawy w życie dostarcz gminie projekt regulaminu i dopilnuj aktualizacji wpisu. Bez niej wpis straci ważność.</li><li><b>Dopiero zaczynasz:</b> zgłoś obiekt w gminie przed pierwszym gościem. Wpis kosztuje 40 zł.</li><li><b>Numer ID</b> z centralnego wykazu podajesz w regulaminie i w każdej ofercie.</li><li><b>Przeciwpożarowo:</b> obiekty działające wcześniej mają czas na oświadczenie i opinię specjalisty do 1 stycznia 2030.</li><li><b>Kara</b> za brak wpisu lub numeru w ofercie: do 50 000 zł.</li></ul>
+      <a class="btn" href="https://zyskwfirmie.pl/agroturystyka.html" target="_blank" rel="noopener">Więcej w Strefie Agro</a>
+      <p class="hint">Stan na 15.12.2026, na podstawie tekstu ustawy z 19 listopada 2026 (druk sejmowy 2865). Datę startu potwierdź w gminie.</p></div>
+    <div class="card buy" id="pelna"><h2>Pełna wersja: <span id="price"></span></h2>
+      <p id="licInfo"></p>
+      <div id="licBuy"><ul class="steps"><li>pokoje, rezerwacje i wpisy bez limitu</li><li>bez prowizji od rezerwacji</li><li>jedna opłata na rok, bez automatycznego odnawiania</li></ul>
+      <a class="btn primary" id="buyMail">Napisz po pełną wersję</a>
+      <label for="lic">Masz kod? Wklej go tutaj</label><textarea id="lic" rows="2" autocomplete="off" spellcheck="false"></textarea><button class="btn" id="licBtn">Włącz pełną wersję</button></div>
+      <p class="msg" id="licMsg" role="status"></p></div>
+    <div class="card"><h2>Twoje dane i dane gości</h2><p>Wszystko jest zapisane <b>tylko w tym telefonie</b>. Nie mamy do tego dostępu i nie odzyskamy danych, jeśli zgubisz telefon lub wyczyścisz przeglądarkę. Rób kopię.</p>
+      <p>Za dane gości odpowiadasz Ty. Wystarczy imię, telefon i termin. Nie kopiuj dowodów osobistych.</p>
+      <button class="btn primary" id="backup">Zapisz kopię</button>
+      <label class="btn file">Wczytaj kopię<input type="file" id="restore" accept=".json,application/json"></label>
+      <button class="btn" id="anon">Usuń dane gości sprzed ponad roku</button>
+      <button class="btn danger" id="wipe">Usuń wszystkie dane</button><p class="msg" id="dataMsg" role="status"></p></div>
+    <div class="card" id="installCard"><h2>Ikonka na telefonie</h2><p><b>Android:</b> menu ⋮ w Chrome → „Dodaj do ekranu głównego”.</p><p><b>iPhone:</b> Safari → Udostępnij → „Do ekranu początkowego”. Zrób to <b>przed</b> wpisaniem danych, bo Safari potrafi je usunąć po kilku dniach przerwy.</p><button class="btn" id="installBtn" hidden>Zainstaluj</button></div>
+    <div class="card"><h2>Gdy coś się stanie</h2><a class="sos" href="tel:112">Zadzwoń 112</a><p>Miej pod ręką dokładny adres i opis dojazdu. Wywieś go też w pokojach, bo gość może nie wiedzieć, gdzie dokładnie jest.</p></div>
+    <div class="card"><h2>Czego Ci brakuje?</h2><p>Napisz, co ułatwiłoby Ci przyjmowanie gości. Czytamy każdą wiadomość.</p><a class="btn" id="fbMail">Napisz opinię</a></div>
+  </section>
+  <p class="foot">© 2026 TrasaLive. Wszelkie prawa zastrzeżone.<br>Informacje są ogólne i nie zastępują porady prawnej ani podatkowej.</p>
+</main>
+
+<nav class="tabs" id="tabs"><button class="on" data-tab="dzis"><span>☀️</span>Dziś</button><button data-tab="pokoje"><span>🛏️</span>Pokoje</button><button data-tab="kasa"><span>💰</span>Pieniądze</button><button data-tab="goscie"><span>💬</span>Goście</button><button data-tab="razem"><span>🤝</span>Razem</button><button data-tab="wiecej"><span>⚙️</span>Więcej</button></nav>
+
+<dialog id="dlg"><form id="form" novalidate><h2 id="dlgT"></h2><div id="dlgF"></div><p class="msg err" id="dlgMsg" role="alert"></p><button class="btn primary" type="submit">Zapisz</button><button class="btn" type="button" id="dlgX">Anuluj</button><button class="btn danger" type="button" id="dlgDel" hidden>Usuń</button></form></dialog>
+<pre id="print"></pre>
+<script src="data.js?v=20261215a"></script>
+<script src="app.js?v=20261215a"></script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 TLJezyk({
   pl: {
     _title: "TrasaLive – sport, wyprawy i podróże na żywo",
-    _desc: "Polska Adventure Ultra na żywo: 4000 km dookoła Polski. Po drodze wspieramy podróżnych, rolników i agroturystykę. Bez reklam.",
+    _desc: "Polska Adventure Ultra na żywo: 4000 km dookoła Polski. Po drodze wspieramy podróżnych, rolników i agroturystykę.",
     h1: "Sport · Wyprawy · Podróże<br>— na żywo.",
     opis: "Mapa trasy, śledzenie z telefonu, relacje z drogi i bezpieczeństwo dla tych, którzy są w drodze — i dla ich bliskich.",
     k1etykieta: "Wyzwanie na żywo",
@@ -15,7 +15,7 @@ TLJezyk({
     k2tekst: "Dziennik podróży z mapą i zdjęciami, wysyłka położenia bliskim, SOS i numery alarmowe ponad 85 krajów. Bez reklam.",
     k2dalej: "Otwórz PAU Travel →",
     k3etykieta: "Dla rolników",
-    k3tekst: "Notes gospodarstwa w telefonie: opryski, pola, pieniądze, terminy i wspólna oferta z sąsiadami. Bez reklam.",
+    k3tekst: "Notes gospodarstwa w telefonie: opryski, pola, pieniądze, terminy i wspólna oferta z sąsiadami.",
     k3dalej: "Otwórz PAU Rolnik →",
     k4etykieta: "Dla agroturystyki",
     k4tekst: "Pokoje, rezerwacje, wiadomości do gości i regulamin pod nową ustawę. Bez prowizji i reklam.",
@@ -26,7 +26,7 @@ TLJezyk({
   },
   en: {
     _title: "TrasaLive – sport, expeditions and travel, live",
-    _desc: "Follow Polska Adventure Ultra live: 4,000 km around Poland. Along the way we support travellers, farmers and farm stays. No ads.",
+    _desc: "Follow Polska Adventure Ultra live: 4,000 km around Poland. Along the way we support travellers, farmers and farm stays.",
     h1: "Sport · Expeditions · Travel<br>— live.",
     opis: "Route maps, phone tracking, stories from the road and safety for people on the move — and for those waiting at home.",
     k1etykieta: "Live challenge",
@@ -38,7 +38,7 @@ TLJezyk({
     k2tekst: "A travel journal with map and photos, location sharing with loved ones, SOS and emergency numbers for 85+ countries. No ads.",
     k2dalej: "Open PAU Travel →",
     k3etykieta: "For farmers",
-    k3tekst: "A farm notebook on your phone: spraying records, fields, money, deadlines and joint offers with neighbours. No ads. In Polish.",
+    k3tekst: "A farm notebook on your phone: spraying records, fields, money, deadlines and joint offers with neighbours. In Polish.",
     k3dalej: "Open PAU Rolnik →",
     k4etykieta: "For farm stays",
     k4tekst: "Rooms, bookings, guest messages and house rules for hosts. No commission, no ads. In Polish.",
@@ -49,7 +49,7 @@ TLJezyk({
   },
   de: {
     _title: "TrasaLive – Sport, Expeditionen und Reisen live",
-    _desc: "Polska Adventure Ultra live: 4.000 km rund um Polen. Unterwegs unterstützen wir Reisende, Landwirte und Ferienhöfe. Ohne Werbung.",
+    _desc: "Polska Adventure Ultra live: 4.000 km rund um Polen. Unterwegs unterstützen wir Reisende, Landwirte und Ferienhöfe.",
     h1: "Sport · Expeditionen · Reisen<br>— live.",
     opis: "Streckenkarte, Tracking per Smartphone, Berichte von unterwegs und Sicherheit für alle, die unterwegs sind — und für ihre Liebsten zu Hause.",
     k1etykieta: "Live-Challenge",
@@ -61,7 +61,7 @@ TLJezyk({
     k2tekst: "Reisetagebuch mit Karte und Fotos, Standort an Angehörige senden, SOS und Notrufnummern für über 85 Länder. Ohne Werbung.",
     k2dalej: "PAU Travel öffnen →",
     k3etykieta: "Für Landwirte",
-    k3tekst: "Das Hofnotizbuch im Smartphone: Pflanzenschutz, Felder, Finanzen, Termine und gemeinsame Angebote mit Nachbarn. Ohne Werbung. Auf Polnisch.",
+    k3tekst: "Das Hofnotizbuch im Smartphone: Pflanzenschutz, Felder, Finanzen, Termine und gemeinsame Angebote mit Nachbarn. Auf Polnisch.",
     k3dalej: "PAU Rolnik öffnen →",
     k4etykieta: "Für Ferienhöfe",
     k4tekst: "Zimmer, Buchungen, Nachrichten an Gäste und Hausordnung für Gastgeber. Ohne Provision und Werbung. Auf Polnisch.",

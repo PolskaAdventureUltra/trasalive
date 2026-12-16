@@ -46,6 +46,11 @@ const T = {
     przypis: "Kliknij kropkę zawodnika albo jego nazwę na liście, aby zobaczyć szczegóły. Trasa schematyczna. Położenie zawodnika jest wyliczane z przebytych kilometrów, nie z GPS.",
     zawodnicy: "Zawodnicy",
     zobaczPrzyklad: "Zobacz przykład",
+    filmTytul: "Poznaj wyzwanie w 80 sekund",
+    filmOpis: "Krótki film o trasie, etapach i tym, jak dołączyć.",
+    filmBtn: "▶ Obejrzyj na YouTube",
+    kanalBtn: "Nasz kanał",
+    filmId: "saA_821Nrpw",
     apkaTytul: "Aplikacja Polska Adventure Ultra",
     apkaOpis: "Treningi, trasy, nawigacja i wyzwanie PAU w telefonie.",
     apkaPin: "Pierwsze uruchomienie: wpisz PIN <strong>1234</strong> – potem możesz go zmienić w aplikacji („Zmień PIN”).",
@@ -108,6 +113,11 @@ const T = {
     przypis: "Tap an athlete's dot or their name in the list to see details. Schematic route: positions are calculated from distance covered, not from GPS.",
     zawodnicy: "Athletes",
     zobaczPrzyklad: "See an example",
+    filmTytul: "The challenge in 80 seconds",
+    filmOpis: "A short film about the route, the stages and how to join.",
+    filmBtn: "▶ Watch on YouTube",
+    kanalBtn: "Our channel",
+    filmId: "1wfNUMyh0xw",
     apkaTytul: "Polska Adventure Ultra app",
     apkaOpis: "Training, routes, navigation and the PAU challenge on your phone.",
     apkaPin: "First launch: enter PIN <strong>1234</strong> – you can change it later in the app.",
@@ -170,6 +180,11 @@ const T = {
     przypis: "Tippe auf den Punkt eines Teilnehmers oder seinen Namen in der Liste, um Details zu sehen. Schematische Strecke: Die Position wird aus den zurückgelegten Kilometern berechnet, nicht per GPS.",
     zawodnicy: "Teilnehmer",
     zobaczPrzyklad: "Beispiel ansehen",
+    filmTytul: "Die Challenge in 80 Sekunden",
+    filmOpis: "Ein kurzer Film über die Strecke, die Etappen und wie du mitmachen kannst.",
+    filmBtn: "▶ Auf YouTube ansehen",
+    kanalBtn: "Unser Kanal",
+    filmId: "xSw-1OdF-ZY",
     apkaTytul: "App Polska Adventure Ultra",
     apkaOpis: "Training, Routen, Navigation und die PAU-Challenge auf dem Smartphone.",
     apkaPin: "Beim ersten Start: PIN <strong>1234</strong> eingeben – danach kannst du sie in der App ändern.",
@@ -457,7 +472,8 @@ async function odswiez() {
 }
 
 // Po zmianie języka: przetłumacz status i przerysuj to, co już jest na ekranie (bez nowego zapytania do bazy).
-function poZmianieJezyka() {
+function poZmianieJezyka(lang) {
+  $("film").href = "https://www.youtube.com/watch?v=" + T[lang].filmId; // film w wybranym języku
   if (!ostatniStan) return; // pierwsze ustawienie – dane jeszcze się wczytują
   const { statusKlucz, klasa, pustoKlucz } = ostatniStan;
   if (trybPrzyklad) { odswiez(); return; }

@@ -1,6 +1,7 @@
 "use strict";
 // PAU Rolnik – dane stałe. Terminy: stan grudzień 2026, te same co zyskwfirmie.pl/rolnicy.html (zmieniać w obu miejscach).
 const CENA = "49 zł / rok";
+const WOLNE = 3; // ile darmowych kart gospodarstw zostało; zmniejsz o 1 po dodaniu każdej darmowej karty (Szymon się nie liczy). 0 = aplikacja pokazuje cenę
 const MAIL = "kontakt@trasalive.pl";
 const LIMIT = { fields: 2, entries: 15 }; // wersja darmowa: pola oraz wpisy razem (prace, opryski, pieniądze)
 // Klucz publiczny do sprawdzania kodów pełnej wersji (prywatny jest poza repo; patrz _narzedzia/kod.py)

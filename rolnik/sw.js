@@ -1,9 +1,9 @@
 "use strict";
 // PAU Rolnik – tryb offline. Przechowujemy WYŁĄCZNIE pliki aplikacji (dane rolnika są w localStorage).
 // Najpierw sieć (świeża wersja), a bez internetu – kopia z pamięci.
-const CACHE = "pau-rolnik-app-v2";
+const CACHE = "pau-rolnik-app-v3";
 const FILES = ["./", "index.html", "style.css", "data.js", "app.js", "manifest.webmanifest",
-  "icons/icon-32.png", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"];
+  "icons/icon-32.png", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/szymong.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => {
   // ta sama domena co PAU Travel – kasujemy tylko własne stare kopie

@@ -6,6 +6,8 @@
   const KLUCZ = "pau-rolnik-v1", android = C.getPlatform() === "android";
   const anulowane = (e) => /cancel/i.test(e?.message || "");
 
+  document.documentElement.classList.add(C.getPlatform());
+
   // System może wyczyścić localStorage (zwłaszcza iOS), dlatego trzymamy drugą kopię w pamięci aplikacji.
   try {
     const { value } = await Promise.race([Pref.get({ key: KLUCZ }), new Promise((_, zle) => setTimeout(() => zle(new Error("brak odpowiedzi")), 4000))]);

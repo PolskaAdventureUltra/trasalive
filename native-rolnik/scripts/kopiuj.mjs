@@ -35,5 +35,7 @@ zmien("index.html", [
 if (readFileSync(join(out, "index.html"), "utf8").includes('"../')) throw new Error("Został link względny ../");
 let css = readFileSync(join(out, "style.css"), "utf8");
 css = css.replace(/env\(safe-area-inset-(top|bottom)\)/g, "var(--safe-area-inset-$1, env(safe-area-inset-$1))");
+// Android: pasek systemowy na dole zielony jak nagłówek, bo jego ikony są białe
+css += "\nhtml.android .tabs { padding-bottom: 0; border-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom)) solid var(--green); }\n";
 writeFileSync(join(out, "style.css"), css);
 console.log(`www gotowe: ${FILES.length} plików`);

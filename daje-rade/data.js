@@ -6,9 +6,9 @@ const KATEGORIE = [
   { id: "ruch", e: "🏃", n: "Ruch i sport", p: "np. przebiec 5 km", k: ["Przygotuj buty i ubranie", "Wyjdź na 5 minut", "Idź szybkim krokiem 10 minut", "Na zmianę: minuta truchtu, dwie minuty marszu, 4 razy", "Zrób dzień odpoczynku, to też jest krok", "Powtórz i dodaj 5 minut"] },
   { id: "telefon", e: "📵", n: "Mniej telefonu", p: "np. nie brać telefonu do łóżka", k: ["Sprawdź, ile godzin dziennie patrzysz w ekran", "Wyłącz powiadomienia w jednej aplikacji", "Zjedz jeden posiłek bez telefonu", "Odłóż telefon do innego pokoju na 30 minut", "Zostaw telefon na noc poza łóżkiem"] },
   { id: "porzadek", e: "🧹", n: "Porządek i sprawy", p: "np. załatwić zaległe sprawy", k: ["Wypisz wszystko, co wisi nad głową", "Wybierz z listy jedną najmniejszą rzecz", "Pracuj nad nią 5 minut z minutnikiem", "Dokończ ją i skreśl", "Wybierz następną"] },
-  { id: "praca", e: "💼", n: "Praca", p: "np. znaleźć nową pracę", k: ["Zapisz trzy rzeczy, które umiesz", "Znajdź jedno ogłoszenie, które Cię ciekawi", "Uzupełnij jedną część CV", "Poproś kogoś, żeby przeczytał Twoje CV", "Wyślij jedno zgłoszenie"] },
+  { id: "pasja", e: "🎨", n: "Pasja i hobby", p: "np. nauczyć się grać na gitarze", k: ["Zapisz, czego chcesz się nauczyć", "Przygotuj jedną rzecz, która będzie potrzebna", "Poćwicz przez 5 minut", "Poproś kogoś, żeby pokazał Ci jedną sztuczkę", "Poćwicz trzy dni z rzędu po 10 minut", "Pokaż komuś, co już umiesz"] },
   { id: "spokoj", e: "🌿", n: "Spokój i sen", p: "np. spokojniej zasypiać", k: ["Weź 5 spokojnych oddechów", "Zapisz na kartce, co Cię martwi", "Opowiedz o tym komuś, komu ufasz", "Wyjdź na krótki spacer", "Dziś połóż się 15 minut wcześniej"] },
-  { id: "inne", e: "⭐", n: "Coś innego", p: "np. nauczyć się grać na gitarze", k: ["Zapisz, po czym poznasz, że się udało", "Przygotuj jedną rzecz, która będzie potrzebna", "Zajmij się tym przez 5 minut", "Powtórz to jutro", "Pokaż komuś, co już się udało"] },
+  { id: "inne", e: "⭐", n: "Coś innego", p: "np. uzbierać na coś ważnego", k: ["Zapisz, po czym poznasz, że się udało", "Przygotuj jedną rzecz, która będzie potrzebna", "Zajmij się tym przez 5 minut", "Powtórz to jutro", "Pokaż komuś, co już się udało"] },
 ];
 const dni = (f) => f.map((t, i) => `Dzień ${i + 1}: ${t}`);
 // dzienne: najwyżej jeden krok na dobę jest podpowiadany (bez blokady i bez kar)
@@ -17,7 +17,7 @@ const WYZWANIA = [
   { id: "spacer", e: "🚶", n: "Spacer z kimś bliskim", o: "Najlepsze rozmowy są w drodze", k: ["Wybierz osobę, z którą dawno nie było czasu pogadać", "Zaproponuj jej wspólny spacer", "Przejdźcie się razem, telefony w kieszeni"] },
   { id: "ruch7", e: "💪", n: "7 dni ruchu", o: "Codziennie trochę, po swojemu", dzienne: 1, k: dni(["10 minut spaceru", "10 minut rozciągania", "15 minut spaceru", "wejdź po schodach zamiast windą", "15 minut roweru, tańca albo piłki", "20 minut spaceru", "Twój ulubiony ruch"]) },
   { id: "dobro5", e: "❤️", n: "5 dni dobrych słów", o: "Jedno miłe zdanie dziennie", dzienne: 1, k: dni(["powiedz komuś w domu coś miłego", "podziękuj komuś za drobiazg", "pochwal kogoś szczerze", "napisz do kogoś, z kim dawno nie było kontaktu", "powiedz coś dobrego sobie"]) },
-  { id: "pokoj", e: "🧹", n: "Porządek w 3 krokach", o: "Bez sprzątania całego dnia", k: ["Wyrzuć 5 niepotrzebnych rzeczy", "Uporządkuj jedną półkę albo biurko", "Wywietrz pokój i usiądź na chwilę"] },
+  { id: "pokoj", e: "🧹", n: "Porządek w 3 krokach", o: "Bez sprzątania całego dnia", k: ["Odłóż 5 rzeczy na swoje miejsce", "Uporządkuj jedną półkę albo biurko", "Wywietrz pokój i usiądź na chwilę"] },
   { id: "sen5", e: "🌙", n: "5 spokojnych wieczorów", o: "Pół godziny przed snem bez ekranu", dzienne: 1, k: dni(["pół godziny przed snem bez ekranu", "poczytaj kilka stron", "posłuchaj spokojnej muzyki", "zapisz jedną dobrą rzecz z dzisiaj", "wybierz to, co pomogło najbardziej"]) },
   { id: "pomoc", e: "🙌", n: "Pomóż komuś", o: "Mała rzecz, duża różnica", k: ["Rozejrzyj się, komu przydałaby się pomoc", "Zapytaj: „W czym Ci pomóc?”", "Zrób to i zobacz uśmiech"] },
 ];

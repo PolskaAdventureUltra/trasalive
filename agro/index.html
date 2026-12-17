@@ -16,7 +16,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Agro – PAU">
-<link rel="stylesheet" href="style.css?v=20261217b">
+<link rel="stylesheet" href="style.css?v=20261217c">
 </head>
 <body>
 <header class="top"><a class="brand" href="../"><img src="icons/icon-192.png" alt="" width="34" height="34"><b>Agro – PAU<small>Polska Adventure Ultra</small></b></a><span class="plan" id="plan"></span></header>
@@ -112,7 +112,9 @@
       <label class="btn file">Wczytaj kopię<input type="file" id="restore" accept=".json,application/json"></label>
       <button class="btn" id="anon">Usuń dane gości sprzed ponad roku</button>
       <button class="btn danger" id="wipe">Usuń wszystkie dane</button><p class="msg" id="dataMsg" role="status"></p></div>
-    <div class="card" id="installCard"><h2>Ikonka na telefonie</h2><p><b>Android:</b> menu ⋮ w przeglądarce → „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”. Jeśli tego nie ma, otwórz tę stronę w Chrome.</p><p><b>iPhone:</b> Safari → Udostępnij → „Do ekranu początkowego”. Zrób to <b>przed</b> wpisaniem danych, bo Safari potrafi je usunąć po kilku dniach przerwy.</p><button class="btn" id="installBtn" hidden>Zainstaluj</button></div>
+    <div class="card" id="installCard"><h2>Ikonka na telefonie</h2><p>Zajmuje to około minuty. Na obrazkach <b>czerwona obwódka</b> pokazuje, gdzie stuknąć.</p><p class="alert" id="inApp" hidden>Ta strona jest otwarta wewnątrz innej aplikacji (np. LinkedIn lub Facebook). Stąd nie da się dodać ikonki. Otwórz ją w Safari (iPhone) albo w Chrome (Android).</p><button class="btn primary" id="installBtn" hidden>Zainstaluj</button>
+      <details class="inst" id="instIphone"><summary>Mam iPhone’a</summary><ol><li><p>Otwórz <b>Safari</b> (niebieski kompas) i wpisz adres <b>trasalive.pl/agro</b>.</p><img src="instalacja/iphone-1.svg" width="320" height="124" loading="lazy" alt="Ikona Safari i adres strony"></li><li><p>Stuknij <b>trzy kropki</b> obok adresu. Jeśli widzisz od razu kwadrat ze strzałką w górę, stuknij go i przejdź do kroku 4.</p><img src="instalacja/iphone-2.svg" width="320" height="150" loading="lazy" alt="Trzy kropki obok adresu strony"></li><li><p>Stuknij <b>„Udostępnij”</b>.</p><img src="instalacja/iphone-3.svg" width="320" height="150" loading="lazy" alt="Pozycja Udostępnij w menu"></li><li><p>Przewiń listę w dół i stuknij <b>„Do ekranu głównego”</b> (na starszych iPhone’ach „Do ekranu początkowego”). Nie ma tego na liście? Na samym dole stuknij „Edytuj czynności” i dodaj.</p><img src="instalacja/iphone-4.svg" width="320" height="190" loading="lazy" alt="Pozycja Do ekranu głównego na liście"></li><li><p>Włącz <b>„Otwórz jako aplikację www”</b>, jeśli widzisz taki przełącznik. Potem stuknij <b>„Dodaj”</b>.</p><img src="instalacja/iphone-5.svg" width="320" height="190" loading="lazy" alt="Włączony przełącznik Otwórz jako aplikację www i przycisk Dodaj"></li><li><p>Gotowe. Otwieraj aplikację <b>z tej ikonki</b> i dopiero tam wpisuj dane oraz kod.</p><img src="instalacja/iphone-6.svg" width="320" height="130" loading="lazy" alt="Ikonka Agro na ekranie telefonu"></li></ol><p class="hint">Ikonka ma osobną pamięć niż Safari. Dane wpisane wcześniej w Safari przeniesiesz tak: tam „Zapisz kopię”, a w aplikacji z ikonki „Wczytaj kopię”.</p></details>
+      <details class="inst" id="instAndroid"><summary>Mam telefon z Androidem</summary><ol><li><p>Otwórz <b>Chrome</b>, wpisz adres <b>trasalive.pl/agro</b> i stuknij <b>trzy kropki</b> obok adresu.</p><img src="instalacja/android-1.svg" width="320" height="140" loading="lazy" alt="Trzy kropki obok adresu strony w Chrome"></li><li><p>Stuknij <b>„Zainstaluj i utwórz skrót”</b>. W innych wersjach: „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”.</p><img src="instalacja/android-2.svg" width="320" height="170" loading="lazy" alt="Pozycja Zainstaluj i utwórz skrót w menu"></li><li><p>Stuknij <b>„Zainstaluj”</b> i potwierdź.</p><img src="instalacja/android-3.svg" width="320" height="160" loading="lazy" alt="Przycisk Zainstaluj"></li><li><p>Gotowe. Ikonka jest na ekranie albo na liście aplikacji.</p><img src="instalacja/android-4.svg" width="320" height="130" loading="lazy" alt="Ikonka Agro na ekranie telefonu"></li></ol><p class="hint">Obrazki są uproszczone, więc Twój ekran może wyglądać trochę inaczej.</p></details></div>
     <div class="card"><h2>Gdy coś się stanie</h2><a class="sos" href="tel:112">Zadzwoń 112</a><p>Miej pod ręką dokładny adres i opis dojazdu. Wywieś go też w pokojach, bo gość może nie wiedzieć, gdzie dokładnie jest.</p></div>
     <div class="card"><h2>Czego Ci brakuje?</h2><p>Napisz, co ułatwiłoby Ci przyjmowanie gości. Czytamy każdą wiadomość.</p><a class="btn" id="fbMail">Napisz opinię</a></div>
   </section>
@@ -123,7 +125,7 @@
 
 <dialog id="dlg"><form id="form" novalidate><h2 id="dlgT"></h2><div id="dlgF"></div><p class="msg err" id="dlgMsg" role="alert"></p><button class="btn primary" type="submit">Zapisz</button><button class="btn" type="button" id="dlgX">Anuluj</button><button class="btn danger" type="button" id="dlgDel" hidden>Usuń</button></form></dialog>
 <pre id="print"></pre>
-<script src="data.js?v=20261217b"></script>
-<script src="app.js?v=20261217b"></script>
+<script src="data.js?v=20261217c"></script>
+<script src="app.js?v=20261217c"></script>
 </body>
 </html>

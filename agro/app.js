@@ -370,6 +370,16 @@ checkLic().then(render);
 if (["pokoje", "kasa", "goscie", "regulamin", "razem", "wiecej"].includes(location.hash.slice(1))) go(location.hash.slice(1));
 if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) $("installCard").hidden = true;
 let inst = null;
+// Pasek „Zainstaluj na telefonie” na pierwszym ekranie: tylko telefon w przeglądarce, do zamknięcia krzyżykiem lub instalacji.
+const BAR = "pau-agro-pasek";
+const barOff = () => { $("installBar").hidden = true; try { localStorage.setItem(BAR, "1"); } catch {} };
+try { $("installBar").hidden = $("installCard").hidden || !!window.Capacitor || !matchMedia("(pointer: coarse)").matches || !!localStorage.getItem(BAR); } catch {}
+$("barX").addEventListener("click", barOff);
+$("barGo").addEventListener("click", () => {
+  if (inst) { inst.prompt(); inst = null; $("installBtn").hidden = true; return; }
+  go("wiecej"); $("installCard").classList.add("pokaz"); $("installCard").scrollIntoView({ block: "center" }); // przeglądarka bez własnego okna: kroki
+});
+addEventListener("appinstalled", () => { barOff(); $("installCard").hidden = true; });
 addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); inst = e; $("installBtn").hidden = false; });
 $("installBtn").addEventListener("click", () => { if (!inst) return; inst.prompt(); inst = null; $("installBtn").hidden = true; });
 document.addEventListener("visibilitychange", () => { if (!document.hidden && !$("dlg").open) checkLic().then(render); });

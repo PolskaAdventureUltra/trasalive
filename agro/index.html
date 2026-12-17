@@ -16,7 +16,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Agro – PAU">
-<link rel="stylesheet" href="style.css?v=20261217a">
+<link rel="stylesheet" href="style.css?v=20261217b">
 </head>
 <body>
 <header class="top"><a class="brand" href="../"><img src="icons/icon-192.png" alt="" width="34" height="34"><b>Agro – PAU<small>Polska Adventure Ultra</small></b></a><span class="plan" id="plan"></span></header>
@@ -25,6 +25,7 @@
 <main>
   <section class="tab" id="tab-dzis">
     <div class="hero"><h1 id="heroT">Goście, pokoje i spokój w jednym miejscu</h1><p id="heroSub"></p></div>
+    <div class="instbar" id="installBar" hidden><button id="barGo"><span>📲</span><b>Zainstaluj na telefonie<small>Ikonka na ekranie, działa bez internetu</small></b></button><button id="barX" aria-label="Zamknij">✕</button></div>
     <div class="quick">
       <button data-add="pobyt"><span>🛏️</span>Rezerwacja</button>
       <button data-go="goscie"><span>💬</span>Wiadomość</button>
@@ -111,7 +112,7 @@
       <label class="btn file">Wczytaj kopię<input type="file" id="restore" accept=".json,application/json"></label>
       <button class="btn" id="anon">Usuń dane gości sprzed ponad roku</button>
       <button class="btn danger" id="wipe">Usuń wszystkie dane</button><p class="msg" id="dataMsg" role="status"></p></div>
-    <div class="card" id="installCard"><h2>Ikonka na telefonie</h2><p><b>Android:</b> menu ⋮ w Chrome → „Dodaj do ekranu głównego”.</p><p><b>iPhone:</b> Safari → Udostępnij → „Do ekranu początkowego”. Zrób to <b>przed</b> wpisaniem danych, bo Safari potrafi je usunąć po kilku dniach przerwy.</p><button class="btn" id="installBtn" hidden>Zainstaluj</button></div>
+    <div class="card" id="installCard"><h2>Ikonka na telefonie</h2><p><b>Android:</b> menu ⋮ w przeglądarce → „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”. Jeśli tego nie ma, otwórz tę stronę w Chrome.</p><p><b>iPhone:</b> Safari → Udostępnij → „Do ekranu początkowego”. Zrób to <b>przed</b> wpisaniem danych, bo Safari potrafi je usunąć po kilku dniach przerwy.</p><button class="btn" id="installBtn" hidden>Zainstaluj</button></div>
     <div class="card"><h2>Gdy coś się stanie</h2><a class="sos" href="tel:112">Zadzwoń 112</a><p>Miej pod ręką dokładny adres i opis dojazdu. Wywieś go też w pokojach, bo gość może nie wiedzieć, gdzie dokładnie jest.</p></div>
     <div class="card"><h2>Czego Ci brakuje?</h2><p>Napisz, co ułatwiłoby Ci przyjmowanie gości. Czytamy każdą wiadomość.</p><a class="btn" id="fbMail">Napisz opinię</a></div>
   </section>
@@ -122,7 +123,7 @@
 
 <dialog id="dlg"><form id="form" novalidate><h2 id="dlgT"></h2><div id="dlgF"></div><p class="msg err" id="dlgMsg" role="alert"></p><button class="btn primary" type="submit">Zapisz</button><button class="btn" type="button" id="dlgX">Anuluj</button><button class="btn danger" type="button" id="dlgDel" hidden>Usuń</button></form></dialog>
 <pre id="print"></pre>
-<script src="data.js?v=20261217a"></script>
-<script src="app.js?v=20261217a"></script>
+<script src="data.js?v=20261217b"></script>
+<script src="app.js?v=20261217b"></script>
 </body>
 </html>

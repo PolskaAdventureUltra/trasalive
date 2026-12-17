@@ -24,7 +24,6 @@ const PARTNERZY = [
   { name: "Cedrus", url: "https://cedrus.com.pl/", logo: "cedrus.png" },
   { name: "TVP3 Lublin", url: "https://lublin.tvp.pl/", logo: "tvplublin.png" },
   { name: "Agnieszka Danieluk", url: "https://agnieszkadanieluk.pl/", logo: "agnieszkadanieluk.png" },
-  { name: "4evolve", url: "https://4evolve.com/pl/", logo: "4evolve.png" },
   { name: "Gospodarstwo rolne Szymon Gorzałczany", url: "https://gospodarstwo-gorzalczany.pl/", logo: "szymong.png" },
   { name: "Stokrotka", url: "https://stokrotka.pl/", logo: "stokrotka.png" },
   { name: "MOSiR Lublin", url: "https://mosir.lublin.pl/", logo: "mosir.png" },

@@ -1,7 +1,7 @@
 "use strict";
 // Daję radę – PAU: tryb offline. Przechowujemy WYŁĄCZNIE pliki aplikacji (wpisy są w localStorage).
 // Najpierw sieć (świeża wersja), a bez internetu – kopia z pamięci.
-const CACHE = "pau-dajerade-v5";
+const CACHE = "pau-dajerade-v6";
 const FILES = ["./", "index.html", "style.css", "kreska.js", "data.js", "app.js", "BarlowCondensed-Black.ttf", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });

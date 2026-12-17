@@ -6,6 +6,9 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (z) => `&#${z.charCodeAt(0)};`)
 const pusty = () => ({ forma: "", cele: [], akt: null });
 let D = pusty(), szkic = null, ruch = null;
 try { const d = JSON.parse(localStorage.getItem(KLUCZ)); if (d && Array.isArray(d.cele)) D = { ...pusty(), ...d }; } catch { /* uszkodzony zapis: zaczynamy od nowa */ }
+// Poprawione teksty wyzwań: podmieniamy je też w celach zaczętych wcześniej
+const POPRAWKI = { "Wyrzuć 5 niepotrzebnych rzeczy": "Odłóż 5 rzeczy na swoje miejsce" };
+for (const c of D.cele) for (const k of c.kroki) if (Object.keys(POPRAWKI).includes(k.t)) k.t = POPRAWKI[k.t];
 let infoT;
 const info = (t) => { $("info").textContent = t; $("info").className = "jest"; clearTimeout(infoT); infoT = setTimeout(() => { $("info").className = ""; }, 3200); };
 const zapisz = () => { try { localStorage.setItem(KLUCZ, JSON.stringify(D)); } catch { info("Nie udało się zapisać. Sprawdź wolne miejsce w telefonie."); } };

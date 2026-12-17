@@ -1,5 +1,5 @@
 "use strict";
-// PAU Rolnik – wszystkie dane tylko w localStorage tego urządzenia. Brak serwera i zapytań do internetu.
+// Rolnik – PAU: wszystkie dane tylko w localStorage tego urządzenia. Brak serwera i zapytań do internetu.
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const KEY = "pau-rolnik-v1";
@@ -232,7 +232,9 @@ async function file(name, text, type) {
 }
 // Płaska tabela bez scalonych komórek. Tekst zaczynający się od = + - @ poprzedzamy apostrofem, żeby Excel nie uznał go za formułę.
 const cell = (s) => { let x = String(s ?? "").replace(/\s*\r?\n\s*/g, " "); if (/^[=+\-@]/.test(x)) x = "'" + x; return /[";]/.test(x) ? `"${x.replace(/"/g, '""')}"` : x; };
-const csv = (rows) => "﻿" + rows.map((r) => r.map(cell).join(";")).join("\r\n") + "\r\n";
+// przy pełnej wersji każdy wiersz pliku dostaje na końcu właściciela kodu i jego numer
+const owner = (rows) => (lic ? rows.map((r, i) => [...r, ...(i ? [lic.n, lic.id] : ["wlasciciel", "id_kodu"])]) : rows);
+const csv = (rows) => "﻿" + owner(rows).map((r) => r.map(cell).join(";")).join("\r\n") + "\r\n";
 const dec = (s) => String(s ?? "").replace(".", ",");
 const opsCsv = () => csv([["data", "godzina", "lokalizacja", "pole", "uprawa", "kod_EPPO", "BBCH", "srodek", "nr_zezwolenia", "dawka", "powierzchnia_ha", "przyczyna", "karencja_dni", "uwagi"],
   ...db.ops.filter((o) => o.type === "oprysk").sort(oldFirst).map((o) => [o.date, o.time, o.plot, fname(o.field), o.crop, o.eppo, o.bbch, o.product, o.permit, o.dose, dec(o.area), o.reason, dec(o.wait), o.note])]);
@@ -253,10 +255,10 @@ $("restore").addEventListener("change", async (e) => {
     const o = JSON.parse(await f.text()); if (o?.v !== 1 || !Array.isArray(o.fields)) throw new Error("format");
     const n = clean(o);
     if (!confirm(`W kopii: pola ${n.fields.length}, wpisy ${n.ops.length + n.money.length}. Kopia zastąpi wszystko, co masz teraz w aplikacji. Wczytać?`)) return;
-    const old = db; n.lic = n.lic || db.lic; db = n;
+    const old = db; n.lic = lic ? db.lic : n.lic || db.lic; db = n;
     if (!save()) { db = old; return; }
     await checkLic(); render(); msg("dataMsg", "Wczytano kopię.");
-  } catch { msg("dataMsg", "To nie jest kopia z PAU Rolnik.", true); } finally { e.target.value = ""; }
+  } catch { msg("dataMsg", "To nie jest kopia z Rolnik – PAU.", true); } finally { e.target.value = ""; }
 });
 $("wipe").addEventListener("click", () => {
   if (!confirm("Usunąć WSZYSTKIE pola i wpisy z tego telefonu? Bez kopii nie da się ich odzyskać.")) return;
@@ -274,10 +276,13 @@ async function verify(code) {
     const o = JSON.parse(new TextDecoder().decode(unb(b))); return isDate(o.d) ? o : null;
   } catch { return null; }
 }
+// nazwisko i numer pochodzą z podpisanego kodu, więc nie da się ich zmienić w aplikacji
+const licId = async (o) => /^\d{6}$/.test(o.i || "") ? o.i : String(new DataView(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(o.n + "|" + o.d))).getUint32(0) % 1e6).padStart(6, "0");
 async function checkLic() {
-  const o = db.lic ? await verify(db.lic) : null; lic = o && o.d >= today() ? o : null;
+  const o = db.lic ? await verify(db.lic) : null; const id = o ? `R-${await licId(o)}` : ""; lic = o && o.d >= today() ? { ...o, id } : null;
   $("licBuy").hidden = !!lic;
-  $("licInfo").textContent = lic ? `Włączona do ${pl(lic.d)}. Dziękujemy za wsparcie!`
+  $("who").hidden = !lic; $("who").textContent = lic ? `Gospodarstwo: ${lic.n} · ID ${lic.id}` : "";
+  $("licInfo").textContent = lic ? `Pełna wersja dla: ${lic.n} (ID ${lic.id}), do ${pl(lic.d)}. Dziękujemy za wsparcie!`
     : o ? `Skończyła się ${pl(o.d)}. Wszystkie wpisy zostają, limit dotyczy tylko nowych.`
     : `Za darmo masz wszystkie funkcje, ${LIMIT.fields} pola i ${LIMIT.entries} wpisów. Poprawianie i pobieranie danych działa zawsze.`;
 }
@@ -286,16 +291,16 @@ $("licBtn").addEventListener("click", async () => {
   if (!o) return msg("licMsg", "Ten kod jest nieprawidłowy. Wklej go w całości.", true);
   if (o.d < today()) return msg("licMsg", `Ten kod był ważny do ${pl(o.d)}.`, true);
   db.lic = c; if (!save()) return;
-  await checkLic(); render(); msg("licMsg", "Pełna wersja włączona.");
+  await checkLic(); render(); msg("licMsg", `Pełna wersja włączona dla: ${lic.n}.`);
 });
 
 // ---------- start ----------
 const mail = (s, b) => `mailto:${MAIL}?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b)}`;
 $("price").textContent = CENA;
 $("joinPrice").textContent = WOLNE > 0 ? `Za darmo dla pierwszych 3 gospodarstw. Wolne miejsca: ${WOLNE}.` : `Karta jest w cenie pełnej wersji: ${CENA}.`;
-$("buyMail").href = mail("PAU Rolnik – pełna wersja", "Dzień dobry,\n\nchcę kupić pełną wersję PAU Rolnik na rok. Proszę o potwierdzenie i dane do przelewu.\n\nImię i nazwisko:\nFaktura (tak/nie, jeśli tak: dane):\nChcę też kartę gospodarstwa w zakładce Razem (tak/nie):\nChcę dostać kod od razu po wpłacie i wiem, że po jego otrzymaniu nie mogę odstąpić od umowy bez podania przyczyny (wpisz tak/nie):\n");
-$("joinMail").href = mail("PAU Rolnik – zgłaszam gospodarstwo", "Dzień dobry,\n\nnazwa gospodarstwa:\nmiejscowość:\nco produkuję:\nstrona lub telefon do publikacji:\n" + (WOLNE > 0 ? "" : `\nWiem, że karta jest w cenie pełnej wersji (${CENA}).\n`));
-$("fbMail").href = mail("PAU Rolnik – opinia", "");
+$("buyMail").href = mail("Rolnik – PAU: pełna wersja", "Dzień dobry,\n\nchcę kupić pełną wersję Rolnik – PAU na rok. Proszę o potwierdzenie i dane do przelewu.\n\nImię i nazwisko:\nFaktura (tak/nie, jeśli tak: dane):\nChcę też kartę gospodarstwa w zakładce Razem (tak/nie):\nChcę dostać kod od razu po wpłacie i wiem, że po jego otrzymaniu nie mogę odstąpić od umowy bez podania przyczyny (wpisz tak/nie):\n");
+$("joinMail").href = mail("Rolnik – PAU: zgłaszam gospodarstwo", "Dzień dobry,\n\nnazwa gospodarstwa:\nmiejscowość:\nco produkuję:\nstrona lub telefon do publikacji:\n" + (WOLNE > 0 ? "" : `\nWiem, że karta jest w cenie pełnej wersji (${CENA}).\n`));
+$("fbMail").href = mail("Rolnik – PAU: opinia", "");
 $("dl-crops").innerHTML = Object.keys(UPRAWY).map((c) => `<option value="${esc(c)}"></option>`).join("");
 $("tastes").innerHTML = SMAKI.map((s) => `<li>${esc(s)}</li>`).join("");
 gRow(); gRow(); gRow(); gSum();

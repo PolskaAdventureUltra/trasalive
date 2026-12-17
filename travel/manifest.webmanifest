@@ -1,6 +1,6 @@
 {
-  "name": "PAU Travel",
-  "short_name": "PAU Travel",
+  "name": "Travel – PAU",
+  "short_name": "Travel – PAU",
   "description": "Dziennik podróży, SOS i numery alarmowe, zwroty i porady – bez reklam.",
   "id": "/travel/",
   "start_url": "./",

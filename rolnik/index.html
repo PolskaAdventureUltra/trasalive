@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
-<title>PAU Rolnik – notes gospodarstwa: opryski, pola, pieniądze, terminy | TrasaLive</title>
+<title>Rolnik – PAU: notes gospodarstwa: opryski, pola, pieniądze, terminy</title>
 <meta name="description" content="Aplikacja dla rolników na telefon: ewidencja oprysków z plikiem CSV, karencja, pola, koszty i sprzedaż, terminy KRUS i podatku, wspólna oferta z sąsiadami. Działa bez internetu i bez konta.">
-<meta property="og:title" content="PAU Rolnik – notes gospodarstwa w telefonie">
+<meta property="og:title" content="Rolnik – PAU: notes gospodarstwa w telefonie">
 <meta property="og:description" content="Opryski, karencja, pola, pieniądze, terminy i wspólna oferta z sąsiadami. Dane zostają w Twoim telefonie.">
 <meta name="theme-color" content="#1c5a33">
 <link rel="canonical" href="https://trasalive.pl/rolnik/">
@@ -15,11 +15,12 @@
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="PAU Rolnik">
-<link rel="stylesheet" href="style.css?v=20261215a">
+<meta name="apple-mobile-web-app-title" content="Rolnik – PAU">
+<link rel="stylesheet" href="style.css?v=20261217a">
 </head>
 <body>
-<header class="top"><a class="brand" href="../"><img src="icons/icon-192.png" alt="" width="34" height="34"><b>PAU Rolnik</b></a><span class="plan" id="plan"></span></header>
+<header class="top"><a class="brand" href="../"><img src="icons/icon-192.png" alt="" width="34" height="34"><b>Rolnik – PAU<small>Polska Adventure Ultra</small></b></a><span class="plan" id="plan"></span></header>
+<p class="who" id="who" hidden></p>
 
 <main>
   <section class="tab" id="tab-dzis">
@@ -111,14 +112,14 @@
       <a href="https://gd.eppo.int/" target="_blank" rel="noopener">Baza kodów EPPO</a></div></div>
     <div class="card"><h2>Czego Ci brakuje?</h2><p>Napisz, co ułatwiłoby Ci pracę. Czytamy każdą wiadomość.</p><a class="btn" id="fbMail">Napisz opinię</a></div>
   </section>
-  <p class="foot">© 2026 TrasaLive. Wszelkie prawa zastrzeżone.<br>Informacje są ogólne i nie zastępują porady. O środku ochrony roślin decyduje jego etykieta.</p>
+  <p class="foot">© 2026 Polska Adventure Ultra. Wszelkie prawa zastrzeżone.<br>Informacje są ogólne i nie zastępują porady. O środku ochrony roślin decyduje jego etykieta.</p>
 </main>
 
 <nav class="tabs" id="tabs"><button class="on" data-tab="dzis"><span>☀️</span>Dziś</button><button data-tab="pola"><span>🌱</span>Pola</button><button data-tab="kasa"><span>💰</span>Pieniądze</button><button data-tab="razem"><span>🤝</span>Razem</button><button data-tab="wiecej"><span>⚙️</span>Więcej</button></nav>
 
 <dialog id="dlg"><form id="form" novalidate><h2 id="dlgT"></h2><div id="dlgF"></div><p class="msg err" id="dlgMsg" role="alert"></p><button class="btn primary" type="submit">Zapisz</button><button class="btn" type="button" id="dlgX">Anuluj</button><button class="btn danger" type="button" id="dlgDel" hidden>Usuń</button></form></dialog>
 <datalist id="dl-crops"></datalist>
-<script src="data.js?v=20261216b"></script>
-<script src="app.js?v=20261216b"></script>
+<script src="data.js?v=20261217a"></script>
+<script src="app.js?v=20261217a"></script>
 </body>
 </html>

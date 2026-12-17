@@ -1,5 +1,5 @@
 "use strict";
-// PAU Agro – dane stałe (stan 15.12.2026).
+// Agro – PAU: dane stałe (stan 15.12.2026).
 const CENA = "49 zł / rok";
 const MAIL = "kontakt@trasalive.pl";
 const LIMIT = { rooms: 2, entries: 15 }; // wersja darmowa: pokoje oraz rezerwacje i wpisy razem

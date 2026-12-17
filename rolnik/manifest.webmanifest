@@ -1,6 +1,6 @@
 {
-  "name": "PAU Rolnik",
-  "short_name": "PAU Rolnik",
+  "name": "Rolnik – PAU",
+  "short_name": "Rolnik – PAU",
   "description": "Notes gospodarstwa: opryski, pola, pieniądze, terminy.",
   "id": "/rolnik/",
   "start_url": "./",

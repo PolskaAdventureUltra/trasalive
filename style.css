@@ -61,3 +61,7 @@ footer{position:relative;z-index:1;text-align:center;padding:18px;color:#6f8a77;
 .wsparcie .karta{display:flex;flex-direction:column}
 .wsparcie .karta h3{font-size:1.2rem;margin-bottom:.4rem}
 .wsparcie .dalej{margin-top:auto;padding-top:.9rem}
+.film{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1.1rem;align-items:center;padding:1rem;margin-bottom:1.8rem}
+.film img{width:100%;height:auto;display:block;border-radius:10px}
+.film h3{font-size:1.2rem;margin-bottom:.4rem}
+@media (max-width:560px){.film{grid-template-columns:1fr}}

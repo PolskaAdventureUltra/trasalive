@@ -1,5 +1,5 @@
 "use strict";
-// PAU Travel – DEMO. Wszystko trzymane tylko w pamięci karty (po odświeżeniu znika). Pełna wersja: zapis w telefonie + konto do udostępniania.
+// Travel – PAU: DEMO. Wszystko trzymane tylko w pamięci karty (po odświeżeniu znika). Pełna wersja: zapis w telefonie + konto do udostępniania.
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 // Język: ?lang= > wybór zapisany na trasalive.pl (wspólny dla strony głównej, PAU 2027 i Travel) > język przeglądarki.

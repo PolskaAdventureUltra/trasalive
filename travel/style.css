@@ -5,6 +5,7 @@ body { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
 h2 { font-size: 21px; margin: 6px 0 12px; } h3 { font-size: 16px; margin: 0 0 10px; }
 .top { position: sticky; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: var(--brand); color: #fff; }
 .brand { color: #fff; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 18px; }
+.brand b { line-height: 1.15; } .brand small { display: block; font-size: 12px; font-weight: 500; opacity: .9; }
 .logo { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--accent); }
 .badge { font-size: 11px; text-transform: uppercase; letter-spacing: .5px; background: rgba(255,255,255,.18); padding: 2px 7px; border-radius: 20px; }
 .top select { width: auto; background: rgba(255,255,255,.15); color: #fff; border: 0; border-radius: 8px; padding: 6px 8px; font: inherit; }

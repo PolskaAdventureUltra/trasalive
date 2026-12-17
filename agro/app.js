@@ -1,5 +1,5 @@
 "use strict";
-// PAU Agro – wszystkie dane tylko w localStorage tego urządzenia. Brak serwera i zapytań do internetu.
+// Agro – PAU: wszystkie dane tylko w localStorage tego urządzenia. Brak serwera i zapytań do internetu.
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const KEY = "pau-agro-v1";
@@ -295,7 +295,9 @@ async function file(name, text, type) {
 }
 // Płaska tabela bez scalonych komórek. Tekst zaczynający się od = + - @ poprzedzamy apostrofem, żeby Excel nie uznał go za formułę.
 const cell = (s) => { let x = String(s ?? "").replace(/\s*\r?\n\s*/g, " "); if (/^[=+\-@]/.test(x)) x = "'" + x; return /[";]/.test(x) ? `"${x.replace(/"/g, '""')}"` : x; };
-const csv = (rows) => "﻿" + rows.map((r) => r.map(cell).join(";")).join("\r\n") + "\r\n";
+// przy pełnej wersji każdy wiersz pliku dostaje na końcu właściciela kodu i jego numer
+const owner = (rows) => (lic ? rows.map((r, i) => [...r, ...(i ? [lic.n, lic.id] : ["wlasciciel", "id_kodu"])]) : rows);
+const csv = (rows) => "﻿" + owner(rows).map((r) => r.map(cell).join(";")).join("\r\n") + "\r\n";
 const dec = (s) => String(s ?? "").replace(".", ",");
 const staysCsv = () => csv([["przyjazd", "wyjazd", "noce", "pokoj", "gosc", "telefon", "osoby", "cena_zl", "wplacono_zl", "stan", "skad", "zyczenia"], ...[...db.stays].sort(oldFirst).map((s) => [s.date, s.end, nights(s), rname(s.room), s.who, s.tel, s.people, dec(s.sum), dec(s.paid), s.status, s.src, s.note])]);
 const moneyCsv = () => csv([["data", "rodzaj", "co", "kwota_zl", "notatka"], ...moneyOfYear().sort(oldFirst).map((m) => [m.date, { koszt: "wydatek", wplyw: "inny wpływ", pobyt: "pobyt" }[m.type], m.what, dec(m.sum), m.note])]);
@@ -317,10 +319,10 @@ $("restore").addEventListener("change", async (e) => {
     const o = JSON.parse(await f.text()); if (o?.v !== 1 || !Array.isArray(o.rooms)) throw new Error("format");
     const n = clean(o);
     if (!confirm(`W kopii: pokoje ${n.rooms.length}, rezerwacje i wpisy ${n.stays.length + n.money.length}. Kopia zastąpi wszystko, co masz teraz w aplikacji. Wczytać?`)) return;
-    const old = db; n.lic = n.lic || db.lic; db = n;
+    const old = db; n.lic = lic ? db.lic : n.lic || db.lic; db = n;
     if (!save()) { db = old; return; }
     await checkLic(); render(); msg("dataMsg", "Wczytano kopię.");
-  } catch { msg("dataMsg", "To nie jest kopia z PAU Agro.", true); } finally { e.target.value = ""; }
+  } catch { msg("dataMsg", "To nie jest kopia z Agro – PAU.", true); } finally { e.target.value = ""; }
 });
 $("wipe").addEventListener("click", () => {
   if (!confirm("Usunąć WSZYSTKIE pokoje, rezerwacje i wpisy z tego telefonu? Bez kopii nie da się ich odzyskać.")) return;
@@ -338,10 +340,13 @@ async function verify(code) {
     const o = JSON.parse(new TextDecoder().decode(unb(b))); return isDate(o.d) ? o : null;
   } catch { return null; }
 }
+// nazwisko i numer pochodzą z podpisanego kodu, więc nie da się ich zmienić w aplikacji
+const licId = async (o) => /^\d{6}$/.test(o.i || "") ? o.i : String(new DataView(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(o.n + "|" + o.d))).getUint32(0) % 1e6).padStart(6, "0");
 async function checkLic() {
-  const o = db.lic ? await verify(db.lic) : null; lic = o && o.d >= today() ? o : null;
+  const o = db.lic ? await verify(db.lic) : null; const id = o ? `A-${await licId(o)}` : ""; lic = o && o.d >= today() ? { ...o, id } : null;
   $("licBuy").hidden = !!lic;
-  $("licInfo").textContent = lic ? `Włączona do ${pl(lic.d)}. Dziękujemy za wsparcie!`
+  $("who").hidden = !lic; $("who").textContent = lic ? `Gospodarz: ${lic.n} · ID ${lic.id}` : "";
+  $("licInfo").textContent = lic ? `Pełna wersja dla: ${lic.n} (ID ${lic.id}), do ${pl(lic.d)}. Dziękujemy za wsparcie!`
     : o ? `Skończyła się ${pl(o.d)}. Wszystkie wpisy zostają, limit dotyczy tylko nowych.`
     : `Za darmo masz wszystkie funkcje, ${LIMIT.rooms} pokoje i ${LIMIT.entries} wpisów. Poprawianie i pobieranie danych działa zawsze.`;
 }
@@ -350,15 +355,15 @@ $("licBtn").addEventListener("click", async () => {
   if (!o) return msg("licMsg", "Ten kod jest nieprawidłowy. Wklej go w całości.", true);
   if (o.d < today()) return msg("licMsg", `Ten kod był ważny do ${pl(o.d)}.`, true);
   db.lic = c; if (!save()) return;
-  await checkLic(); render(); msg("licMsg", "Pełna wersja włączona.");
+  await checkLic(); render(); msg("licMsg", `Pełna wersja włączona dla: ${lic.n}.`);
 });
 
 // ---------- start ----------
 const mail = (s, b) => `mailto:${MAIL}?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b)}`;
 $("price").textContent = CENA;
-$("buyMail").href = mail("PAU Agro – pełna wersja", "Dzień dobry,\n\nchcę kupić pełną wersję PAU Agro na rok. Proszę o potwierdzenie i dane do przelewu.\n\nImię i nazwisko:\nFaktura (tak/nie, jeśli tak: dane):\nChcę dostać kod od razu po wpłacie i wiem, że po jego otrzymaniu nie mogę odstąpić od umowy bez podania przyczyny (wpisz tak/nie):\n");
-$("joinMail").href = mail("PAU Agro – zgłaszam miejsce", "Dzień dobry,\n\nnazwa miejsca:\nmiejscowość:\npokoje i miejsca:\nczy przyjmuję na jedną noc:\nstrona lub telefon do publikacji:\n");
-$("fbMail").href = mail("PAU Agro – opinia", "");
+$("buyMail").href = mail("Agro – PAU: pełna wersja", "Dzień dobry,\n\nchcę kupić pełną wersję Agro – PAU na rok. Proszę o potwierdzenie i dane do przelewu.\n\nImię i nazwisko:\nFaktura (tak/nie, jeśli tak: dane):\nChcę dostać kod od razu po wpłacie i wiem, że po jego otrzymaniu nie mogę odstąpić od umowy bez podania przyczyny (wpisz tak/nie):\n");
+$("joinMail").href = mail("Agro – PAU: zgłaszam miejsce", "Dzień dobry,\n\nnazwa miejsca:\nmiejscowość:\npokoje i miejsca:\nczy przyjmuję na jedną noc:\nstrona lub telefon do publikacji:\n");
+$("fbMail").href = mail("Agro – PAU: opinia", "");
 try { load(); } catch { broken = true; alert("Nie udało się odczytać zapisanych danych. Nie kasuję ich. Napisz na " + MAIL + "."); }
 render();
 checkLic().then(render);

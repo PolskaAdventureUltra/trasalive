@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
-<title>PAU Agro – rezerwacje, regulamin i goście w agroturystyce | TrasaLive</title>
+<title>Agro – PAU: rezerwacje, regulamin i goście w agroturystyce</title>
 <meta name="description" content="Aplikacja dla agroturystyki na telefon: kalendarz pokoi, zadatki, wiadomości do gości, regulamin pod nową ustawę, koszty i cena noclegu. Działa bez internetu, bez reklam, konta i prowizji.">
-<meta property="og:title" content="PAU Agro – agroturystyka w telefonie">
+<meta property="og:title" content="Agro – PAU: agroturystyka w telefonie">
 <meta property="og:description" content="Kalendarz pokoi, zadatki, wiadomości do gości i regulamin pod nową ustawę. Bez prowizji, dane zostają w Twoim telefonie.">
 <meta name="theme-color" content="#1f4e5f">
 <link rel="canonical" href="https://trasalive.pl/agro/">
@@ -15,11 +15,12 @@
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="PAU Agro">
-<link rel="stylesheet" href="style.css?v=20261215a">
+<meta name="apple-mobile-web-app-title" content="Agro – PAU">
+<link rel="stylesheet" href="style.css?v=20261217a">
 </head>
 <body>
-<header class="top"><a class="brand" href="../"><img src="icons/icon-192.png" alt="" width="34" height="34"><b>PAU Agro</b></a><span class="plan" id="plan"></span></header>
+<header class="top"><a class="brand" href="../"><img src="icons/icon-192.png" alt="" width="34" height="34"><b>Agro – PAU<small>Polska Adventure Ultra</small></b></a><span class="plan" id="plan"></span></header>
+<p class="who" id="who" hidden></p>
 
 <main>
   <section class="tab" id="tab-dzis">
@@ -88,7 +89,7 @@
       <ul class="steps"><li>zamykanego miejsca na rower i kranu do jego umycia</li><li>pralki lub suszarni na jedną noc</li><li>śniadania o świcie albo paczki na drogę</li><li>gniazdek do ładowania przy łóżku</li><li>jasnej informacji: „przyjmujemy na jedną noc”</li></ul></div>
     <div class="card"><h2>Pokaż swoje miejsce na trasie PAU</h2><p>Polska Adventure Ultra to 4000 km dookoła Polski. Planujemy na trasalive.pl mapę miejsc, w których można dobrze zjeść i spokojnie przenocować.</p>
       <a class="btn primary" id="joinMail">Zgłoś swoje miejsce</a><p class="hint">Otworzy się mail na kontakt@trasalive.pl. Nic nie opublikujemy bez Twojej zgody.</p></div>
-    <div class="card"><h2>Masz też gospodarstwo?</h2><p>PAU Rolnik pomaga prowadzić opryski, pola, koszty i wspólną ofertę z sąsiadami.</p><a class="btn" href="../rolnik/">Otwórz PAU Rolnik</a></div>
+    <div class="card"><h2>Masz też gospodarstwo?</h2><p>Rolnik – PAU pomaga prowadzić opryski, pola, koszty i wspólną ofertę z sąsiadami.</p><a class="btn" href="../rolnik/">Otwórz Rolnik – PAU</a></div>
   </section>
 
   <section class="tab" id="tab-wiecej" hidden>
@@ -114,14 +115,14 @@
     <div class="card"><h2>Gdy coś się stanie</h2><a class="sos" href="tel:112">Zadzwoń 112</a><p>Miej pod ręką dokładny adres i opis dojazdu. Wywieś go też w pokojach, bo gość może nie wiedzieć, gdzie dokładnie jest.</p></div>
     <div class="card"><h2>Czego Ci brakuje?</h2><p>Napisz, co ułatwiłoby Ci przyjmowanie gości. Czytamy każdą wiadomość.</p><a class="btn" id="fbMail">Napisz opinię</a></div>
   </section>
-  <p class="foot">© 2026 TrasaLive. Wszelkie prawa zastrzeżone.<br>Informacje są ogólne i nie zastępują porady prawnej ani podatkowej.</p>
+  <p class="foot">© 2026 Polska Adventure Ultra. Wszelkie prawa zastrzeżone.<br>Informacje są ogólne i nie zastępują porady prawnej ani podatkowej.</p>
 </main>
 
 <nav class="tabs" id="tabs"><button class="on" data-tab="dzis"><span>☀️</span>Dziś</button><button data-tab="pokoje"><span>🛏️</span>Pokoje</button><button data-tab="kasa"><span>💰</span>Pieniądze</button><button data-tab="goscie"><span>💬</span>Goście</button><button data-tab="razem"><span>🤝</span>Razem</button><button data-tab="wiecej"><span>⚙️</span>Więcej</button></nav>
 
 <dialog id="dlg"><form id="form" novalidate><h2 id="dlgT"></h2><div id="dlgF"></div><p class="msg err" id="dlgMsg" role="alert"></p><button class="btn primary" type="submit">Zapisz</button><button class="btn" type="button" id="dlgX">Anuluj</button><button class="btn danger" type="button" id="dlgDel" hidden>Usuń</button></form></dialog>
 <pre id="print"></pre>
-<script src="data.js?v=20261215a"></script>
-<script src="app.js?v=20261215r"></script>
+<script src="data.js?v=20261217a"></script>
+<script src="app.js?v=20261217a"></script>
 </body>
 </html>

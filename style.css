@@ -52,6 +52,7 @@ footer{position:relative;z-index:1;text-align:center;padding:18px;color:#6f8a77;
 
 /* strona główna: wyzwanie PAU na pierwszym miejscu, pod nim wsparcie po drodze */
 .glowna{padding:1.7rem 1.6rem;border-left:4px solid #ff6a3d;margin-bottom:2.6rem}
+.glowna:has(+.glowna){margin-bottom:1.1rem}
 .glowna h2{font-size:clamp(1.4rem,5vw,2rem);line-height:1.15;margin-bottom:.6rem}
 .glowna p:not(.etykieta){font-size:1.08rem}
 .wsparcie>h2{font-size:clamp(1.25rem,4.5vw,1.6rem);line-height:1.2;margin-bottom:.7rem}

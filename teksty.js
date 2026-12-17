@@ -4,7 +4,7 @@ TLJezyk({
   pl: {
     _title: "Polska Adventure Ultra – wielkie wyzwanie dookoła Polski | TrasaLive",
     _desc: "Polska Adventure Ultra na żywo: 4000 km dookoła Polski. Po drodze wspieramy podróżnych, rolników i agroturystykę.",
-    h1: "Wielkie wyzwanie.<br>Wielka Polska.<br>Wielcy Polacy.",
+    h1: "Sport · Wyprawy · Podróże<br>— na żywo.",
     opis: "Jedno wyzwanie dookoła kraju, a po drodze ludzie, którzy tworzą Polskę: sportowcy, podróżni, rolnicy i gospodarze.",
     k1etykieta: "Wyzwanie na żywo",
     k1tekst: "4000 km dookoła Polski, siłą własnych mięśni. Śledź postęp zawodników na trasie.",
@@ -27,7 +27,7 @@ TLJezyk({
   en: {
     _title: "Polska Adventure Ultra – one great challenge around Poland | TrasaLive",
     _desc: "Follow Polska Adventure Ultra live: 4,000 km around Poland. Along the way we support travellers, farmers and farm stays.",
-    h1: "One great challenge.<br>One great country.<br>Great people.",
+    h1: "Sport · Expeditions · Travel<br>— live.",
     opis: "One challenge around the country and, along the way, the people who make Poland what it is: athletes, travellers, farmers and hosts.",
     k1etykieta: "Live challenge",
     k1tekst: "4,000 km around Poland, powered by muscle alone. Follow the athletes' progress along the route.",
@@ -50,7 +50,7 @@ TLJezyk({
   de: {
     _title: "Polska Adventure Ultra – die große Challenge rund um Polen | TrasaLive",
     _desc: "Polska Adventure Ultra live: 4.000 km rund um Polen. Unterwegs unterstützen wir Reisende, Landwirte und Ferienhöfe.",
-    h1: "Eine große Challenge.<br>Ein großartiges Land.<br>Großartige Menschen.",
+    h1: "Sport · Expeditionen · Reisen<br>— live.",
     opis: "Eine Challenge rund um das Land und unterwegs die Menschen, die Polen ausmachen: Sportler, Reisende, Landwirte und Gastgeber.",
     k1etykieta: "Live-Challenge",
     k1tekst: "4.000 km rund um Polen, nur mit Muskelkraft. Verfolge den Fortschritt der Teilnehmer auf der Strecke.",

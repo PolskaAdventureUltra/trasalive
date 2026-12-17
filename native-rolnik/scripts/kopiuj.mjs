@@ -8,7 +8,7 @@ const FILES = JSON.parse(readFileSync(join(web, "sw.js"), "utf8").match(/const F
 rmSync(out, { recursive: true, force: true });
 for (const f of FILES) { mkdirSync(dirname(join(out, f)), { recursive: true }); copyFileSync(join(web, f), join(out, f)); }
 copyFileSync(resolve(tu, "../node_modules/@capacitor/core/dist/capacitor.js"), join(out, "capacitor.js"));
-copyFileSync(resolve(tu, "../src/natywne.js"), join(out, "natywne.js"));
+for (const f of ["stary.js", "natywne.js"]) copyFileSync(resolve(tu, "../src", f), join(out, f));
 function zmien(plik, pary) {
   let s = readFileSync(join(out, plik), "utf8").replace(/\r\n/g, "\n");
   for (const [a, b, ile = 1] of pary) {
@@ -19,7 +19,7 @@ function zmien(plik, pary) {
 }
 const html = readFileSync(join(web, "index.html"), "utf8"), app = html.match(/<script src="app\.js[^>]*><\/script>/)[0];
 zmien("index.html", [
-  [app, '<script src="capacitor.js"></script>\n<script src="natywne.js"></script>'], // natywne.js samo dołącza app.js
+  [app, '<script src="stary.js"></script>\n<script src="capacitor.js"></script>\n<script src="natywne.js"></script>'], // natywne.js samo dołącza app.js
   ['<link rel="manifest" href="manifest.webmanifest">\n', ""],
   ["script-src 'self'; style-src 'self'; img-src 'self' data:", "script-src 'self' capacitor://localhost; style-src 'self' capacitor://localhost; img-src 'self' capacitor://localhost data:"],
   ['class="brand" href="../"', 'class="brand" href="https://trasalive.pl/" target="_blank"'],
@@ -37,5 +37,9 @@ let css = readFileSync(join(out, "style.css"), "utf8");
 css = css.replace(/env\(safe-area-inset-(top|bottom)\)/g, "var(--safe-area-inset-$1, env(safe-area-inset-$1))");
 // Android: pasek systemowy na dole zielony jak nagłówek, bo jego ikony są białe
 css += "\nhtml.android .tabs { padding-bottom: 0; border-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom)) solid var(--green); }\n";
+css += `
+#stary { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 100; overflow: auto; background: #f3f1e7; color: #1d2a20; padding: 56px 24px 40px; font-size: 18px; }
+#stary h1 { font-size: 26px; margin: 0 0 12px; } #stary p { margin: 0 0 20px; } #stary .btn { display: block; margin: 0 0 12px; text-align: center; }
+`;
 writeFileSync(join(out, "style.css"), css);
 console.log(`www gotowe: ${FILES.length} plików`);

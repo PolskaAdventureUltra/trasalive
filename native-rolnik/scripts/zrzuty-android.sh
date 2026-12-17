@@ -14,3 +14,7 @@ adb shell ls -la '/sdcard/Documents/Rolnik\ PAU/' > zrzuty/dokumenty.txt 2>&1 ||
 adb shell dumpsys package com.google.android.webview | grep -m1 versionName > zrzuty/webview.txt || true
 adb logcat -d > zrzuty/logcat.txt
 adb shell dumpsys package pl.polskaadventureultra.rolnik | grep -i permission > zrzuty/uprawnienia.txt || true
+# Wynik: nowy WebView = wszystkie próby dobre; stary (Android 10 w emulatorze ma WebView 74) = komunikat o aktualizacji.
+WEBVIEW=$(adb shell dumpsys package com.google.android.webview | grep -m1 versionName | grep -oE '[0-9]+' | head -1)
+echo "WebView: $WEBVIEW"; grep -E 'PROBA_WYNIK|ROLNIK_STARY_WEBVIEW' zrzuty/logcat.txt || true
+if [ "${WEBVIEW:-999}" -lt 80 ]; then grep -q ROLNIK_STARY_WEBVIEW zrzuty/logcat.txt; else grep -q 'PROBA_WYNIK DOBRZE' zrzuty/logcat.txt; fi

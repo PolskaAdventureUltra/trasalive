@@ -13,6 +13,7 @@ addEventListener("load", async () => {
   await spr("sprawdzanie kodu", async () => (await verify("R1.eyJuIjoieCJ9.AAAA")) === null && !!crypto.subtle);
   await spr("położenie GPS", () => new Promise((ok, zle) => navigator.geolocation.getCurrentPosition((p) => ok(Math.abs(p.coords.latitude - 51.25) < 0.1), zle, { enableHighAccuracy: true, timeout: 15000 })));
   go("wiecej"); await spr("bez ceny i zakupu", () => !/49 zł/.test(document.getElementById("pelna").innerText) && document.getElementById("buyMail").hidden);
+  console.log("PROBA_WYNIK " + (wynik.some((w) => w.startsWith("BŁĄD")) ? "ZLE" : "DOBRZE") + " " + wynik.join(" | "));
   render(); go("pola"); const p = okno(); await czekaj(25000); p.remove(); go("dzis"); await czekaj(12000); go("wiecej"); await czekaj(12000);
   window.alert = () => {}; window.file("proba-udostepniania.csv", opsCsv());
 });

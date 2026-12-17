@@ -1,5 +1,6 @@
 "use strict";
 // Rolnik – PAU: warstwa Android/iOS. Ładuje się przed app.js i podmienia tylko to, co w telefonie działa inaczej niż w przeglądarce.
+window.ROLNIK_DZIALA = true; // dla stary.js: telefon rozumie ten kod
 (async () => {
   const C = window.Capacitor, P = (n) => C.registerPlugin(n);
   const Pref = P("Preferences"), Pliki = P("Filesystem"), Share = P("Share"), Geo = P("Geolocation"), App = P("App");
@@ -25,6 +26,7 @@
   } });
 
   await new Promise((ok, zle) => { const s = document.createElement("script"); s.src = "app.js"; s.onload = ok; s.onerror = zle; document.body.append(s); });
+  if (typeof window.go !== "function") return window.staryTelefon();
 
   // Pliki CSV i kopia: Android zapisuje w Dokumentach i otwiera „Udostępnij”; iPhone otwiera „Udostępnij” (tam jest „Zachowaj w Plikach”).
   window.file = async (nazwa, tekst) => {

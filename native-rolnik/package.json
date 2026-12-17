@@ -1,0 +1,24 @@
+{
+  "name": "rolnik-pau-native",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Rolnik – PAU: aplikacja Android i iOS (Capacitor) z plików ../rolnik",
+  "scripts": {
+    "www": "node scripts/kopiuj.mjs",
+    "sync:android": "node scripts/kopiuj.mjs && npx cap sync android",
+    "sync:ios": "node scripts/kopiuj.mjs && npx cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.7.1",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/geolocation": "^8.2.6",
+    "@capacitor/ios": "^8.7.1",
+    "@capacitor/preferences": "^8.0.1",
+    "@capacitor/share": "^8.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.7.1"
+  }
+}

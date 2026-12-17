@@ -1,0 +1,87 @@
+# Rolnik – PAU: próba na emulatorze Androida i symulatorze iPhone'a + niepodpisany plik .ipa.
+name: Rolnik app
+on:
+  workflow_dispatch:
+  push:
+    branches: ["feature/rolnik-app*"]
+    paths: ["native-rolnik/**", "rolnik/**", ".github/workflows/rolnik-app.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: rolnik-app-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: native-rolnik/package-lock.json }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Budowa wersji próbnej
+        working-directory: native-rolnik
+        run: |
+          npm ci
+          npm run sync:android
+          PUB=android/app/src/main/assets/public
+          cp scripts/proba.js $PUB/proba.js
+          sed -i 's#<script src="natywne.js"></script>#&<script src="proba.js"></script>#' $PUB/index.html
+          grep -q proba.js $PUB/index.html
+          cd android && chmod +x gradlew && ./gradlew assembleDebug --console=plain -q
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          script: bash native-rolnik/scripts/zrzuty-android.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: android-zrzuty, path: zrzuty, retention-days: 14 }
+  ios:
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with: { xcode-version: latest-stable }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: native-rolnik/package-lock.json }
+      - name: Przygotowanie
+        working-directory: native-rolnik
+        run: npm ci && npm run sync:ios
+      - name: Plik .ipa (bez podpisu, do Sideloadly)
+        working-directory: native-rolnik/ios/App
+        run: |
+          set -o pipefail
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build-device CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build | tail -30
+          APP=build-device/Build/Products/Release-iphoneos/App.app; test -d "$APP"
+          VER=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$APP/Info.plist")
+          mkdir -p ipa/Payload && cp -R "$APP" ipa/Payload/ && (cd ipa && zip -qry "../Rolnik-PAU-${VER}-iphone-niepodpisana.ipa" Payload)
+      - uses: actions/upload-artifact@v4
+        with: { name: Rolnik-iphone-ipa, path: native-rolnik/ios/App/*.ipa, retention-days: 30 }
+      - name: Próba na symulatorze
+        working-directory: native-rolnik/ios/App
+        run: |
+          set -o pipefail
+          cp ../../scripts/proba.js App/public/proba.js
+          sed -i '' 's#<script src="natywne.js"></script>#&<script src="proba.js"></script>#' App/public/index.html
+          grep -q proba.js App/public/index.html
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -20
+          ID=$(xcrun simctl list devices available | grep -E "iPhone 1[5-7]" | head -1 | grep -oE "[0-9A-F-]{36}")
+          xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b
+          xcrun simctl install "$ID" build/Build/Products/Debug-iphonesimulator/App.app
+          xcrun simctl launch "$ID" pl.polskaadventureultra.rolnik
+          mkdir -p "$GITHUB_WORKSPACE/zrzuty"
+          for i in $(seq 1 12); do sleep 8; xcrun simctl io "$ID" screenshot "$GITHUB_WORKSPACE/zrzuty/ios-$i.png"; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ios-zrzuty, path: zrzuty, retention-days: 14 }

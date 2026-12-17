@@ -370,6 +370,16 @@ checkLic().then(render);
 if (["pokoje", "kasa", "goscie", "regulamin", "razem", "wiecej"].includes(location.hash.slice(1))) go(location.hash.slice(1));
 if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) $("installCard").hidden = true;
 let inst = null;
+// Instrukcja z obrazkami: rozwija część dla tego telefonu. Link do wysłania: #instalacja
+const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1), ANDROID = /Android/.test(navigator.userAgent);
+$("inApp").hidden = !/LinkedInApp|FBA[NV]|Instagram/.test(navigator.userAgent);
+const pokazInst = () => {
+  if ($("installCard").hidden) return;
+  go("wiecej"); $("instIphone").open = IOS; $("instAndroid").open = ANDROID;
+  $("installCard").classList.add("pokaz"); $("installCard").scrollIntoView({ block: "start" });
+};
+if (location.hash === "#instalacja") pokazInst();
+addEventListener("hashchange", () => { if (location.hash === "#instalacja") pokazInst(); });
 // Pasek „Zainstaluj na telefonie” na pierwszym ekranie: tylko telefon w przeglądarce, do zamknięcia krzyżykiem lub instalacji.
 const BAR = "pau-agro-pasek";
 const barOff = () => { $("installBar").hidden = true; try { localStorage.setItem(BAR, "1"); } catch {} };
@@ -377,7 +387,7 @@ try { $("installBar").hidden = $("installCard").hidden || !!window.Capacitor || 
 $("barX").addEventListener("click", barOff);
 $("barGo").addEventListener("click", () => {
   if (inst) { inst.prompt(); inst = null; $("installBtn").hidden = true; return; }
-  go("wiecej"); $("installCard").classList.add("pokaz"); $("installCard").scrollIntoView({ block: "center" }); // przeglądarka bez własnego okna: kroki
+  pokazInst(); // przeglądarka bez własnego okna: kroki
 });
 addEventListener("appinstalled", () => { barOff(); $("installCard").hidden = true; });
 addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); inst = e; $("installBtn").hidden = false; });

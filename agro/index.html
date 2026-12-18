@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://kwllgomituekhxgregkp.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <title>Agro – PAU: rezerwacje, regulamin i goście w agroturystyce</title>
 <meta name="description" content="Aplikacja dla agroturystyki na telefon: kalendarz pokoi, zadatki, wiadomości do gości, regulamin pod nową ustawę, koszty i cena noclegu. Działa bez internetu, bez reklam, konta i prowizji.">
 <meta property="og:title" content="Agro – PAU: agroturystyka w telefonie">
@@ -106,7 +106,7 @@
       <p class="hint">Płacisz przelewem dopiero po naszej odpowiedzi. <a href="../regulamin.html">Regulamin i dane osobowe</a></p>
       <label for="lic">Masz kod? Wklej go tutaj</label><textarea id="lic" rows="2" autocomplete="off" spellcheck="false"></textarea><button class="btn" id="licBtn">Włącz pełną wersję</button></div>
       <p class="msg" id="licMsg" role="status"></p></div>
-    <div class="card"><h2>Twoje dane i dane gości</h2><p>Wszystko jest zapisane <b>tylko w tym telefonie</b>. Nie mamy do tego dostępu i nie odzyskamy danych, jeśli zgubisz telefon lub wyczyścisz przeglądarkę. Rób kopię.</p>
+    <div class="card"><h2>Twoje dane i dane gości</h2><p>Wszystko jest zapisane <b>tylko w tym telefonie</b>. Nie mamy do tego dostępu i nie odzyskamy danych, jeśli zgubisz telefon lub wyczyścisz przeglądarkę. Rób kopię.</p><p class="hint">Liczymy tylko anonimowo, ile razy aplikacja jest otwierana i instalowana. Twoje wpisy nigdy nie wychodzą z telefonu.</p>
       <p>Za dane gości odpowiadasz Ty. Wystarczy imię, telefon i termin. Nie kopiuj dowodów osobistych.</p>
       <button class="btn primary" id="backup">Zapisz kopię</button>
       <label class="btn file">Wczytaj kopię<input type="file" id="restore" accept=".json,application/json"></label>
@@ -127,5 +127,6 @@
 <pre id="print"></pre>
 <script src="data.js?v=20261217c"></script>
 <script src="app.js?v=20261217c"></script>
+<script src="licznik.js?v=20261218a"></script>
 </body>
 </html>

@@ -61,3 +61,16 @@ footer{position:relative;z-index:1;text-align:center;padding:18px;color:#6f8a77;
 .wsparcie .karta{display:flex;flex-direction:column}
 .wsparcie .karta h3{font-size:1.2rem;margin-bottom:.4rem}
 .wsparcie .dalej{margin-top:auto;padding-top:.9rem}
+
+/* 18.12: porządek – wyzwanie na pierwszym planie, inicjatywy towarzyszące mniejsze */
+.etapy{margin-top:.7rem;font-size:.95rem!important;color:#cfe0d3;font-weight:600}
+.pod-glowna{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.4rem;margin:-1.4rem 0 3rem}
+.pod-glowna .wkrotce{margin-bottom:0}
+.towarzyszace{opacity:.92}
+.towarzyszace>h2{font-size:1.1rem!important;text-transform:uppercase;letter-spacing:.1em;color:#9fb9a7;margin-bottom:.4rem!important}
+.towarzyszace .opis{font-size:.98rem!important;margin-bottom:1rem}
+.towarzyszace .karty{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
+.towarzyszace .karta{padding:.8rem .95rem!important}
+.towarzyszace .karta h3{font-size:1.02rem!important;margin-bottom:.2rem!important}
+.towarzyszace .karta p:not(.etykieta){font-size:.92rem;color:#b9c9bd}
+.towarzyszace .etykieta{font-size:.68rem}
